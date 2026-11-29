@@ -231,14 +231,6 @@ namespace DivingPrototype
             return (group, count);
         }
 
-        /// <summary>HUD rects that the off-screen prospect arrows avoid.</summary>
-        private IEnumerable<RectTransform> MarkerExclusionZones()
-        {
-            yield return tankRoot;
-            yield return slotRow;
-            yield return toolRow;
-        }
-
         private void UpdateStatus()
         {
             bool inside = interactions.InsideSubmarine;
