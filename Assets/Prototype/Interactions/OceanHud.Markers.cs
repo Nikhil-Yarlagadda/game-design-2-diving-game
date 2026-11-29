@@ -14,8 +14,6 @@ namespace DivingPrototype
         private TMP_Text minimapNorth, submarineDistance;
         private RectTransform prospectOverlay;
         private readonly List<(OceanTarget target, RectTransform root, UnityEngine.UI.Image arrow, TMP_Text label)> prospectMarkers = new();
-        private readonly HashSet<Vector2Int> occupiedMarkerCells = new();
-        private readonly List<Rect> markerExclusions = new();
         private static Sprite minimapRingSprite, minimapSweepSprite;
         private const float MinimapSweepSpeed = 45f;
 
@@ -178,11 +176,16 @@ namespace DivingPrototype
 
         private static readonly Vector2 ProspectMarkerSize = new Vector2(116f, 84f);
         private const float ProspectArrowSize = 48f;
-        private const float ProspectEdgePadding = 8f;
+        private const float ProspectScreenPadding = 8f;
+        private const float ProspectRadiusHeightFraction = .29f;
+        private const float ProspectLabelInset = 40f;
 
         private void BuildProspectMarkers()
         {
             prospectOverlay = Overlay("Prospected Spots");
+            // HUD elements may cover markers, but never push them away from their radial positions.
+            // Stay above the full-screen low hydrox tint so it does not dim the markers.
+            prospectOverlay.SetSiblingIndex(lowGasTint.transform.GetSiblingIndex() + 1);
             prospectOverlay.pivot = Vector2.one * .5f;
             prospectOverlay.offsetMin = prospectOverlay.offsetMax = Vector2.zero;
             prospectOverlay.GetComponent<UnityEngine.UI.Image>().color = Color.clear;
@@ -216,20 +219,10 @@ namespace DivingPrototype
             prospectOverlay.gameObject.SetActive(show);
             if (!show) return;
             Vector2 half = prospectOverlay.rect.size * .5f;
-            Vector2 edge = Vector2.Max(half - (ProspectMarkerSize * .5f + Vector2.one * ProspectEdgePadding), Vector2.one);
+            Vector2 edge = Vector2.Max(half - (ProspectMarkerSize * .5f + Vector2.one * ProspectScreenPadding), Vector2.one);
             Vector2 player = ((Vector2)interactions.oceanCamera.WorldToViewportPoint(interactions.transform.position) * 2f - Vector2.one) * half;
-            var origin = new Vector2(Mathf.Clamp(player.x, -edge.x, edge.x), Mathf.Clamp(player.y, -edge.y, edge.y));
-            occupiedMarkerCells.Clear();
-            markerExclusions.Clear();
-            foreach (var hudElement in MarkerExclusionZones())
-                if (hudElement != null && hudElement.gameObject.activeInHierarchy)
-                    markerExclusions.Add(HudBounds(hudElement, hudElement.rect.min, hudElement.rect.max));
-            Vector2 mapCorner = prospectOverlay.InverseTransformPoint(minimapRoot.TransformPoint(minimapRoot.rect.min));
-            markerExclusions.Add(Rect.MinMaxRect(mapCorner.x - 8, mapCorner.y - 32, half.x, half.y));
-            if (tutorialPanel.gameObject.activeInHierarchy)
-                markerExclusions.Add(HudBounds(tutorialPanel, tutorialPanel.rect.min, tutorialPanel.rect.max));
-            if (!string.IsNullOrEmpty(prompt.text))
-                markerExclusions.Add(HudBounds(prompt.rectTransform, prompt.textBounds.min, prompt.textBounds.max));
+            float radius = prospectOverlay.rect.height * ProspectRadiusHeightFraction;
+            prospectMarkers.Sort((left, right) => left.target.DisplayedTier.CompareTo(right.target.DisplayedTier));
             foreach (var marker in prospectMarkers)
             {
                 var target = marker.target;
@@ -238,70 +231,23 @@ namespace DivingPrototype
                 bool visible = target.isActiveAndEnabled && target.IsProspected && offscreen;
                 marker.root.gameObject.SetActive(visible);
                 if (!visible) continue;
-                Vector2 direction = ((Vector2)viewport * 2f - Vector2.one) * half - origin;
-                float x = direction.x == 0 ? float.PositiveInfinity : ((direction.x > 0 ? edge.x : -edge.x) - origin.x) / direction.x;
-                float y = direction.y == 0 ? float.PositiveInfinity : ((direction.y > 0 ? edge.y : -edge.y) - origin.y) / direction.y;
-                Vector2 desired = origin + direction * Mathf.Min(x, y);
-                bool vertical = x <= y;
-                marker.root.anchoredPosition = PlaceProspectMarker(desired, edge, vertical);
-                if (vertical)
-                {
-                    float outward = direction.x > 0f ? 1f : -1f;
-                    marker.arrow.rectTransform.anchoredPosition = new Vector2(outward * 30f, 0f);
-                    marker.label.rectTransform.anchoredPosition = new Vector2(-outward * 22f, 0f);
-                    marker.label.rectTransform.sizeDelta = new Vector2(64f, 32f);
-                    marker.label.alignment = direction.x > 0f ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft;
-                }
-                else
-                {
-                    float outward = direction.y > 0f ? 1f : -1f;
-                    marker.arrow.rectTransform.anchoredPosition = new Vector2(0f, outward * 16f);
-                    marker.label.rectTransform.anchoredPosition = new Vector2(0f, -outward * 24f);
-                    marker.label.rectTransform.sizeDelta = new Vector2(96f, 32f);
-                    marker.label.alignment = TextAlignmentOptions.Center;
-                }
-                Vector2 bearing = origin + direction - player;
-                marker.arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(bearing.y, bearing.x) * Mathf.Rad2Deg - 90f);
+                // Ascending tier order puts the highest visible tier on top when markers overlap.
+                marker.root.SetAsLastSibling();
+                Vector2 direction = ((Vector2)viewport * 2f - Vector2.one) * half - player;
+                Vector2 outward = direction.normalized;
+                Vector2 desired = player + outward * radius;
+                marker.root.anchoredPosition = new Vector2(Mathf.Clamp(desired.x, -edge.x, edge.x),
+                    Mathf.Clamp(desired.y, -edge.y, edge.y));
+                marker.arrow.rectTransform.anchoredPosition = Vector2.zero;
+                marker.arrow.rectTransform.localRotation = Quaternion.Euler(0, 0,
+                    Mathf.Atan2(outward.y, outward.x) * Mathf.Rad2Deg - 90f);
+                marker.label.rectTransform.anchoredPosition = -outward * ProspectLabelInset;
+                marker.label.rectTransform.sizeDelta = new Vector2(96f, 32f);
+                marker.label.alignment = TextAlignmentOptions.Center;
                 float distance = Vector2.Distance(interactions.transform.position, target.transform.position);
                 marker.label.text = $"{distance:0}m";
                 marker.arrow.color = marker.label.color = target.TierColor;
             }
-        }
-
-        private Rect HudBounds(RectTransform element, Vector2 min, Vector2 max)
-        {
-            Vector2 start = prospectOverlay.InverseTransformPoint(element.TransformPoint(min));
-            Vector2 end = prospectOverlay.InverseTransformPoint(element.TransformPoint(max));
-            return Rect.MinMaxRect(start.x, start.y, end.x, end.y);
-        }
-
-        private Vector2 PlaceProspectMarker(Vector2 desired, Vector2 edge, bool vertical)
-        {
-            var last = new Vector2Int(Mathf.Max(1, Mathf.FloorToInt(2f * edge.x / ProspectMarkerSize.x)),
-                Mathf.Max(1, Mathf.FloorToInt(2f * edge.y / ProspectMarkerSize.y)));
-            var spacing = new Vector2(2f * edge.x / last.x, 2f * edge.y / last.y);
-            var first = Vector2Int.RoundToInt((desired + edge) / spacing);
-            var along = vertical ? Vector2Int.up : Vector2Int.right;
-            var inward = vertical ? (first.x == 0 ? Vector2Int.right : Vector2Int.left)
-                : (first.y == 0 ? Vector2Int.up : Vector2Int.down);
-            int length = vertical ? last.y : last.x;
-            int depth = vertical ? last.x : last.y;
-            for (int row = 0; row <= depth; row++)
-            {
-                for (int step = 0; step <= 2 * length; step++)
-                {
-                    int shift = step % 2 == 0 ? -step / 2 : (step + 1) / 2;
-                    var cell = first + inward * row + along * shift;
-                    if (cell.x < 0 || cell.y < 0 || cell.x > last.x || cell.y > last.y) continue;
-                    Vector2 position = (Vector2)cell * spacing - edge;
-                    var bounds = new Rect(position - ProspectMarkerSize * .5f, ProspectMarkerSize);
-                    bool blocked = false;
-                    foreach (var exclusion in markerExclusions)
-                        if (bounds.Overlaps(exclusion)) { blocked = true; break; }
-                    if (!blocked && occupiedMarkerCells.Add(cell)) return position;
-                }
-            }
-            return desired;
         }
     }
 }

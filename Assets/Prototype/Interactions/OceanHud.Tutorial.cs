@@ -17,10 +17,10 @@ namespace DivingPrototype
         private void BuildTutorial()
         {
             var panel = Theme.Box("Excursion Tutorial", status.transform.parent, Theme.PopupFill, Theme.Cyan, 10f);
-            tutorialPanel = panel.rectTransform.Place(new Vector2(.5f, 0), new Vector2(.5f, 0),
-                new Vector2(0, 122), new Vector2(512, 130));
+            tutorialPanel = panel.rectTransform.Place(new Vector2(.5f, 0), new Vector2(.5f, 1),
+                new Vector2(0, 252), new Vector2(512, 184));
             // Body first so GetComponentInChildren<TMP_Text>() still finds the copy, not the heading.
-            tutorialText = TutorialBody(tutorialPanel, 78, 44);
+            tutorialText = TutorialBody(tutorialPanel, 56, 120);
             tutorialPanelTitle = TutorialTitleText(tutorialPanel, 20, 28, 24);
             TutorialDivider(tutorialPanel, 52, 440);
 
