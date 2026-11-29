@@ -185,7 +185,7 @@ namespace DivingPrototype
             breathTimer -= dt;
             if (breathTimer <= 0f)
             {
-                Vector2 head = (Vector2)transform.position + flashlight.AimDirection * (diverHalfLength * .75f);
+                Vector2 head = (Vector2)transform.position + (Vector2)transform.up * (diverHalfLength * .75f);
                 EmitBubble(head, Vector2.zero);
                 EmitBubble(head, Vector2.zero);
                 breathTimer = breathingInterval + Random.Range(-.25f, .25f);
