@@ -9467,7 +9467,7 @@ MonoBehaviour:
   waterStrength: 0.3
   refractionTexels: 2
   waterSpeed: 0.6
-  playerLightRadius: 0.01
+  playerLightRadius: 100
   spriteMaterial: {fileID: 2100000, guid: 57d642bebfae4fa38cdc702b5ff002d3, type: 2}
   map: {fileID: 1366615275}
   blockers:
@@ -15128,7 +15128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanVfx
   particleShader: {fileID: 4800000, guid: 8c1113ba5bc54784b44576979217592e, type: 3}
-  waterOverlayShader: {fileID: 4800000, guid: 443505c02e384074913564dd97df5f7e, type: 3}
+  waterOverlayMaterial: {fileID: 2100000, guid: c8248d314596408ebb7822bff94da220, type: 2}
   trailRate: 7
   breathingInterval: 2.5
   suspendedCount: 120

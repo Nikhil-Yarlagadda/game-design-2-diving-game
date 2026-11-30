@@ -16,6 +16,12 @@ CBUFFER_START(UnityPerMaterial)
     int _EdgeCount, _KelpEdgeCount;
     float4 _PolygonEdges[256];
     float _EdgeOwners[256];
+#if defined(OCEAN_WATER_OVERLAY)
+    float _RippleIntensity, _GlowSharpness, _GlowCutoff;
+    float _LeftCellSize, _RightCellSize, _CellJitter, _RightRotation;
+    float _LeftWebIntensity, _RightWebIntensity;
+    float _LeftDriftSpeed, _RightDriftSpeed, _WobbleAmplitude, _WobbleFrequency, _WobbleSpeed;
+#endif
 CBUFFER_END
 
 // Exponential shoulders have no visible outer circle or straight cone seam.
@@ -45,19 +51,6 @@ float OceanForwardLight(float2 displacement)
         * exp2(-distance / max(0.001, _HalfStrengthDistance * 2.0))
         * (1.0 - smoothstep(_SpillFadeStart, max(_SpillFadeStart + 0.001, _SpillRange), distance));
     return 1.0 - (1.0 - saturate(beam)) * (1.0 - saturate(spill));
-}
-
-// Shared by the water veil and surface shading: moving, intersecting refracted wave fronts.
-float OceanRipples(float2 position, float time)
-{
-    float2 p = position * 1.15;
-    p += float2(sin(p.y * .83 + sin(p.x * .47) - time * .18),
-        cos(p.x * .67 + sin(p.y * .51) + time * .21)) * 1.05;
-    float bend = sin(p.y * 0.7 - time * 0.63) * 0.65 + sin(p.x * 0.45 + time * 0.4) * 0.45;
-    float a = sin(p.x * 2.4 + p.y * 1.1 + bend + time);
-    float b = sin(p.x * -1.35 + p.y * 2.8 - bend - time * 0.78);
-    float ribbons = pow(saturate(1.0 - abs(a + b) * 0.65), 5.0);
-    return ribbons;
 }
 
 bool OceanSlab(float start, float step, inout float enter, inout float exit)
