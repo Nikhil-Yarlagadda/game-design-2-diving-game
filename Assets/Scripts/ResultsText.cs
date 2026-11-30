@@ -3,8 +3,13 @@ using TMPro;
 
 public class ResultsText : MonoBehaviour
 {
-    private TextMeshProUGUI label;
-    public int text;
+    public TextMeshProUGUI description;
+    public TextMeshProUGUI day;
+    public TextMeshProUGUI samplesCollected;
+    public TextMeshProUGUI sampleCredits;
+    public TextMeshProUGUI expenses;
+    public TextMeshProUGUI previousCredits;
+    public TextMeshProUGUI total;
     private int Expense => Mathf.Clamp(CreditsBeforeExpenses - GameState.MinimumCredits, 0,
         GameState.excursionIncapacitated ? 100 : 50);
     private int SampleCredits => GameState.tellurium * 10;
@@ -13,32 +18,35 @@ public class ResultsText : MonoBehaviour
 
     void Awake()
     {
-        label = GetComponent<TextMeshProUGUI>();
+        if(GameState.days < 10)
+            day.text = "DAY 0" + GameState.days;
+        else
+            day.text = "DAY " + GameState.days;
+
+        if(GameState.days % 2 == 1)
+            description.text = "INTERNAL OPERATIONS";
+        else
+            description.text = "SEAFLOOR EXCAVATION";
         RefreshTotals();
     }
 
     internal void RefreshTotals()
     {
-        if (text == 1)
-            label.text = GameState.interiorDayResults
-                ? $"Cole mined {GameState.tellurium} tellurium samples today = {SampleCredits} Credits"
-                : $"{GameState.tellurium} Tellurium Samples Recovered = {SampleCredits} Credits";
-        if (text == 2)
-            label.text = $"Total credits: {TotalCredits}";
-        if (text == 3)
-            label.text = GameState.interiorDayResults
-                ? $"Daily expenses: {-Expense} Credits"
-                : GameState.excursionIncapacitated
-                ? $"Incapacitated • {GameState.oreLost} samples lost\nDaily Expenses: {-Expense} Credits"
-                : $"Daily Expenses: {-Expense} Credits";
+        samplesCollected.text = GameState.interiorDayResults
+            ? $"Cole Collected {GameState.tellurium} Tellurium Samples today"
+            : $"{GameState.tellurium} Tellurium Samples Collected";
+
+        sampleCredits.text = $"+{SampleCredits} Credits";
+        expenses.text = $"{-Expense} Credits";
+        previousCredits.text = $"{GameState.credits} Credits";
+        total.text = $"{TotalCredits} Credits";
     }
 
     /// <summary>Settles the displayed results and advances to the next day or the ending.</summary>
     public void onLeave()
     {
         bool interiorDay = GameState.interiorDayResults;
-        string next = interiorDay ? "Ocean Interactables" :
-            GameState.days + 1 >= GameState.LastDay ? "Ending" : "Interior";
+        string next = GameState.days + 1 >= GameState.LastDay ? "Ending" : "StartDay";
         SceneChanger.ChangeSceneWithFade(next, () =>
         {
             int expense = Expense;
