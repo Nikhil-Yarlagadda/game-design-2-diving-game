@@ -7,7 +7,8 @@ namespace DivingPrototype
     public sealed class OceanVfx : MonoBehaviour
     {
         [SerializeField] private Shader particleShader;
-        [SerializeField] private Shader waterOverlayShader;
+        [SerializeField, Tooltip("Material that defines the ocean ripple appearance and motion.")]
+        private Material waterOverlayMaterial;
         [SerializeField, Range(0f, 8f)] private float trailRate = 7f;
         [SerializeField, Min(.1f)] private float breathingInterval = 2.5f;
         [SerializeField, Range(0, 160)] private int suspendedCount = 120;
@@ -62,8 +63,8 @@ namespace DivingPrototype
 
         private void CreateWaterOverlay()
         {
-            if (waterOverlayShader == null) return;
-            waterMaterial = new Material(waterOverlayShader) { name = "Ocean Water Veil (Instance)", hideFlags = HideFlags.HideAndDontSave };
+            if (waterOverlayMaterial == null) return;
+            waterMaterial = new Material(waterOverlayMaterial) { name = "Ocean Water Ripples (Instance)", hideFlags = HideFlags.DontSave };
             waterMaterial.SetFloat("_SelfBlocker", -1f);
             flashlight.RegisterLightingMaterial(waterMaterial);
             var go = new GameObject("Water Ripple Overlay") { hideFlags = HideFlags.DontSave };

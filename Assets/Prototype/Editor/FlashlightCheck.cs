@@ -102,7 +102,7 @@ namespace DivingPrototype
                 Require(controller != null && sprites > 0 && (scenePath.Contains("Interactables") || solids == 11), "Ocean controller and solids present");
                 var vfx = controller.GetComponent<OceanVfx>();
                 Require(vfx != null && new SerializedObject(vfx).FindProperty("particleShader").objectReferenceValue != null, "Ocean particle effects wired");
-                Require(new SerializedObject(vfx).FindProperty("waterOverlayShader").objectReferenceValue != null, "Water overlay wired in both ocean scenes");
+                Require(new SerializedObject(vfx).FindProperty("waterOverlayMaterial").objectReferenceValue is Material, "Water overlay material wired in both ocean scenes");
                 var settings = new SerializedObject(controller);
                 Near(settings.FindProperty("ambientBrightness").floatValue, 0f, "Black ambient default");
                 float configuredAngle = settings.FindProperty("coneAngle").floatValue;
