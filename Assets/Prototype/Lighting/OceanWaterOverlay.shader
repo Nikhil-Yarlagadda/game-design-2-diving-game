@@ -16,7 +16,7 @@ Shader "Diving Prototype/Ocean Water Overlay"
         _LeftWebIntensity ("Left Web Intensity", Range(0,1)) = 1
         _RightCellSize ("Right Cell Size (World Units)", Range(0.5,10)) = 1.923077
         _RightWebIntensity ("Right Web Intensity", Range(0,1)) = 1
-        _CellJitter ("Cell Irregularity", Range(0,0.5)) = 0.5
+        _CellJitter ("Cell Irregularity", Range(0,1)) = 0.85
         _RightRotation ("Right Web Rotation (Degrees)", Range(-180,180)) = 36.8699
 
         [Header(Motion)]
@@ -61,28 +61,49 @@ Shader "Diving Prototype/Ocean Water Overlay"
                 return .5 + _CellJitter * (frac((hash.xx + hash.yz) * hash.zy) - .5);
             }
 
+            // Updates the two nearest squared distances with the seed from one neighboring cell.
+            void AccumulateVoronoiSeed(float2 cell, float2 local, float2 neighbor, inout float2 nearestSq)
+            {
+                float2 seed = neighbor + VoronoiSeed(cell + neighbor) - local;
+                float distanceSq = dot(seed, seed);
+                nearestSq.y = min(nearestSq.y, max(nearestSq.x, distanceSq));
+                nearestSq.x = min(nearestSq.x, distanceSq);
+            }
+
             // The distance gap spreads the glow where several sites are nearly equidistant.
             float VoronoiGlow(float2 position, float cellSize)
             {
                 float2 lattice = position / cellSize;
                 float2 cell = floor(lattice);
                 float2 local = frac(lattice);
-                float firstSq = 10.0;
-                float secondSq = 10.0;
+                float2 nearestSq = 10.0;
 
                 [unroll] for (int y = -1; y <= 1; y++)
                 {
                     [unroll] for (int x = -1; x <= 1; x++)
                     {
-                        float2 neighbor = float2(x, y);
-                        float2 seed = neighbor + VoronoiSeed(cell + neighbor) - local;
-                        float distanceSq = dot(seed, seed);
-                        secondSq = min(secondSq, max(firstSq, distanceSq));
-                        firstSq = min(firstSq, distanceSq);
+                        AccumulateVoronoiSeed(cell, local, float2(x, y), nearestSq);
                     }
                 }
 
-                float distanceGap = (sqrt(secondSq) - sqrt(firstSq)) * cellSize;
+                // Check the outer ring only if one of its seeds could be closer than the current runner-up.
+                float2 toCellEdge = min(local, 1.0 - local);
+                float outerBound = 1.0 + min(toCellEdge.x, toCellEdge.y) + .5 * (1.0 - _CellJitter);
+                [branch] if (nearestSq.y > outerBound * outerBound)
+                {
+                    [unroll] for (int x = -2; x <= 2; x++)
+                    {
+                        AccumulateVoronoiSeed(cell, local, float2(x, -2), nearestSq);
+                        AccumulateVoronoiSeed(cell, local, float2(x, 2), nearestSq);
+                    }
+                    [unroll] for (int y = -1; y <= 1; y++)
+                    {
+                        AccumulateVoronoiSeed(cell, local, float2(-2, y), nearestSq);
+                        AccumulateVoronoiSeed(cell, local, float2(2, y), nearestSq);
+                    }
+                }
+
+                float distanceGap = (sqrt(nearestSq.y) - sqrt(nearestSq.x)) * cellSize;
                 float glow = exp(-_GlowSharpness * distanceGap);
                 // Give each exponential glow a finite footprint before scaling its intensity.
                 return saturate((glow - _GlowCutoff) / (1.0 - _GlowCutoff));

@@ -25,20 +25,20 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CellJitter: 0.5
+    - _CellJitter: 0.85
     - _GlowCutoff: 0.01
     - _GlowSharpness: 1
     - _LeftCellSize: 4.46
-    - _LeftDriftSpeed: 0.32
-    - _LeftWebIntensity: 1
+    - _LeftDriftSpeed: 0.309
+    - _LeftWebIntensity: 0.647
     - _PlayerHaloStrength: 1
     - _RightCellSize: 4.31
     - _RightDriftSpeed: 0.3
     - _RightRotation: 0
-    - _RightWebIntensity: 1
-    - _RippleIntensity: 2.87
+    - _RightWebIntensity: 0.341
+    - _RippleIntensity: 3
     - _SelfBlocker: -1
-    - _WobbleAmplitude: 0
+    - _WobbleAmplitude: 0.31
     - _WobbleFrequency: 1
     - _WobbleSpeed: 1
     m_Colors:
