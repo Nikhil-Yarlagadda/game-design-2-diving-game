@@ -2,14 +2,34 @@ Shader "Diving Prototype/Ocean Water Overlay"
 {
     Properties
     {
-        _PlayerHaloStrength ("Player Halo Strength", Range(0,1)) = 1
+        [HideInInspector] _PlayerHaloStrength ("Player Halo Strength", Range(0,1)) = 1
+        [HideInInspector] _SelfBlocker ("Self Blocker", Float) = -1
+
+        [Header(Glow)]
         _Color ("Tint", Color) = (0.26,0.65,0.75,1)
-        _SelfBlocker ("Self Blocker", Float) = -1
+        _RippleIntensity ("Intensity", Range(0,3)) = 1.2
+        _GlowSharpness ("Glow Sharpness", Range(1,40)) = 11
+        _GlowCutoff ("Glow Cutoff", Range(0.01,0.9)) = 0.16
+
+        [Header(Webs)]
+        _LeftCellSize ("Left Cell Size (World Units)", Range(0.5,10)) = 2.5
+        _LeftWebIntensity ("Left Web Intensity", Range(0,1)) = 1
+        _RightCellSize ("Right Cell Size (World Units)", Range(0.5,10)) = 1.923077
+        _RightWebIntensity ("Right Web Intensity", Range(0,1)) = 1
+        _CellJitter ("Cell Irregularity", Range(0,0.5)) = 0.5
+        _RightRotation ("Right Web Rotation (Degrees)", Range(-180,180)) = 36.8699
+
+        [Header(Motion)]
+        _LeftDriftSpeed ("Up-Left Drift Speed", Range(0,2)) = 0.32
+        _RightDriftSpeed ("Up-Right Drift Speed", Range(0,2)) = 0.3
+        _WobbleAmplitude ("Wobble Amplitude (World Units)", Range(0,0.6)) = 0.18
+        _WobbleFrequency ("Wobble Spatial Frequency", Range(0,3)) = 1
+        _WobbleSpeed ("Wobble Speed Multiplier", Range(0,4)) = 1
     }
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
-        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+        Blend SrcAlpha One, Zero One
         Cull Off
         ZWrite Off
         Pass
@@ -20,6 +40,7 @@ Shader "Diving Prototype/Ocean Water Overlay"
             #pragma fragment Frag
             #pragma target 3.5
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #define OCEAN_WATER_OVERLAY
             #include "OceanLighting.hlsl"
             struct Attributes { float3 positionOS : POSITION; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 worldPosition : TEXCOORD0; };
@@ -31,15 +52,69 @@ Shader "Diving Prototype/Ocean Water Overlay"
                 output.worldPosition = world.xy;
                 return output;
             }
+
+            // Jitters one seed around the center of each Voronoi cell.
+            float2 VoronoiSeed(float2 cell)
+            {
+                float3 hash = frac(cell.xyx * float3(.1031, .1030, .0973));
+                hash += dot(hash, hash.yzx + 33.33);
+                return .5 + _CellJitter * (frac((hash.xx + hash.yz) * hash.zy) - .5);
+            }
+
+            // The distance gap spreads the glow where several sites are nearly equidistant.
+            float VoronoiGlow(float2 position, float cellSize)
+            {
+                float2 lattice = position / cellSize;
+                float2 cell = floor(lattice);
+                float2 local = frac(lattice);
+                float firstSq = 10.0;
+                float secondSq = 10.0;
+
+                [unroll] for (int y = -1; y <= 1; y++)
+                {
+                    [unroll] for (int x = -1; x <= 1; x++)
+                    {
+                        float2 neighbor = float2(x, y);
+                        float2 seed = neighbor + VoronoiSeed(cell + neighbor) - local;
+                        float distanceSq = dot(seed, seed);
+                        secondSq = min(secondSq, max(firstSq, distanceSq));
+                        firstSq = min(firstSq, distanceSq);
+                    }
+                }
+
+                float distanceGap = (sqrt(secondSq) - sqrt(firstSq)) * cellSize;
+                float glow = exp(-_GlowSharpness * distanceGap);
+                // Give each exponential glow a finite footprint before scaling its intensity.
+                return saturate((glow - _GlowCutoff) / (1.0 - _GlowCutoff));
+            }
+
+            // Slides the webs in world space before rotating the right web's lattice.
+            float RippleOverlap(float2 position, float time)
+            {
+                const float diagonal = .70710678;
+                float2 left = position - time * _LeftDriftSpeed * float2(-diagonal, diagonal);
+                float2 right = position - time * _RightDriftSpeed * float2(diagonal, diagonal);
+                float wobbleTime = time * _WobbleSpeed;
+                float2 wobble = _WobbleAmplitude * sin(float2(
+                    dot(position, float2(.78, 1.16)) * _WobbleFrequency + wobbleTime * .85,
+                    dot(position, float2(-1.01, .68)) * _WobbleFrequency - wobbleTime * .72));
+                right -= wobble;
+                float sine, cosine;
+                sincos(radians(_RightRotation), sine, cosine);
+                float2 rotated = float2(dot(right, float2(cosine, -sine)), dot(right, float2(sine, cosine)));
+
+                float leftGlow = VoronoiGlow(left + wobble, _LeftCellSize);
+                float rightGlow = VoronoiGlow(rotated + float2(38.0, 16.0), _RightCellSize);
+                return min(leftGlow * _LeftWebIntensity, rightGlow * _RightWebIntensity);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 float light = OceanIllumination(input.worldPosition);
                 if (light < .001) return half4(0,0,0,0);
                 float time = _OceanTime * _WaterSpeed;
-                float ripples = OceanRipples(input.worldPosition * .8, time);
-                float broadWave = .5 + .5 * sin(dot(input.worldPosition, float2(.65,1.1)) + time * .5);
-                float alpha = _WaterStrength * light * (.15 * pow(broadWave, 6.0) + .25 * ripples);
-                return half4(_Color.rgb * (.7 + light * .5), alpha);
+                float overlap = RippleOverlap(input.worldPosition, time);
+                return half4(_Color.rgb * (_Color.a * _RippleIntensity * overlap), _WaterStrength * light);
             }
             ENDHLSL
         }
