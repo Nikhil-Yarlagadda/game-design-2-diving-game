@@ -9467,7 +9467,7 @@ MonoBehaviour:
   waterStrength: 0.3
   refractionTexels: 2
   waterSpeed: 0.6
-  playerLightRadius: 100
+  playerLightRadius: 0.01
   spriteMaterial: {fileID: 2100000, guid: 57d642bebfae4fa38cdc702b5ff002d3, type: 2}
   map: {fileID: 1366615275}
   blockers:
