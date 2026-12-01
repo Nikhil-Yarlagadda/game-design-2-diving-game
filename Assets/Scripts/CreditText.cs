@@ -4,6 +4,7 @@ using TMPro;
 public class CreditText : MonoBehaviour
 {
     private TextMeshProUGUI label;
+    public int v = 0;
 
     void Awake()
     {
@@ -12,7 +13,10 @@ public class CreditText : MonoBehaviour
 
     void Update()
     {
-        label.text = "Credits: " + GameState.credits;
+        if(v < 1)
+            label.text = "Credits: " + GameState.credits;
+        else
+            label.text = "C " + GameState.credits;
     }
     public void OnClicked()
     {
