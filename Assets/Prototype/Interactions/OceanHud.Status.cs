@@ -131,18 +131,18 @@ namespace DivingPrototype
             slotRow = OceanUiTheme.Node("Item Slots", hud).Place(Vector2.right, Vector2.right,
                 new Vector2(-ScreenMargin, ScreenMargin + 6), new Vector2(SlotSize * 3 + SlotGap * 2, SlotSize + 34));
             BuildWeightBar();
-            telluriumCount = Slot(slotRow, 0, "Tellurium", "Tellurium").count;
-            machineCount = Slot(slotRow, 1, "Mining Machine", "Machine").count;
+            telluriumCount = Slot(slotRow, 0, "Tellurium", "Tellurium", itemId: ItemCatalog.Ore).count;
+            machineCount = Slot(slotRow, 1, "Mining Machine", "Machine", itemId: ItemCatalog.Machine).count;
             // Not clickable: a click here would also reach the seafloor Interact() handler (inventory opens with TAB).
-            Slot(slotRow, 2, "Backpack", "Backpack", true);
+            Slot(slotRow, 2, "Backpack", "Backpack", true, iconFile: "Backpack");
 
             // Design doc HUD list: prospecting tool icon with its keybind, grayed out on cooldown; stimulant icon
             // with remaining count and keybind, only when canisters were equipped that day. Figma has no frame for
             // these, so they sit beside the tank, clear of the centred interaction prompt.
             toolRow = OceanUiTheme.Node("Tool Slots", hud).Place(Vector2.zero, Vector2.zero,
                 new Vector2(ScreenMargin + 96, ScreenMargin + 6), new Vector2(SlotSize * 2 + SlotGap, SlotSize + 8));
-            (prospectSlot, prospectCooldown) = Slot(toolRow, 0, "Prospecting Tool", "Prospector", key: "E");
-            (stimulantSlot, stimulantCount) = Slot(toolRow, 1, "Stimulant", "Stimulant", key: "R");
+            (prospectSlot, prospectCooldown) = Slot(toolRow, 0, "Prospecting Tool", "Prospector", key: "E", iconFile: "Prospector");
+            (stimulantSlot, stimulantCount) = Slot(toolRow, 1, "Stimulant", "Stimulant", key: "R", itemId: ItemCatalog.Stimulant);
             prospectCover = CooldownCover(prospectSlot, prospectCooldown);
             stimulantCooldown = CooldownCover(stimulantSlot, stimulantCount);
         }
@@ -190,9 +190,9 @@ namespace DivingPrototype
             weightBarFill.rectTransform.offsetMax = new Vector2(-2, -2);
         }
 
-        /// <summary>Builds one Figma HUD slot (slate rounded square, placeholder art, optional count and key badge), left to right in its row.</summary>
+        /// <summary>Builds one Figma HUD slot (slate rounded square, item art, optional count and key badge), left to right in its row.</summary>
         private (CanvasGroup group, TMP_Text count) Slot(RectTransform row, int index, string name, string placeholder,
-            bool ring = false, string key = null)
+            bool ring = false, string key = null, string itemId = null, string iconFile = null)
         {
             var slot = OceanUiTheme.Box(name + " Slot", row, OceanUiTheme.SlotFill, OceanUiTheme.Cyan, 9f);
             slot.rectTransform.Place(Vector2.zero, Vector2.zero, new Vector2(index * (SlotSize + SlotGap), 0), Vector2.one * SlotSize);
@@ -205,16 +205,17 @@ namespace DivingPrototype
                 halo.Fill(-5, -5, -5, -5);
                 LowTint(halo.Find("Outline")?.GetComponent<Image>(), OceanUiTheme.LowOxygenShell);
             }
-            // Placeholder art until item icons exist.
-            var art = OceanUiTheme.Box("Icon", slot.transform, OceanUiTheme.Cyan, null, 2f).rectTransform;
+            var art = OceanUiTheme.Node("Icon", slot.transform);
             art.Place(Vector2.one * .5f, Vector2.one * .5f, Vector2.zero, Vector2.one * 46f);
-            LowTint(art.GetComponent<Image>(), OceanUiTheme.LowOxygenArt);
-            var caption = OceanUiTheme.Text("Placeholder", art, font, 13, OceanUiTheme.Navy, TextAlignmentOptions.Center, placeholder);
+            var caption = OceanUiTheme.Text("Placeholder", art, font, 13, OceanUiTheme.White, TextAlignmentOptions.Center, placeholder);
             caption.rectTransform.Fill(2, 2, 2, 2);
             caption.textWrappingMode = TextWrappingModes.NoWrap;
             caption.enableAutoSizing = true;
             caption.fontSizeMin = 7;
             caption.fontSizeMax = 13;
+            var itemIcon = OceanUiTheme.CreateItemIcon(art, itemId, iconFile);
+            LowTint(itemIcon, OceanUiTheme.LowOxygenArt);
+            caption.gameObject.SetActive(itemIcon.sprite == null);
             var count = OceanUiTheme.Text("Count", slot.transform, font, 18, OceanUiTheme.White, TextAlignmentOptions.BottomRight);
             count.rectTransform.Fill(4, 3, 6, 4);
             count.textWrappingMode = TextWrappingModes.NoWrap;

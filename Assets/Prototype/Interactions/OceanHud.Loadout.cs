@@ -27,6 +27,7 @@ namespace DivingPrototype
         private TMP_Text categoryTitle, countValue, countHint, toggleName, toggleWeight, toggleState;
         private TMP_Text describedName, describedText, describedWeight, loadoutWeight, totalLabel;
         private Image weightFillImage;
+        private UnityEngine.UI.Image toggleIcon;
         private Button diveButton, toggleButton;
         private GearCategory category = GearCategory.Machine;
         private string describedTank;
@@ -142,19 +143,27 @@ namespace DivingPrototype
                 button.targetGraphic = row;
                 button.navigation = new Navigation { mode = Navigation.Mode.None };
                 button.onClick.AddListener(() => SelectCategory(kind));
-                var icon = Theme.Node("Icon", row.transform).gameObject.AddComponent<Image>();
-                icon.rectTransform.Place(new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(10, 0), new Vector2(42, 42));
-                icon.raycastTarget = false;
-                var iconLabel = Theme.Text("Placeholder", icon.transform, font, 10, Theme.Navy, TextAlignmentOptions.Center, "image");
+                var icon = Theme.Node("Icon", row.transform).Place(new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(10, 0), new Vector2(42, 42));
+                var iconLabel = Theme.Text("Placeholder", icon, font, 10, Theme.White, TextAlignmentOptions.Center, "image");
                 iconLabel.rectTransform.Fill();
+                var itemIcon = Theme.CreateItemIcon(icon);
                 var text = Theme.Text("Label", row.transform, font, 18, Theme.White, TextAlignmentOptions.MidlineLeft, label);
                 text.rectTransform.Fill(60, 2, 6, 2);
                 loadoutRefresh.Add(() =>
                 {
                     bool selected = category == kind;
+                    string itemId = kind switch
+                    {
+                        GearCategory.Machine => ItemCatalog.Machine,
+                        GearCategory.Stimulant => ItemCatalog.Stimulant,
+                        GearCategory.Tank => interactions.Loadout.Tank,
+                        GearCategory.Flippers => ItemCatalog.Flippers,
+                        _ => ItemCatalog.Camera
+                    };
+                    Theme.SetItemIcon(itemIcon, itemId);
                     row.color = selected ? Theme.Cyan : Theme.Hex("2E4A5A");
-                    icon.color = selected ? Theme.Navy : Theme.Cyan;
-                    iconLabel.color = selected ? Theme.Cyan : Theme.Navy;
+                    iconLabel.color = selected ? Theme.Navy : Theme.White;
+                    iconLabel.gameObject.SetActive(itemIcon.sprite == null);
                     text.color = selected ? Theme.Navy : Theme.White;
                 });
             }
@@ -180,11 +189,12 @@ namespace DivingPrototype
             _ => describedTank ?? interactions.Loadout.Tank
         });
 
-        /// <summary>Item art placeholder plus name and weight, shared by tank cards and the single-item panes.</summary>
-        private (TMP_Text name, TMP_Text weight) ItemCard(RectTransform card, float artSize)
+        /// <summary>Item art plus name and weight, shared by tank cards and the single-item panes.</summary>
+        private (TMP_Text name, TMP_Text weight, UnityEngine.UI.Image icon) ItemCard(RectTransform card, float artSize)
         {
-            var art = Theme.Box("Art", card, Theme.Cyan, null, 2f).rectTransform;
+            var art = Theme.Node("Art", card);
             art.Place(new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -14), new Vector2(artSize, artSize * .94f));
+            var icon = Theme.CreateItemIcon(art);
             var name = Theme.Text("Name", card, font, 18, Theme.White, TextAlignmentOptions.Center);
             // Figma keeps the caption on one line even when it is wider than the art.
             name.rectTransform.Place(new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 46),
@@ -195,7 +205,7 @@ namespace DivingPrototype
             line.color = Theme.Cyan.WithAlpha(.6f);
             var weight = Theme.WeightLabel(card, font, 18, Theme.Cyan, TextAlignmentOptions.Center);
             ((RectTransform)weight.transform.parent).Place(new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 8), new Vector2(card.rect.width - 10, 28));
-            return (name, weight);
+            return (name, weight, icon);
         }
 
         private void BuildTankCard(string tank, float x)
@@ -215,7 +225,7 @@ namespace DivingPrototype
                 pick.Tank = tank;
                 interactions.SetLoadout(pick);
             });
-            var (name, weight) = ItemCard(card, 108);
+            var (name, weight, icon) = ItemCard(card, 108);
             name.text = gear.Name;
             // Figma 257:2754: two-line tank names above the rule (113x48 Figma px; 83x34 here so "Hydrox Tank" fits one line).
             name.rectTransform.Place(new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 42), new Vector2(83, 34.1f));
@@ -223,7 +233,6 @@ namespace DivingPrototype
             name.enableAutoSizing = true;
             name.fontSizeMin = 10;
             name.fontSizeMax = 16;
-            var art = card.Find("Art").GetComponent<Image>();
             var rule = card.Find("Rule").GetComponent<Image>();
             var padlock = BuildTankPadlock(card);
             loadoutRefresh.Add(() =>
@@ -236,7 +245,8 @@ namespace DivingPrototype
                 weight.color = owned ? Theme.Cyan : Theme.MutedText;
                 weight.transform.parent.GetChild(0).GetComponent<Image>().color = weight.color;
                 name.color = owned ? Theme.White : Theme.MutedText;
-                art.color = owned ? Theme.Cyan : Theme.PanelFill;
+                Theme.SetItemIcon(icon, tank);
+                icon.color = owned ? Color.white : new Color(1f, 1f, 1f, .3f);
                 rule.color = owned ? Theme.Cyan.WithAlpha(.6f) : Theme.MutedText.WithAlpha(.35f);
                 padlock.gameObject.SetActive(!owned);
             });
@@ -258,7 +268,7 @@ namespace DivingPrototype
         {
             var frame = At(Theme.Frame("Stackable Item", countPane, Theme.Navy, Theme.Cyan).rectTransform, 10, 45, 434, 212);
             var art = Theme.Node("Item", frame).Place(Vector2.up, Vector2.up, new Vector2(14, -14), new Vector2(108, 200));
-            var (name, weight) = ItemCard(art, 108);
+            var (name, weight, icon) = ItemCard(art, 108);
             Text(Theme.Node("Heading", frame).Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(150, -42), new Vector2(268, 46)),
                 "Inventory Count", 34, Theme.Cyan);
             var controls = Theme.Frame("Controls", frame, Theme.Navy, Theme.Cyan).rectTransform
@@ -291,6 +301,7 @@ namespace DivingPrototype
                 var item = DescribedItem;
                 int count = machine ? interactions.Loadout.Machines : interactions.Loadout.Stimulants;
                 int owned = ItemCatalog.Count(GameState.inventory, item.Id);
+                Theme.SetItemIcon(icon, item.Id);
                 name.text = item.Name;
                 weight.text = $"{item.Weight} lbs";
                 countValue.text = $"{count} / {owned}";
@@ -304,7 +315,7 @@ namespace DivingPrototype
         {
             var frame = At(Theme.Frame("Single Item", togglePane, Theme.Navy, Theme.Cyan).rectTransform, 10, 45, 434, 212);
             var art = Theme.Node("Item", frame).Place(Vector2.up, Vector2.up, new Vector2(14, -14), new Vector2(108, 200));
-            (toggleName, toggleWeight) = ItemCard(art, 108);
+            (toggleName, toggleWeight, toggleIcon) = ItemCard(art, 108);
             toggleState = Theme.Text("State", frame, font, 22, Theme.Cyan, TextAlignmentOptions.Center);
             toggleState.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(150, -50), new Vector2(268, 40));
             toggleButton = Theme.Button("Equip", frame, font, 24, Theme.ButtonStyle.Primary, () =>
@@ -321,6 +332,8 @@ namespace DivingPrototype
                 var item = DescribedItem;
                 bool owned = ItemCatalog.Count(GameState.inventory, item.Id) > 0;
                 bool equipped = category == GearCategory.Flippers ? interactions.Loadout.Flippers : interactions.Loadout.Camera;
+                Theme.SetItemIcon(toggleIcon, item.Id);
+                toggleIcon.color = owned ? Color.white : new Color(1f, 1f, 1f, .3f);
                 toggleName.text = item.Name;
                 toggleWeight.text = $"{item.Weight} lbs";
                 toggleState.text = !owned ? "Not owned" : equipped ? "Equipped" : "Not equipped";
@@ -334,9 +347,10 @@ namespace DivingPrototype
         {
             var outer = At(Theme.Frame("Description", layout, Theme.Navy, Theme.Cyan).rectTransform, 762, 138, 233, 282);
             var card = Theme.Frame("Card", outer, Theme.DarkGray, Theme.Cyan).rectTransform.Fill(8, 8, 8, 8);
-            var art = Theme.Box("Art", card, Theme.Navy, null, 1f).rectTransform;
+            var art = Theme.Node("Art", card);
             art.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -18), new Vector2(92, 92));
-            Text(art, "image", 16, Theme.White);
+            var artPlaceholder = Text(art, "image", 16, Theme.White);
+            var itemIcon = Theme.CreateItemIcon(art);
             describedName = Theme.Text("Name", card, font, 18, Theme.White, TextAlignmentOptions.TopLeft);
             describedName.rectTransform.Place(new Vector2(0, 1), new Vector2(0, 1), new Vector2(116, -22), new Vector2(96, 92));
             describedName.enableAutoSizing = true;
@@ -354,6 +368,8 @@ namespace DivingPrototype
             loadoutRefresh.Add(() =>
             {
                 var item = DescribedItem;
+                Theme.SetItemIcon(itemIcon, item.Id);
+                artPlaceholder.gameObject.SetActive(itemIcon.sprite == null);
                 describedName.text = item.Name;
                 describedText.text = item.Description;
                 describedWeight.text = $"{item.Weight} lbs";
@@ -380,10 +396,10 @@ namespace DivingPrototype
                 var (id, label) = slots[i];
                 var box = Theme.Frame(label + " Slot", layout, Theme.Navy, Theme.Cyan);
                 At(box.rectTransform, 293 + i * 71, 492, 64, 64);
-                var art = Theme.Box("Art", box.transform, Theme.Cyan, null, 1f);
-                art.rectTransform.Place(Vector2.one * .5f, Vector2.one * .5f, Vector2.zero, new Vector2(42, 40));
-                var caption = Theme.Text("Placeholder", art.transform, font, 10, Theme.Navy, TextAlignmentOptions.Center, label);
+                var art = Theme.Node("Art", box.transform).Place(Vector2.one * .5f, Vector2.one * .5f, Vector2.zero, new Vector2(42, 40));
+                var caption = Theme.Text("Placeholder", art, font, 10, Theme.White, TextAlignmentOptions.Center, label);
                 caption.rectTransform.Fill(1, 1, 1, 1);
+                var itemIcon = Theme.CreateItemIcon(art);
                 var count = Theme.Text("Count", box.transform, font, 20, Theme.White, TextAlignmentOptions.BottomRight);
                 count.rectTransform.Fill(2, 0, 4, 2);
                 loadoutRefresh.Add(() =>
@@ -391,6 +407,8 @@ namespace DivingPrototype
                     var pick = interactions.Loadout;
                     int amount = id == null ? 1 : id == ItemCatalog.Machine ? pick.Machines : id == ItemCatalog.Stimulant ? pick.Stimulants
                         : id == ItemCatalog.Flippers ? (pick.Flippers ? 1 : 0) : (pick.Camera ? 1 : 0);
+                    Theme.SetItemIcon(itemIcon, id ?? pick.Tank);
+                    caption.gameObject.SetActive(itemIcon.sprite == null);
                     art.gameObject.SetActive(amount > 0);
                     count.text = amount > 1 ? amount.ToString() : "";
                 });

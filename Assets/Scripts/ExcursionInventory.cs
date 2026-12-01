@@ -34,7 +34,7 @@ public class ExcursionInventory : MonoBehaviour
     private TMP_Text titleLabel, tankHeader, weightLabel;
     private TMP_Text detailName, details, detailWeight, detailQuantity, detailArtPlaceholder;
     private TMP_Text dropCountText, transferButtonLabel, lessLabel, moreLabel, maxLabel;
-    private Image weightBarFill, detailIcon, detailArtBg;
+    private Image weightBarFill, detailIcon;
     private RectTransform detailCard, detailWeightRow, detailArtBox, dropControls, helpPanel;
     private RectTransform countBoxRect, lessRect, moreRect, maxRect, transferRect, cancelRect;
     private ScrollRect gridScroll, helpScroll;
@@ -50,10 +50,16 @@ public class ExcursionInventory : MonoBehaviour
     void Awake()
     {
         ocean = FindAnyObjectByType<OceanInteractions>();
+        foreach (var definition in ItemCatalog.All)
+        {
+            var sprite = Theme.ItemIcon(definition.Id);
+            if (sprite != null) icons[definition.Id] = sprite;
+        }
+        // Serialized entries remain available as per-scene overrides for the shared Resources art.
         foreach (var info in itemInfos)
         {
             var definition = ItemCatalog.Find(info.itemName);
-            if (definition != null) icons[definition.Id] = info.sprite;
+            if (definition != null && info.sprite != null) icons[definition.Id] = info.sprite;
         }
         for (int i = 0; i < columns * rows; i++)
         {
@@ -186,10 +192,7 @@ public class ExcursionInventory : MonoBehaviour
         detailCard = At(cardFrame.rectTransform, 970, 342, 438, 607);
 
         detailArtBox = At(Theme.Node("Art", detailCard), 52, 40, 141, 134);
-        detailArtBg = detailArtBox.gameObject.AddComponent<Image>();
-        detailArtBg.color = Theme.Cyan;
-        detailArtBg.raycastTarget = false;
-        detailArtPlaceholder = Theme.Text("Placeholder", detailArtBox, font, Theme.Fig(20), Theme.Navy, TextAlignmentOptions.Center, "image");
+        detailArtPlaceholder = Theme.Text("Placeholder", detailArtBox, font, Theme.Fig(20), Theme.White, TextAlignmentOptions.Center, "image");
         detailArtPlaceholder.rectTransform.Fill();
         detailIcon = Theme.Node("Sprite", detailArtBox).Fill().gameObject.AddComponent<Image>();
         detailIcon.preserveAspect = true;
@@ -392,9 +395,7 @@ public class ExcursionInventory : MonoBehaviour
         {
             detailArtBox.gameObject.SetActive(true);
             icons.TryGetValue(item.Id, out var sprite);
-            detailIcon.sprite = sprite;
-            detailIcon.enabled = sprite != null;
-            detailArtBg.enabled = sprite == null;
+            Theme.SetItemIcon(detailIcon, sprite);
             detailArtPlaceholder.gameObject.SetActive(sprite == null);
         }
     }

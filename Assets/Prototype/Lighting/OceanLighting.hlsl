@@ -8,7 +8,7 @@ CBUFFER_START(UnityPerMaterial)
     float _SpillIntensity, _SpillFadeStart, _SpillRange;
     float _PlayerLightRadius, _HaloFeather, _PlayerHaloStrength;
     float _SelfBlocker, _Reveal, _EnableExternalAlpha;
-    float _SceneryEffects, _ObstacleEffects;
+    float _SceneryEffects, _ObstacleEffects, _RequireBeam;
     float4 _SpriteUVRect, _WorldToSpriteU, _WorldToSpriteV;
     float _WaterStrength, _RefractionTexels, _WaterSpeed, _OceanTime, _BubbleStyle;
     int _BlockerCount;
