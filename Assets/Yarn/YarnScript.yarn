@@ -770,7 +770,7 @@ Jonah: …
 
 title: Bed
 ---
-Do you want to start a new day?
+Player: Do I want to start a new day?
 -> Yes
     <<NewDay>>
 -> No
@@ -778,17 +778,17 @@ Do you want to start a new day?
 
 title: Bedearly
 ---
-I should check on all of my crew members before sleeping.
+Player: I should check on all of my crew members before sleeping.
 ===
 
 title: Beddraft
 ---
-I should tell the Company about the orange slime in the air filter.
+Player: I should tell the Company about the orange slime in the air filter.
 ===
 
 title: Bedterminal
 ---
-I should check if management replied to my request.
+Player: I should check if management replied to my request.
 ===
 
 title: FungusSpread
