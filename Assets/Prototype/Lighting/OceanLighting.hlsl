@@ -1,5 +1,7 @@
 #ifndef OCEAN_LIGHTING_INCLUDED
 #define OCEAN_LIGHTING_INCLUDED
+// Keep in sync with FlashlightController.MaxEdges.
+#define OCEAN_MAX_EDGES 1024
 CBUFFER_START(UnityPerMaterial)
     half4 _Color;
     float4 _FlashlightOrigin, _FlashlightDirection;
@@ -9,13 +11,15 @@ CBUFFER_START(UnityPerMaterial)
     float _PlayerLightRadius, _HaloFeather, _PlayerHaloStrength;
     float _SelfBlocker, _Reveal, _EnableExternalAlpha;
     float _SceneryEffects, _ObstacleEffects, _RequireBeam;
+    float _TerrainSurface;
+    float4 _KelpFlow;
     float4 _SpriteUVRect, _WorldToSpriteU, _WorldToSpriteV;
     float _WaterStrength, _RefractionTexels, _WaterSpeed, _OceanTime, _BubbleStyle;
     int _BlockerCount;
     float4 _BlockerRowsX[32], _BlockerRowsY[32];
-    int _EdgeCount, _KelpEdgeCount;
-    float4 _PolygonEdges[256];
-    float _EdgeOwners[256];
+    int _EdgeCount;
+    float4 _PolygonEdges[OCEAN_MAX_EDGES];
+    float _EdgeOwners[OCEAN_MAX_EDGES];
 #if defined(OCEAN_WATER_OVERLAY)
     float _RippleIntensity, _GlowSharpness, _GlowCutoff;
     float _LeftCellSize, _RightCellSize, _CellJitter, _RightRotation;
@@ -62,7 +66,7 @@ bool OceanSlab(float start, float step, inout float enter, inout float exit)
     return enter <= exit;
 }
 
-// Opaque geometry is packed first. The first kelp crossing halves the forward light.
+// A ray that intersects a solid blocker cannot transmit forward light.
 float OceanTransmission(float2 endpoint)
 {
     float2 ray = endpoint - _FlashlightOrigin.xy;
@@ -77,10 +81,9 @@ float OceanTransmission(float2 endpoint)
         if (OceanSlab(start.x, step.x, enter, exit) && OceanSlab(start.y, step.y, enter, exit)
             && exit > 0.00001 && enter < 1.0) return 0.0;
     }
-    [loop] for (int e = 0; e < min(_EdgeCount, 256); e++)
+    [loop] for (int e = 0; e < min(_EdgeCount, OCEAN_MAX_EDGES); e++)
     {
-        bool isKelp = e >= _EdgeCount - _KelpEdgeCount;
-        if (!isKelp && (int)_EdgeOwners[e] == (int)_SelfBlocker) continue;
+        if ((int)_EdgeOwners[e] == (int)_SelfBlocker) continue;
         float2 a = _PolygonEdges[e].xy;
         float2 edge = _PolygonEdges[e].zw - a;
         float2 offset = a - _FlashlightOrigin.xy;
@@ -88,7 +91,7 @@ float OceanTransmission(float2 endpoint)
         if (abs(divisor) < 0.000001) continue;
         float t = (offset.x * edge.y - offset.y * edge.x) / divisor;
         float u = (offset.x * ray.y - offset.y * ray.x) / divisor;
-        if (t > 0.00001 && t < 0.99999 && u >= 0.0 && u <= 1.0) return isKelp ? 0.5 : 0.0;
+        if (t > 0.00001 && t < 0.99999 && u >= 0.0 && u <= 1.0) return 0.0;
     }
     return 1.0;
 }

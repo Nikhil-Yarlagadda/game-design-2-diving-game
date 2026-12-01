@@ -24,6 +24,11 @@ Shader "Diving Prototype/Ocean Flashlight"
         [PerRendererData] _SceneryEffects ("Scenery Effects", Float) = 0
         [PerRendererData] _ObstacleEffects ("Obstacle Effects", Float) = 0
         [PerRendererData] _SpriteUVRect ("Sprite UV Bounds", Vector) = (0,0,1,1)
+        [PerRendererData] _TerrainSurface ("Terrain Surface", Float) = 0
+        _SandTexture ("Seabed", 2D) = "white" {}
+        _RockTexture ("Stone", 2D) = "white" {}
+        _KelpTexture ("Kelp", 2D) = "white" {}
+        _ChasmTexture ("Chasm Floor", 2D) = "black" {}
         _PlayerLightRadius ("Player Light Radius", Float) = 0.75
         _FlashlightOrigin ("Origin", Vector) = (0,0,0,0)
         _FlashlightDirection ("Direction", Vector) = (1,0,0,0)
@@ -69,6 +74,7 @@ Shader "Diving Prototype/Ocean Flashlight"
             SAMPLER(sampler_AlphaTex);
             float4 _MainTex_TexelSize;
             #include "OceanLighting.hlsl"
+            #include "OceanTerrain.hlsl"
 
             Varyings FlashlightVertex(Attributes input)
             {
@@ -87,6 +93,15 @@ Shader "Diving Prototype/Ocean Flashlight"
 
             half4 FlashlightFragment(Varyings input) : SV_Target
             {
+                if (_TerrainSurface > 0.5)
+                {
+                    half4 terrain = SampleOceanTerrain(input.uv, input.worldPosition);
+                    terrain.a *= input.color.a;
+                    clip(terrain.a - 0.002);
+                    float terrainLight = _AmbientBrightness >= 1.0 ? 1.0 : OceanIllumination(input.worldPosition);
+                    terrain.rgb *= lerp(saturate(_AmbientBrightness), 1.0, terrainLight);
+                    return terrain;
+                }
                 half4 sampled = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 if (_EnableExternalAlpha > 0.0)
                     sampled.a = lerp(sampled.a, SAMPLE_TEXTURE2D(_AlphaTex, sampler_AlphaTex, input.uv).r, _EnableExternalAlpha);
