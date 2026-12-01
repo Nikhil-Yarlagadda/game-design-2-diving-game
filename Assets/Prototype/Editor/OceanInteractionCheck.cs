@@ -61,10 +61,22 @@ namespace DivingPrototype
                 var grid = interactions.oceanMap.transform.Cast<Transform>().Where(t=>t.name.StartsWith("Grid X "))
                     .OrderBy(t=>t.position.x).Take(2).ToArray();
                 FlashlightCheck.Near(grid[1].position.x-grid[0].position.x,3.2f,"Scaled reference square is 3.2 world units",.001f);
+                FlashlightCheck.Require(interactions.oceanMap.transform.Cast<Transform>()
+                    .Where(t => t.name.StartsWith("Grid X ") || t.name.StartsWith("Grid Y "))
+                    .All(t => !t.GetComponent<SpriteRenderer>().enabled), "Reference grid is hidden");
+                var seabed = interactions.oceanMap.transform.Find("Seabed").GetComponent<SpriteRenderer>().bounds;
+                var walls = interactions.oceanMap.GetComponentsInChildren<BoxCollider2D>().Where(b => b.name == "Boundary").ToArray();
+                FlashlightCheck.Require(walls.Length == 4, "Seabed has four boundary walls");
+                FlashlightCheck.Near(walls.OrderBy(b => b.bounds.center.x).First().bounds.max.x, seabed.min.x, "West wall meets seabed");
+                FlashlightCheck.Near(walls.OrderBy(b => b.bounds.center.x).Last().bounds.min.x, seabed.max.x, "East wall meets seabed");
+                FlashlightCheck.Near(walls.OrderBy(b => b.bounds.center.y).First().bounds.max.y, seabed.min.y, "South wall meets seabed");
+                FlashlightCheck.Near(walls.OrderBy(b => b.bounds.center.y).Last().bounds.min.y, seabed.max.y, "North wall meets seabed");
                 FlashlightCheck.Require(interactions.oceanMap.GetComponentsInChildren<SpriteRenderer>(true)
                     .Where(r=>r.GetComponentInParent<OceanTarget>(true) == null)
-                    .All(r=>r.sharedMaterial.shader.name=="Universal Render Pipeline/2D/Sprite-Unlit-Default"),
-                    "Saved map previews in terrain colors without gameplay lighting");
+                    .All(r => r.TryGetComponent<OceanTerrainSprite>(out _)
+                        ? r.sharedMaterial.shader.name == "Diving Prototype/Ocean Flashlight" && r.sharedMaterial.GetFloat("_AmbientBrightness") == 1f
+                        : r.sharedMaterial.shader.name == "Universal Render Pipeline/2D/Sprite-Unlit-Default"),
+                    "Saved map previews with authored terrain art and without gameplay lighting");
                 var mines = targets.Where(t => t.kind == OceanTarget.TargetKind.MiningSpot).ToArray();
                 var hud = scene.GetRootGameObjects().Select(o => o.GetComponent<OceanHud>()).First(o => o != null);
                 FlashlightCheck.Require(hud.hydroxRoot!=null && hud.hydroxFill.parent==hud.hydroxRoot,"Hydrox HUD is saved and wired");
@@ -97,14 +109,14 @@ namespace DivingPrototype
                 var kelp = Enumerable.Range(0, kelpZones.arraySize)
                     .Select(i => (PolygonCollider2D)kelpZones.GetArrayElementAtIndex(i).objectReferenceValue)
                     .ToArray();
-                int edgeCount = kelp.Sum(zone => zone.GetTotalPointCount());
+                int edgeCount = 0;
                 for (int i = 0; i < polygons.arraySize; i++)
                 {
                     var p = (PolygonCollider2D)polygons.GetArrayElementAtIndex(i).objectReferenceValue;
                     FlashlightCheck.Require(!p.name.StartsWith("Chasm") && !kelp.Contains(p), "Chasms and kelp stay out of the solid shadow list");
                     edgeCount += p.GetTotalPointCount();
                 }
-                FlashlightCheck.Require(edgeCount <= 256 && edgeCount > 0, "Polygon shader capacity");
+                FlashlightCheck.Require(edgeCount <= FlashlightController.MaxEdges && edgeCount > 0, "Polygon shader capacity");
                 FlashlightCheck.Require(interactions.obstacles.Where(b => b.name.StartsWith("Kelp")).All(b => b.isTrigger), "Kelp passable");
                 FlashlightCheck.Require(interactions.obstacles.Where(b => b.name.StartsWith("Rock") || b.name.StartsWith("Chasm")).All(b => !b.isTrigger), "Rocks and chasms solid");
                 FlashlightCheck.Require(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == "Assets/Scenes/Interior.unity"), "Interior included in build");
@@ -140,8 +152,8 @@ namespace DivingPrototype
                 material.SetVector("_FlashlightOrigin", Vector4.zero); material.SetVector("_FlashlightDirection", Vector2.right);
                 material.SetFloat("_ConeAngle", 60); material.SetFloat("_HalfStrengthDistance", 10); material.SetFloat("_AmbientBrightness", 0); material.SetFloat("_PlayerLightRadius", .5f); material.SetFloat("_SelfBlocker", -1);
                 material.SetFloat("_PlayerHaloStrength", 0);
-                var edges = new Vector4[256]; edges[0]=new Vector4(3,-1,5,-1); edges[1]=new Vector4(5,-1,5,1); edges[2]=new Vector4(5,1,3,1); edges[3]=new Vector4(3,1,3,-1);
-                var owners = Enumerable.Repeat(32f,256).ToArray();
+                var edges = new Vector4[FlashlightController.MaxEdges]; edges[0]=new Vector4(3,-1,5,-1); edges[1]=new Vector4(5,-1,5,1); edges[2]=new Vector4(5,1,3,1); edges[3]=new Vector4(3,1,3,-1);
+                var owners = Enumerable.Repeat(32f,FlashlightController.MaxEdges).ToArray();
                 material.SetVectorArray("_PolygonEdges",edges); material.SetFloatArray("_EdgeOwners",owners);
                 target.Create();
                 Func<Vector2,float> sample = p => { FlashlightCheck.Render(camera,target,pixels); var v=camera.WorldToViewportPoint(p); return pixels.GetPixel(Mathf.Clamp((int)(v.x*256),0,255),Mathf.Clamp((int)(v.y*256),0,255)).r; };
@@ -155,7 +167,14 @@ namespace DivingPrototype
                 FlashlightCheck.Near(sample(new Vector2(6,0)),0,"Other polygon still blocks",.005f);
                 material.SetFloat("_Reveal",1);
                 FlashlightCheck.Require(sample(new Vector2(-3,0))>.99f,"Prospecting highlight visible outside beam");
-                Debug.Log("Ocean polygon GPU checks passed: shadow, self exclusion and prospect reveal.");
+                material.SetFloat("_Reveal", 0f);
+                material.SetFloat("_TerrainSurface", (float)OceanTerrainSprite.Surface.Kelp);
+                material.SetVector("_FlashlightOrigin", new Vector4(2f, 0f, 0f, 0f));
+                var kelpSample = new Vector2(2.25f, 0f);
+                FlashlightCheck.Require(sample(kelpSample) > .1f, "The flashlight reveals kelp color");
+                material.SetVector("_FlashlightDirection", Vector2.left);
+                FlashlightCheck.Near(sample(kelpSample), 0f, "Kelp stays dark outside the flashlight", .005f);
+                Debug.Log("Ocean polygon GPU checks passed: solid shadows, self exclusion, prospect reveal, and flashlight visibility on kelp.");
             }
             finally
             {
