@@ -158,6 +158,94 @@ namespace DivingPrototype
         public static Sprite WeightIcon => Cached("weight-icon", () => Resources.Load<Sprite>("OceanUi/WeightIcon"));
         /// <summary>Figma padlock (equip screen "Group 65") drawn over gear the player does not own.</summary>
         public static Sprite LockIcon => Cached("lock-icon", () => Resources.Load<Sprite>("OceanUi/LockIcon"));
+
+        /// <summary>Breathing room around the trimmed art inside the square icon frame.</summary>
+        private const float ItemIconPadding = 1.15f;
+
+        private static string ItemIconFile(string itemId) => ItemCatalog.Find(itemId)?.Id switch
+        {
+            ItemCatalog.Ore => "Tellurium",
+            ItemCatalog.Machine => "MiningMachine",
+            ItemCatalog.Flippers => "Flippers",
+            ItemCatalog.Camera => "Camera",
+            ItemCatalog.CrewPhoto => "CrewmatePhoto",
+            ItemCatalog.EyePhoto => "EyeofAbyss",
+            ItemCatalog.LightTank => "NoviceDive",
+            ItemCatalog.MediumTank => "AdvancedDive",
+            ItemCatalog.HeavyTank => "IntrepidDiving",
+            ItemCatalog.Medicine => "Medicine",
+            ItemCatalog.Stimulant => "StimulantCaniste",
+            ItemCatalog.Fungus => "Fungus",
+            _ => null
+        };
+
+        /// <summary>
+        /// Loads the shared item art used by inventory, loadout, and HUD icons. Unity has already trimmed the
+        /// transparent margins; cropping that trimmed area to a centred square makes every icon sit in the
+        /// middle of its box at the same visual size, whatever the box's aspect ratio.
+        /// </summary>
+        public static Sprite ItemIcon(string itemId) => Icon(ItemIconFile(itemId));
+
+        /// <summary>Loads any icon file by name with the same centred crop as catalog items.</summary>
+        public static Sprite Icon(string file) =>
+            file == null ? null : Cached("item-icon-" + file, () => CreateItemSprite(file, 100f));
+
+        /// <summary>The same centred art as a one-unit sprite for seafloor SpriteRenderers.</summary>
+        public static Sprite ItemWorldIcon(string itemId)
+        {
+            string file = ItemIconFile(itemId);
+            return file == null ? null : Cached("item-world-" + file, () =>
+            {
+                var sprite = ItemIcon(itemId);
+                if (sprite == null) return null;
+                // Re-create at a unit-per-icon scale so the prefab's existing world scale still applies.
+                return Sprite.Create(sprite.texture, sprite.rect, Vector2.one * .5f, sprite.rect.width, 0,
+                    SpriteMeshType.FullRect);
+            });
+        }
+
+        private static Sprite CreateItemSprite(string file, float pixelsPerUnit)
+        {
+            var texture = Resources.Load<Texture2D>("OceanUi/ItemsIcons/" + file);
+            if (texture == null) return null;
+            var trimmed = Resources.Load<Sprite>("OceanUi/ItemsIcons/" + file);
+            var content = trimmed != null ? trimmed.textureRect : new Rect(0, 0, texture.width, texture.height);
+            return Sprite.Create(texture, CenteredSquare(content, texture.width, texture.height),
+                Vector2.one * .5f, pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        }
+
+        /// <summary>Expands the trimmed art to a centred square, clamped so the square stays inside the texture.</summary>
+        private static Rect CenteredSquare(Rect content, int textureWidth, int textureHeight)
+        {
+            float side = Mathf.Min(Mathf.Max(content.width, content.height) * ItemIconPadding, textureWidth, textureHeight);
+            return new Rect(
+                Mathf.Clamp(content.center.x - side * .5f, 0f, textureWidth - side),
+                Mathf.Clamp(content.center.y - side * .5f, 0f, textureHeight - side),
+                side, side);
+        }
+
+        /// <summary>Creates a dedicated icon layer filling its parent box.</summary>
+        public static UnityEngine.UI.Image CreateItemIcon(RectTransform parent, string itemId = null, string iconFile = null)
+        {
+            var image = Node("Item Icon", parent).Fill().gameObject.AddComponent<UnityEngine.UI.Image>();
+            SetItemIcon(image, itemId);
+            if (image.sprite == null && iconFile != null) SetItemIcon(image, Icon(iconFile));
+            return image;
+        }
+
+        public static void SetItemIcon(UnityEngine.UI.Image image, string itemId) => SetItemIcon(image, ItemIcon(itemId));
+
+        public static void SetItemIcon(UnityEngine.UI.Image image, Sprite sprite)
+        {
+            image.sprite = sprite;
+            image.type = UnityEngine.UI.Image.Type.Simple;
+            image.enabled = sprite != null;
+            image.color = Color.white;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            image.rectTransform.localScale = Vector3.one;
+        }
+
         /// <summary>Plain white square, needed by Filled images (cooldown wipes).</summary>
         public static Sprite Solid => Cached("solid", () => ShapeSprite(4, (u, v) => 1f));
 

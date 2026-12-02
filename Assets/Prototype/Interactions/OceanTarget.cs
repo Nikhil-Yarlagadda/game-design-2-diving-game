@@ -113,6 +113,20 @@ namespace DivingPrototype
             renderer.enabled = false;
             return renderer;
         }
+        private void Start() => ApplyItemIcon();
+
+        /// <summary>Shows the shared item art on seafloor deliveries and drops set up after instantiation.</summary>
+        public void ApplyItemIcon()
+        {
+            if (kind != TargetKind.Item || string.IsNullOrEmpty(itemName)) return;
+            var renderer = GetComponent<SpriteRenderer>();
+            if (renderer == null) return;
+            var sprite = OceanUiTheme.ItemWorldIcon(itemName);
+            if (sprite == null) return;
+            renderer.sprite = sprite;
+            renderer.color = Color.white;
+        }
+
         private void Awake()
         {
             if (kind != TargetKind.MiningSpot) return;

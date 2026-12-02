@@ -29,6 +29,7 @@ Shader "Diving Prototype/Ocean Flashlight"
         _FlashlightDirection ("Direction", Vector) = (1,0,0,0)
         [HideInInspector] _SelfBlocker ("Self Blocker", Float) = -1
         [PerRendererData] _Reveal ("Highlight Reveal", Range(0,1)) = 0
+        [PerRendererData] _RequireBeam ("Require Flashlight Beam", Float) = 0
         [HideInInspector] _RendererColor ("Renderer Color", Color) = (1,1,1,1)
         [HideInInspector] _AlphaTex ("External Alpha", 2D) = "white" {}
         [HideInInspector] _EnableExternalAlpha ("Enable External Alpha", Float) = 0
@@ -90,6 +91,12 @@ Shader "Diving Prototype/Ocean Flashlight"
                 if (_EnableExternalAlpha > 0.0)
                     sampled.a = lerp(sampled.a, SAMPLE_TEXTURE2D(_AlphaTex, sampler_AlphaTex, input.uv).r, _EnableExternalAlpha);
                 half4 color = sampled * input.color;
+                if (_RequireBeam > 0.0 && color.a > 0.0)
+                {
+                    float beam = OceanForwardLight(input.worldPosition - _FlashlightOrigin.xy);
+                    color.a *= beam > 0.0 ? beam * OceanTransmission(input.worldPosition) : 0.0;
+                    return color;
+                }
                 if (color.a == 0.0 || _Reveal >= 1.0 || _AmbientBrightness >= 1.0) return color;
                 float light = OceanIllumination(input.worldPosition);
                 if (_SceneryEffects > 0.0 && light > 0.0)

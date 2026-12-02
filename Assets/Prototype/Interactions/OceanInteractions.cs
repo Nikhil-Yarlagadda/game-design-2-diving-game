@@ -318,6 +318,8 @@ namespace DivingPrototype
             item.itemName = definition.Id;
             item.displayName = definition.Name;
             item.name = "Purchased " + definition.Id + " " + (DeliveredItemCount + 1);
+            item.ApplyItemIcon();
+            flashlight?.RegisterPickup(item);
             item.gameObject.SetActive(true);
             deliveries.Add(item);
             System.Array.Resize(ref targets, targets.Length + 1);
@@ -971,6 +973,8 @@ namespace DivingPrototype
             drop.displayName = item.Name;
             drop.name = "Dropped " + item.Name;
             drop.transform.position = point;
+            drop.ApplyItemIcon();
+            flashlight?.RegisterPickup(drop);
             drop.gameObject.SetActive(true);
 
             var list = new System.Collections.Generic.List<OceanTarget>(targets);

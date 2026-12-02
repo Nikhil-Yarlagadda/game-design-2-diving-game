@@ -65,6 +65,9 @@ namespace DivingPrototype
         public float EquippedConeBonus { get; set; }
         public Camera AimCamera => aimCamera;
         private readonly System.Collections.Generic.List<Material> lightingMaterials = new System.Collections.Generic.List<Material>(4);
+        private readonly List<(SpriteRenderer Renderer, Material Material, MaterialPropertyBlock Properties)> pickupSprites =
+            new List<(SpriteRenderer, Material, MaterialPropertyBlock)>();
+        private static readonly int RequireBeamId = Shader.PropertyToID("_RequireBeam");
 
         public void RegisterLightingMaterial(Material material)
         {
@@ -72,6 +75,29 @@ namespace DivingPrototype
         }
 
         public void UnregisterLightingMaterial(Material material) => lightingMaterials.Remove(material);
+
+        public void RegisterPickup(OceanTarget pickup)
+        {
+            if (instance == null) return;
+            pickupSprites.RemoveAll(entry => entry.Renderer == null);
+            Register(pickup.GetComponent<SpriteRenderer>());
+            Register(pickup.highlight);
+
+            void Register(SpriteRenderer renderer)
+            {
+                if (renderer == null || System.Array.IndexOf(sprites, renderer) >= 0 ||
+                    pickupSprites.Exists(entry => entry.Renderer == renderer)) return;
+                var original = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(original);
+                pickupSprites.Add((renderer, renderer.sharedMaterial, original));
+                renderer.sharedMaterial = instance;
+                var properties = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(properties);
+                properties.SetFloat(SelfId, -1f);
+                properties.SetFloat(RequireBeamId, 1f);
+                renderer.SetPropertyBlock(properties);
+            }
+        }
 
         private void OnEnable()
         {
@@ -100,6 +126,9 @@ namespace DivingPrototype
                 for (int b = 0; b < polygonBlockers.Length; b++)
                     if (polygonBlockers[b] != null && polygonBlockers[b].gameObject == sprites[i].gameObject) self = 32 + b;
                 properties.SetFloat(SelfId, self);
+                var target = sprites[i].GetComponentInParent<OceanTarget>(true);
+                if (target != null && target.kind == OceanTarget.TargetKind.Item)
+                    properties.SetFloat(RequireBeamId, 1f);
                 bool scenery = i < mapSprites.Length && !sprites[i].name.Contains("Highlight");
                 properties.SetFloat("_SceneryEffects", scenery ? 1f : 0f);
                 properties.SetFloat("_ObstacleEffects", scenery && self >= 0 ? 1f : 0f);
@@ -284,6 +313,13 @@ namespace DivingPrototype
                     sprites[i].sharedMaterial = originalMaterials[i];
                     sprites[i].SetPropertyBlock(originalProperties[i]);
                 }
+            foreach (var (renderer, material, properties) in pickupSprites)
+                if (renderer != null)
+                {
+                    renderer.sharedMaterial = material;
+                    renderer.SetPropertyBlock(properties);
+                }
+            pickupSprites.Clear();
             if (aimCamera != null) aimCamera.backgroundColor = originalBackground;
             UnregisterLightingMaterial(instance);
             if (Application.isPlaying) Destroy(instance);

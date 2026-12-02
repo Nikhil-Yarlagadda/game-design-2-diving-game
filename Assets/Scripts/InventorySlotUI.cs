@@ -23,7 +23,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
     private static readonly Color EmptyBorder = Theme.Cyan.WithAlpha(.35f);
 
     private Button button;
-    private Image frameImage, artBg;
+    private Image frameImage;
     private Image[] borderEdges;
     private RectTransform artRect;
     private bool initialized, selected;
@@ -54,9 +54,6 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
         }
 
         artRect = Theme.Node("Art", transform).Place(Vector2.one * .5f, Vector2.one * .5f, Vector2.zero, Theme.Fig(68, 68));
-        artBg = artRect.gameObject.AddComponent<Image>();
-        artBg.color = Theme.Cyan;
-        artBg.raycastTarget = false;
 
         if (icon != null)
         {
@@ -72,7 +69,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
             nameText.rectTransform.SetParent(artRect, false);
             nameText.rectTransform.Fill(3, 3, 3, 3);
             nameText.font = font;
-            nameText.color = Theme.Navy;
+            nameText.color = Theme.White;
             nameText.alignment = TextAlignmentOptions.Center;
             nameText.enableAutoSizing = true;
             nameText.fontSizeMin = 7f;
@@ -103,10 +100,8 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
         EnsureInitialized();
         ItemName = itemName;
         button.interactable = true;
-        icon.sprite = sprite;
-        icon.enabled = sprite != null;
+        Theme.SetItemIcon(icon, sprite);
         artRect.gameObject.SetActive(true);
-        artBg.enabled = sprite == null;
         nameText.text = sprite == null ? ItemCatalog.Find(itemName)?.Name ?? itemName : "";
         countText.text = count > 1 ? count.ToString() : "";
         ApplyVisual();
@@ -119,7 +114,6 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
         selected = false;
         button.interactable = false;
         icon.enabled = false;
-        artBg.enabled = false;
         artRect.gameObject.SetActive(false);
         nameText.text = "";
         countText.text = "";
