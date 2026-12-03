@@ -7,8 +7,11 @@ public class NPC : MonoBehaviour, IClickable
     public string dialogueStartNode;
     public Sprite portrait;
     [SerializeField] private DialogueRunner runner;
+    [SerializeField] private Room r;
+
 
     private bool conversationInProgress;
+
 
     /// <summary>Starts this character’s dialogue in the current room.</summary>
     public async void OnClicked()
@@ -21,9 +24,9 @@ public class NPC : MonoBehaviour, IClickable
         {
             await runner.StartDialogue(dialogueStartNode + GameState.days);
             GameState.npcsTalks.Add(npcId);
-            if (alreadyTalked && runner.TryGetComponent<DialogueAdvancer>(out var dialogue))
-                dialogue.ShowCrewSkip();
+            r.DialogueClicked();
             await runner.DialogueTask;
+            r.DialogueEnded();
         }
         finally
         {
@@ -33,5 +36,28 @@ public class NPC : MonoBehaviour, IClickable
     }
 
     /// <summary>Shows this NPC only in their assigned room while they are aboard.</summary>
-    void Start() => gameObject.SetActive(GameState.GetAvailableCrewRoom(npcId) == SceneChanger.getScene());
+    void Start()
+    {
+        string room = npcId switch
+        {
+            "Apprentice Diver" => GameState.days switch
+            {
+                15 or 19 => "Mineral Lab",
+                17 => "Storage Closet",
+                _ => "Moonpool"
+            },
+            "Medic" => GameState.days switch
+            {
+                5 or 13 or 17 => "Mineral Lab",
+                3 or 7 or 11 or 19 => "Shared Space",
+                _ => "Storage Closet"
+            },
+            "Mineral Processor" => GameState.days is 3 or 5 or 7 ? "Storage Closet" : "Mineral Lab",
+            _ => SceneChanger.getScene()
+        };
+
+        gameObject.SetActive(GameState.IsCrewAboard(npcId) && SceneChanger.getScene() == room &&
+            (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));
+    }
+
 }

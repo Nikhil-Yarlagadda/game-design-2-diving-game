@@ -5,6 +5,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Yarn.Unity;
+using System.Collections.Generic;
+using UnityEngine.EventSystems;
 
 public class DialogueAdvancer : MonoBehaviour
 {
@@ -27,14 +29,14 @@ public class DialogueAdvancer : MonoBehaviour
         dialogueRunner.onDialogueStart.AddListener(OnDialogueStarted);
         if (roomDialogueCanvas == null) return;
 
-        var blocker = new GameObject("Dialogue Input Blocker", typeof(RectTransform), typeof(Image));
+        /*var blocker = new GameObject("Dialogue Input Blocker", typeof(RectTransform), typeof(Image));
         var rect = (RectTransform)blocker.transform;
         rect.SetParent(roomDialogueCanvas.transform, false);
         rect.SetAsFirstSibling();
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = rect.offsetMax = Vector2.zero;
-        blocker.GetComponent<Image>().color = Color.clear;
+        blocker.GetComponent<Image>().color = Color.clear;*/
 
         roomDialogueRaycaster = roomDialogueCanvas.GetComponent<GraphicRaycaster>();
         SetRoomDialogueVisible(false);
@@ -105,9 +107,29 @@ public class DialogueAdvancer : MonoBehaviour
 
         if (mouse.leftButton.wasPressedThisFrame)
         {
-            if (!ClickHandler.IsOverUiControl(pointer, pointerHits)) lineAdvancer.OnInputHurryUpLines();
+            if (!PointerOverButton())
+                lineAdvancer.OnInputHurryUpLines();
         }
         else if (mouse.rightButton.wasPressedThisFrame)
             dialogueRunner.RequestHurryUpLine();
+    }
+
+    private bool PointerOverButton()
+    {
+        if (EventSystem.current == null) return false;
+
+        var data = new PointerEventData(EventSystem.current)
+        {
+            position = Mouse.current.position.ReadValue()
+        };
+
+        var results = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(data, results);
+
+        foreach (var hit in results)
+            if (hit.gameObject.GetComponentInParent<Selectable>() != null)
+                return true;
+
+        return false;
     }
 }
