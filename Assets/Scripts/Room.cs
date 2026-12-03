@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using Yarn.Unity;
 using System.Collections.Generic;
 
 public class Room : MonoBehaviour, IClickable
@@ -11,7 +13,8 @@ public class Room : MonoBehaviour, IClickable
     public Color inactiveColor = Color.gray;
     public Color activeColor = Color.white;
 
-
+    public GameObject DialoguePanel;
+    public GameObject RegularPanel;
 
     public void OnClicked()
     {
@@ -37,5 +40,17 @@ public class Room : MonoBehaviour, IClickable
         backgroundSprite.color = hovered ? activeColor : inactiveColor;
 
         SetActiveState(hovered);
+    }
+
+    public void DialogueClicked()
+    {
+        RegularPanel.SetActive(false);
+        DialoguePanel.SetActive(true);
+    }
+
+    public void DialogueEnded()
+    {
+        RegularPanel.SetActive(true);
+        DialoguePanel.SetActive(false);
     }
 }

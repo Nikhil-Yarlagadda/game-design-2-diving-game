@@ -284,7 +284,8 @@ title: ApprenticeDiver19
         Cole: Woah… is that you, boss? I dunno why, but it feels like it’s been forever since I’ve seen you. Ugh… I feel like I just woke up from a really long, really rough nap.
         Player: What’s the last thing you remember?
         Cole: The last thing I remember…
-        Cole: Christ, don’t make me think about it. Jonah, dead on the ocean floor, with those crazy mushrooms growing out of him. I told you, right? But even that memory is foggy, and after that, I got nothing… Hold on, how long ago was that? Did I really nap for that long?
+        Cole: Christ, don’t make me think about it. Jonah, dead on the ocean floor, with those crazy mushrooms growing out of him. I told you, right?
+        Cole: But even that memory is foggy, and after that, I got nothing… Hold on, how long ago was that? Did I really nap for that long?
         Narration: You explain the events of the past week to him.
         Cole: Oh my god… I was about to end up just like Jonah if it weren’t for you.
         <<if Kirsten_sick()>>

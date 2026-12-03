@@ -7,8 +7,11 @@ public class NPC : MonoBehaviour, IClickable
     public string dialogueStartNode;
     public Sprite portrait;
     [SerializeField] private DialogueRunner runner;
+    [SerializeField] private Room r;
+
 
     private bool conversationInProgress;
+
 
     /// <summary>Starts this character’s dialogue in the current room.</summary>
     public async void OnClicked()
@@ -20,7 +23,9 @@ public class NPC : MonoBehaviour, IClickable
         {
             await runner.StartDialogue(dialogueStartNode + GameState.days);
             GameState.npcsTalks.Add(npcId);
+            r.DialogueClicked();
             await runner.DialogueTask;
+            r.DialogueEnded();
         }
         finally
         {
@@ -53,4 +58,5 @@ public class NPC : MonoBehaviour, IClickable
         gameObject.SetActive(GameState.IsCrewAboard(npcId) && SceneChanger.getScene() == room &&
             (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));
     }
+
 }
