@@ -6,6 +6,8 @@ namespace DivingPrototype
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class SwimmerController : MonoBehaviour
     {
+        private const float TurnResponse = 1f;
+
         [SerializeField, Min(0f)] private float maxSpeed = 2.75f;
         [SerializeField, Min(0f)] private float acceleration = 1.8f;
         [SerializeField, Min(0f)] private float deceleration = 2.5f;
@@ -38,6 +40,17 @@ namespace DivingPrototype
                 - (keyboard.sKey.isPressed ? 1 : 0)), 1f);
         }
         private void Update() => input = MovementLocked || PropulsionLocked ? Vector2.zero : ReadMovementInput();
+
+        /// <summary>Turns the diver toward the current propulsion input and holds its facing while coasting.</summary>
+        private void LateUpdate()
+        {
+            if (MovementLocked || PropulsionLocked || input.sqrMagnitude == 0f) return;
+
+            // The diver artwork faces up in its source image.
+            float targetAngle = Mathf.Atan2(input.y, input.x) * Mathf.Rad2Deg - 90f;
+            float angle = Mathf.LerpAngle(transform.eulerAngles.z, targetAngle, 1f - Mathf.Exp(-TurnResponse * Time.deltaTime));
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
 
         private void FixedUpdate()
         {

@@ -24,6 +24,11 @@ Shader "Diving Prototype/Ocean Flashlight"
         [PerRendererData] _SceneryEffects ("Scenery Effects", Float) = 0
         [PerRendererData] _ObstacleEffects ("Obstacle Effects", Float) = 0
         [PerRendererData] _SpriteUVRect ("Sprite UV Bounds", Vector) = (0,0,1,1)
+        [PerRendererData] _TerrainSurface ("Terrain Surface", Float) = 0
+        _SandTexture ("Seabed", 2D) = "white" {}
+        _RockTexture ("Stone", 2D) = "white" {}
+        _KelpTexture ("Kelp", 2D) = "white" {}
+        _ChasmTexture ("Chasm Floor", 2D) = "black" {}
         _PlayerLightRadius ("Player Light Radius", Float) = 0.75
         _FlashlightOrigin ("Origin", Vector) = (0,0,0,0)
         _FlashlightDirection ("Direction", Vector) = (1,0,0,0)
@@ -69,6 +74,7 @@ Shader "Diving Prototype/Ocean Flashlight"
             SAMPLER(sampler_AlphaTex);
             float4 _MainTex_TexelSize;
             #include "OceanLighting.hlsl"
+            #include "OceanTerrain.hlsl"
 
             Varyings FlashlightVertex(Attributes input)
             {
@@ -87,6 +93,15 @@ Shader "Diving Prototype/Ocean Flashlight"
 
             half4 FlashlightFragment(Varyings input) : SV_Target
             {
+                if (_TerrainSurface > 0.5)
+                {
+                    half4 terrain = SampleOceanTerrain(input.uv, input.worldPosition);
+                    terrain.a *= input.color.a;
+                    clip(terrain.a - 0.002);
+                    float terrainLight = _AmbientBrightness >= 1.0 ? 1.0 : OceanIllumination(input.worldPosition);
+                    terrain.rgb *= lerp(saturate(_AmbientBrightness), 1.0, terrainLight);
+                    return terrain;
+                }
                 half4 sampled = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
                 if (_EnableExternalAlpha > 0.0)
                     sampled.a = lerp(sampled.a, SAMPLE_TEXTURE2D(_AlphaTex, sampler_AlphaTex, input.uv).r, _EnableExternalAlpha);
@@ -103,7 +118,6 @@ Shader "Diving Prototype/Ocean Flashlight"
                 {
                     float2 p = input.worldPosition;
                     float time = _OceanTime * _WaterSpeed;
-                    float caustic = OceanRipples(p, time);
                     float2 ripple = float2(sin(p.y * 2.1 + time), cos(p.x * 1.8 - time * 0.8));
                     float2 inset = min(_MainTex_TexelSize.xy * 0.5, (_SpriteUVRect.zw - _SpriteUVRect.xy) * 0.49);
                     float2 uv = clamp(input.uv + ripple * _MainTex_TexelSize.xy * _RefractionTexels * light,
@@ -111,8 +125,6 @@ Shader "Diving Prototype/Ocean Flashlight"
                     half4 refracted = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
                     // Keep original silhouettes; reject displaced samples outside the sprite's painted area.
                     color.rgb = lerp(sampled.rgb, refracted.rgb, saturate(refracted.a)) * input.color.rgb;
-                    // Refracted light creates visible moving highlights and darker troughs on flat art too.
-                    color.rgb *= 1.0 + _WaterStrength * (caustic * 0.8 - 0.22);
                     if (_ObstacleEffects > 0.0)
                     {
                         float2 towardLight = normalize(_FlashlightOrigin.xy - p + float2(0.00001, 0));
@@ -130,10 +142,9 @@ Shader "Diving Prototype/Ocean Flashlight"
                         float3 normal = normalize(float3(slope, 1.0));
                         float diffuse = saturate(dot(normal, normalize(float3(towardLight, .6))));
                         float surface = .3 + diffuse * .85;
-                        float shadedCaustic = OceanRipples(p + slope * .22, time * 1.1);
-                        color.rgb *= lerp(1.0, surface * (.72 + shadedCaustic * .65), _WaterStrength);
+                        color.rgb *= lerp(1.0, surface, _WaterStrength);
                         color.rgb += (float3(.18, .23, .25) * bevel + float3(.16, .2, .21) * lip)
-                            * _WaterStrength * (.55 + shadedCaustic * .45);
+                            * _WaterStrength * .7;
                     }
                 }
                 color.rgb *= max(saturate(_Reveal), saturate(_AmbientBrightness) + (1.0 - saturate(_AmbientBrightness)) * light);

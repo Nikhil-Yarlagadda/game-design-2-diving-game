@@ -9000,7 +9000,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanVfx
   particleShader: {fileID: 4800000, guid: 8c1113ba5bc54784b44576979217592e, type: 3}
-  waterOverlayShader: {fileID: 4800000, guid: 443505c02e384074913564dd97df5f7e, type: 3}
+  waterOverlayMaterial: {fileID: 2100000, guid: c8248d314596408ebb7822bff94da220, type: 2}
   trailRate: 7
   breathingInterval: 2.5
   suspendedCount: 120

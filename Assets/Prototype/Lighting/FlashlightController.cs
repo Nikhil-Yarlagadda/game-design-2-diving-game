@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,7 +35,7 @@ namespace DivingPrototype
         [SerializeField] private Transform map;
         [SerializeField] private BoxCollider2D[] blockers = new BoxCollider2D[0];
         [SerializeField] private PolygonCollider2D[] polygonBlockers = new PolygonCollider2D[0];
-        private const int MaxEdges = 256;
+        public const int MaxEdges = 1024;
         private readonly Vector4[] edges = new Vector4[MaxEdges];
         private readonly float[] edgeOwners = new float[MaxEdges];
         private readonly System.Collections.Generic.List<Vector2> path = new System.Collections.Generic.List<Vector2>(MaxEdges);
@@ -54,6 +53,7 @@ namespace DivingPrototype
 
         private readonly Vector4[] rowsX = new Vector4[FlashlightMath.MaxBlockers];
         private readonly Vector4[] rowsY = new Vector4[FlashlightMath.MaxBlockers];
+        private Rigidbody2D swimmerBody;
         private SwimmerController swimmer;
         private Material instance;
         private SpriteRenderer[] sprites;
@@ -102,6 +102,7 @@ namespace DivingPrototype
         private void OnEnable()
         {
             swimmer = GetComponent<SwimmerController>();
+            swimmerBody = GetComponent<Rigidbody2D>();
             if (spriteMaterial == null || map == null || aimCamera == null || !ValidateBlockers()) return;
             instance = new Material(spriteMaterial) { name = "Ocean Flashlight (Instance)", hideFlags = HideFlags.HideAndDontSave };
             RegisterLightingMaterial(instance);
@@ -132,17 +133,12 @@ namespace DivingPrototype
                 bool scenery = i < mapSprites.Length && !sprites[i].name.Contains("Highlight");
                 properties.SetFloat("_SceneryEffects", scenery ? 1f : 0f);
                 properties.SetFloat("_ObstacleEffects", scenery && self >= 0 ? 1f : 0f);
-                var sprite = sprites[i].sprite;
-                if (sprite != null)
-                {
-                    properties.SetVector("_SpriteUVRect", UnityEngine.Sprites.DataUtility.GetOuterUV(sprite));
-                    var inverse = sprites[i].transform.worldToLocalMatrix;
-                    float u = sprite.pixelsPerUnit / sprite.texture.width * (sprites[i].flipX ? -1f : 1f);
-                    float v = sprite.pixelsPerUnit / sprite.texture.height * (sprites[i].flipY ? -1f : 1f);
-                    properties.SetVector("_WorldToSpriteU", new Vector4(inverse.m00 * u, inverse.m01 * u, 0, 0));
-                    properties.SetVector("_WorldToSpriteV", new Vector4(inverse.m10 * v, inverse.m11 * v, 0, 0));
-                }
-                sprites[i].SetPropertyBlock(properties);
+                var renderer = sprites[i];
+                if (renderer.TryGetComponent<OceanTerrainSprite>(out var terrain))
+                    terrain.WriteProperties(renderer, properties);
+                else
+                    OceanTerrainSprite.WriteSpriteMapping(renderer, properties);
+                renderer.SetPropertyBlock(properties);
             }
             originalBackground = aimCamera.backgroundColor;
             RefreshLighting();
@@ -164,8 +160,6 @@ namespace DivingPrototype
                     if (aimCamera.pixelRect.Contains(screen) && plane.Raycast(ray, out float distance)) candidate = (Vector2)(ray.GetPoint(distance) - transform.position);
                 }
                 direction = FlashlightMath.RetainDirection(candidate, direction);
-                // The diver artwork faces up in its source image; align the player sprite to the camera aim.
-                transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f);
             }
             int count = Mathf.Min(blockers.Length, FlashlightMath.MaxBlockers);
             for (int i = 0; i < count; i++) FlashlightMath.PackBox(blockers[i], out rowsX[i], out rowsY[i]);
@@ -183,12 +177,13 @@ namespace DivingPrototype
                         viewMax = Vector2.Max(viewMax, corner);
                     }
             var rayBounds = Rect.MinMaxRect(viewMin.x - .01f, viewMin.y - .01f, viewMax.x + .01f, viewMax.y + .01f);
-            int solidEdgeCount = AppendPolygonEdges(polygonBlockers, rayBounds, boundedView, 0);
-            int edgeCount = AppendPolygonEdges(swimmer.KelpZones, rayBounds, boundedView, solidEdgeCount);
+            int edgeCount = PackPolygonBlockers(rayBounds, boundedView);
             // Never place the terminal fade inside the camera rectangle, even after a zoom change.
             float viewReach = new Vector2(Mathf.Max(Mathf.Abs(viewMin.x - transform.position.x), Mathf.Abs(viewMax.x - transform.position.x)),
                 Mathf.Max(Mathf.Abs(viewMin.y - transform.position.y), Mathf.Abs(viewMax.y - transform.position.y))).magnitude;
-            foreach (var material in lightingMaterials) UploadLighting(material, count, edgeCount, edgeCount - solidEdgeCount, viewReach);
+            foreach (var material in lightingMaterials) UploadLighting(material, count, edgeCount, viewReach);
+            Vector2 flow = swimmerBody != null ? Vector2.ClampMagnitude(swimmerBody.linearVelocity / 2f, 1f) : Vector2.zero;
+            instance.SetVector("_KelpFlow", new Vector4(flow.x, flow.y, 0f, 1f));
             if (aimCamera != null)
             {
                 Color background = originalBackground;
@@ -199,13 +194,14 @@ namespace DivingPrototype
             }
         }
 
-        /// <summary>Appends visible polygon edges at the given index and returns the next free index.</summary>
-        private int AppendPolygonEdges(IReadOnlyList<PolygonCollider2D> polygons, Rect rayBounds, bool boundedView, int edgeCount)
+        /// <summary>Packs the visible edges of solid polygon blockers and returns their count.</summary>
+        private int PackPolygonBlockers(Rect rayBounds, bool boundedView)
         {
-            for (int p = 0; p < polygons.Count && edgeCount < MaxEdges; p++)
+            int edgeCount = 0;
+            for (int p = 0; p < polygonBlockers.Length && edgeCount < MaxEdges; p++)
             {
-                var polygon = polygons[p];
-                if (polygon == null || !polygon.isActiveAndEnabled) continue;
+                var polygon = polygonBlockers[p];
+                if (polygon == null || !polygon.isActiveAndEnabled || polygon.isTrigger) continue;
                 for (int part = 0; part < polygon.pathCount; part++)
                 {
                     polygon.GetPath(part, path);
@@ -223,7 +219,7 @@ namespace DivingPrototype
             return edgeCount;
         }
 
-        private void UploadLighting(Material material, int count, int edgeCount, int kelpEdgeCount, float viewReach)
+        private void UploadLighting(Material material, int count, int edgeCount, float viewReach)
         {
             material.SetVector(OriginId, transform.position);
             material.SetVector(DirectionId, new Vector4(direction.x, direction.y, 0f, 0f));
@@ -250,7 +246,6 @@ namespace DivingPrototype
             material.SetVectorArray(BoxesXId, rowsX);
             material.SetVectorArray(BoxesYId, rowsY);
             material.SetInt("_EdgeCount", edgeCount);
-            material.SetInt("_KelpEdgeCount", kelpEdgeCount);
             material.SetVectorArray("_PolygonEdges", edges);
             material.SetFloatArray("_EdgeOwners", edgeOwners);
         }
@@ -281,13 +276,10 @@ namespace DivingPrototype
         {
             int edgeCount = 0;
             foreach (var polygon in polygonBlockers)
-                if (polygon != null) edgeCount += polygon.GetTotalPointCount();
-            if (swimmer != null)
-                foreach (var kelp in swimmer.KelpZones)
-                    if (kelp != null) edgeCount += kelp.GetTotalPointCount();
+                if (polygon != null && !polygon.isTrigger) edgeCount += polygon.GetTotalPointCount();
             if (edgeCount > MaxEdges)
             {
-                Debug.LogError("Flashlight supports at most 256 polygon edges.", this);
+                Debug.LogError($"Flashlight supports at most {MaxEdges} polygon edges.", this);
                 return false;
             }
             if (blockers.Length > FlashlightMath.MaxBlockers)

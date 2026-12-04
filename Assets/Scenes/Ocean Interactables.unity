@@ -292,6 +292,7 @@ GameObject:
   - component: {fileID: 4237361}
   - component: {fileID: 4237362}
   - component: {fileID: 4237363}
+  - component: {fileID: 4237364}
   m_Layer: 0
   m_Name: Rock 21
   m_TagString: Untagged
@@ -340,7 +341,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -420,12 +421,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.7359998, y: 3.0340004}
-      - {x: 2.697, y: 2.4570003}
-      - {x: 3.158, y: 0.9580002}
-      - {x: 1.7739999, y: 0.15100002}
-      - {x: 0.15999985, y: 1.0740004}
+    - - {x: 0.57471985, y: 2.4852004}
+      - {x: 0.72532874, y: 2.772138}
+      - {x: 0.96211547, y: 2.9012182}
+      - {x: 1.28508, y: 2.8724403}
+      - {x: 2.14792, y: 2.6185603}
+      - {x: 2.4673066, y: 2.4821692}
+      - {x: 2.69336, y: 2.2884092}
+      - {x: 2.82608, y: 2.0372803}
+      - {x: 3.02892, y: 1.3777202}
+      - {x: 3.0575733, y: 1.1194358}
+      - {x: 2.9714265, y: 0.9042091}
+      - {x: 2.77048, y: 0.73204017}
+      - {x: 2.16152, y: 0.37696007}
+      - {x: 1.8960178, y: 0.28014228}
+      - {x: 1.6162044, y: 0.29096898}
+      - {x: 1.3220799, y: 0.40944013}
+      - {x: 0.6119199, y: 0.8155602}
+      - {x: 0.37877318, y: 1.0201159}
+      - {x: 0.28189316, y: 1.2891959}
+      - {x: 0.32127982, y: 1.6228004}
   m_UseDelaunayMesh: 1
+--- !u!114 &4237364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4237360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &4512206
 GameObject:
   m_ObjectHideFlags: 0
@@ -466,7 +495,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4512206}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -793,6 +822,24 @@ Material:
     - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1001 &19970011
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c613ea8481094810bd2a37a990388bd9, type: 3}
+--- !u!120 &19970012 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 19970003, guid: c613ea8481094810bd2a37a990388bd9, type: 3}
+  m_PrefabInstance: {fileID: 19970011}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &21077495
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,6 +851,7 @@ GameObject:
   - component: {fileID: 21077496}
   - component: {fileID: 21077497}
   - component: {fileID: 21077498}
+  - component: {fileID: 21077499}
   m_Layer: 0
   m_Name: Rock 17
   m_TagString: Untagged
@@ -852,7 +900,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -932,13 +980,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 3.2700005, y: 6.629999}
-      - {x: 6.037998, y: 5.2460003}
-      - {x: 6.269001, y: 1.0939999}
-      - {x: 3.1550007, y: 0.17200089}
-      - {x: 0.15699959, y: 2.2479992}
-      - {x: 0.15699959, y: 4.7840004}
+    - - {x: 2.6679032, y: 6.2729573}
+      - {x: 3.0719683, y: 6.4365306}
+      - {x: 3.481367, y: 6.451195}
+      - {x: 3.8960996, y: 6.31695}
+      - {x: 5.411899, y: 5.5590496}
+      - {x: 5.7640524, y: 5.3074756}
+      - {x: 5.985714, y: 4.970153}
+      - {x: 6.076884, y: 4.547081}
+      - {x: 6.2301154, y: 1.7929189}
+      - {x: 6.177141, y: 1.3825495}
+      - {x: 5.96637, y: 1.0833333}
+      - {x: 5.597803, y: 0.89527035}
+      - {x: 3.8261986, y: 0.3707304}
+      - {x: 3.389367, y: 0.3046036}
+      - {x: 2.9738035, y: 0.37119594}
+      - {x: 2.5795074, y: 0.5705074}
+      - {x: 0.73249286, y: 1.8494927}
+      - {x: 0.41277435, y: 2.148663}
+      - {x: 0.22094327, y: 2.5148318}
+      - {x: 0.15699959, y: 2.947999}
+      - {x: 0.15699959, y: 4.0840006}
+      - {x: 0.22389929, y: 4.5125604}
+      - {x: 0.42459843, y: 4.864908}
+      - {x: 0.7590969, y: 5.141042}
   m_UseDelaunayMesh: 1
+--- !u!114 &21077499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21077495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &29130376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,6 +1121,7 @@ GameObject:
   - component: {fileID: 39447515}
   - component: {fileID: 39447516}
   - component: {fileID: 39447517}
+  - component: {fileID: 39447518}
   m_Layer: 0
   m_Name: Rock 20
   m_TagString: Untagged
@@ -1090,7 +1170,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1170,13 +1250,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.2089999, y: 9.614}
-      - {x: 3.1690001, y: 7.654001}
-      - {x: 3.2840002, y: 1.1960001}
-      - {x: 1.9000001, y: 0.1590004}
-      - {x: 0.171, y: 2.3500004}
-      - {x: 0.171, y: 8.807001}
+    - - {x: 0.9183599, y: 9.388041}
+      - {x: 1.1348237, y: 9.458577}
+      - {x: 1.3966954, y: 9.368905}
+      - {x: 1.7039747, y: 9.119026}
+      - {x: 2.6740253, y: 8.148975}
+      - {x: 2.950396, y: 7.796224}
+      - {x: 3.1195421, y: 7.3979363}
+      - {x: 3.1814632, y: 6.954112}
+      - {x: 3.271537, y: 1.8958892}
+      - {x: 3.2354033, y: 1.4747996}
+      - {x: 3.1103842, y: 1.1447167}
+      - {x: 2.89648, y: 0.9056402}
+      - {x: 2.2875202, y: 0.4493603}
+      - {x: 2.0240493, y: 0.34910566}
+      - {x: 1.7503302, y: 0.4354883}
+      - {x: 1.466363, y: 0.7085082}
+      - {x: 0.60463715, y: 1.8004925}
+      - {x: 0.36372763, y: 2.1835525}
+      - {x: 0.2191819, y: 2.600055}
+      - {x: 0.171, y: 3.0500004}
+      - {x: 0.171, y: 8.107001}
+      - {x: 0.20329334, y: 8.520997}
+      - {x: 0.3001733, y: 8.82965}
+      - {x: 0.46163997, y: 9.032961}
   m_UseDelaunayMesh: 1
+--- !u!114 &39447518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39447514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &48853831
 GameObject:
   m_ObjectHideFlags: 0
@@ -1217,7 +1328,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 48853831}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1633,7 +1744,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 64286805}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1817,7 +1928,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 76416148}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1880,6 +1991,7 @@ GameObject:
   - component: {fileID: 80065656}
   - component: {fileID: 80065657}
   - component: {fileID: 80065658}
+  - component: {fileID: 80065659}
   m_Layer: 0
   m_Name: Rock 18
   m_TagString: Untagged
@@ -1928,7 +2040,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2008,13 +2120,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.855999, y: 4.8919992}
-      - {x: 6.1609993, y: 4.776}
-      - {x: 7.198, y: 0.9709997}
-      - {x: 6.390999, y: 0.16399956}
-      - {x: 1.6630001, y: 0.9709997}
-      - {x: 0.16399956, y: 3.9689999}
+    - - {x: 0.66223913, y: 4.633559}
+      - {x: 0.8476427, y: 4.775437}
+      - {x: 1.1455069, y: 4.8564825}
+      - {x: 1.5558317, y: 4.8766966}
+      - {x: 5.4611664, y: 4.7913027}
+      - {x: 5.870414, y: 4.7077603}
+      - {x: 6.1650453, y: 4.477537}
+      - {x: 6.3450613, y: 4.1006327}
+      - {x: 7.013938, y: 1.6463671}
+      - {x: 7.091088, y: 1.2460563}
+      - {x: 7.0771217, y: 0.94561386}
+      - {x: 6.9720397, y: 0.7450397}
+      - {x: 6.616959, y: 0.3899596}
+      - {x: 6.414757, y: 0.27751252}
+      - {x: 6.10943, y: 0.24145131}
+      - {x: 5.7009783, y: 0.281776}
+      - {x: 2.353021, y: 0.85322326}
+      - {x: 1.9348928, y: 0.9882212}
+      - {x: 1.600536, y: 1.2361796}
+      - {x: 1.3499506, y: 1.5970987}
+      - {x: 0.47704914, y: 3.3429008}
+      - {x: 0.32466158, y: 3.7194493}
+      - {x: 0.28489834, y: 4.0142956}
+      - {x: 0.35775942, y: 4.22744}
   m_UseDelaunayMesh: 1
+--- !u!114 &80065659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80065655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &84484451
 GameObject:
   m_ObjectHideFlags: 0
@@ -2026,6 +2169,7 @@ GameObject:
   - component: {fileID: 84484452}
   - component: {fileID: 84484453}
   - component: {fileID: 84484454}
+  - component: {fileID: 84484455}
   m_Layer: 0
   m_Name: Kelp 14
   m_TagString: Untagged
@@ -2074,7 +2218,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2154,12 +2298,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 6.281, y: 6.0459995}
-      - {x: 6.973, y: 4.778}
-      - {x: 3.167, y: 0.16499901}
-      - {x: 1.207, y: 0.7419987}
-      - {x: 0.169, y: 4.778}
+    - - {x: 5.864861, y: 5.959667}
+      - {x: 6.117578, y: 5.9681807}
+      - {x: 6.320878, y: 5.8786116}
+      - {x: 6.47476, y: 5.6909595}
+      - {x: 6.77924, y: 5.13304}
+      - {x: 6.856832, y: 4.8993707}
+      - {x: 6.83126, y: 4.671749}
+      - {x: 6.7025256, y: 4.450176}
+      - {x: 3.4374745, y: 0.4928231}
+      - {x: 3.2419107, y: 0.3240344}
+      - {x: 3.0158527, y: 0.254767}
+      - {x: 2.7592995, y: 0.28502098}
+      - {x: 1.6147006, y: 0.6219767}
+      - {x: 1.3764381, y: 0.7343895}
+      - {x: 1.2052517, y: 0.9115986}
+      - {x: 1.1011412, y: 1.153604}
+      - {x: 0.2748588, y: 4.3663945}
+      - {x: 0.26228604, y: 4.6046567}
+      - {x: 0.3657128, y: 4.7706356}
+      - {x: 0.58513904, y: 4.864332}
   m_UseDelaunayMesh: 1
+--- !u!114 &84484455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84484451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &104142413
 GameObject:
   m_ObjectHideFlags: 0
@@ -2287,6 +2459,7 @@ GameObject:
   - component: {fileID: 106445043}
   - component: {fileID: 106445044}
   - component: {fileID: 106445045}
+  - component: {fileID: 106445046}
   m_Layer: 0
   m_Name: Kelp 12
   m_TagString: Untagged
@@ -2335,7 +2508,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2415,13 +2588,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 3.3999996, y: 4.775}
-      - {x: 7.5510006, y: 2.9299998}
-      - {x: 6.9750004, y: 0.16299999}
-      - {x: 1.2089996, y: 0.16299999}
-      - {x: 0.17099953, y: 1.546}
-      - {x: 0.7479992, y: 3.507}
+    - - {x: 3.016573, y: 4.5916724}
+      - {x: 3.4012344, y: 4.6860137}
+      - {x: 3.7883656, y: 4.6023827}
+      - {x: 7.1626344, y: 3.1026173}
+      - {x: 7.3687696, y: 2.9604874}
+      - {x: 7.469353, y: 2.764255}
+      - {x: 7.464386, y: 2.5139194}
+      - {x: 7.061615, y: 0.57908046}
+      - {x: 6.9662733, y: 0.34792465}
+      - {x: 6.7957354, y: 0.20923114}
+      - {x: 6.55, y: 0.16299999}
+      - {x: 1.6339996, y: 0.16299999}
+      - {x: 1.2514701, y: 0.24797787}
+      - {x: 0.9538816, y: 0.5029115}
+      - {x: 0.4261175, y: 1.2060885}
+      - {x: 0.26477045, y: 1.5629514}
+      - {x: 0.2909652, y: 1.9537171}
+      - {x: 0.6280335, y: 3.0992827}
+      - {x: 0.81386447, y: 3.4509025}
+      - {x: 1.1314259, y: 3.6903276}
   m_UseDelaunayMesh: 1
+--- !u!114 &106445046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 106445042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &108336222
 GameObject:
   m_ObjectHideFlags: 0
@@ -2462,7 +2662,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 108336222}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2838,7 +3038,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 137362938}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -2930,7 +3130,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 140693790}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3022,7 +3222,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147422534}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3114,7 +3314,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 158347903}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3206,7 +3406,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 164375936}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3298,7 +3498,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 164860542}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3577,7 +3777,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 174539020}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -3945,7 +4145,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238986382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -4008,6 +4208,7 @@ GameObject:
   - component: {fileID: 242472477}
   - component: {fileID: 242472478}
   - component: {fileID: 242472479}
+  - component: {fileID: 242472480}
   m_Layer: 0
   m_Name: Rock 10
   m_TagString: Untagged
@@ -4056,7 +4257,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4136,12 +4337,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.2440014, y: 5.5740004}
-      - {x: 5.934, y: 5.2279997}
-      - {x: 9.048, y: 2.8059998}
-      - {x: 4.0890007, y: 0.15399933}
-      - {x: 0.16800117, y: 1.5380001}
+    - - {x: 1.923816, y: 4.9515204}
+      - {x: 2.1791348, y: 5.2900815}
+      - {x: 2.5181775, y: 5.475791}
+      - {x: 2.9409442, y: 5.50865}
+      - {x: 5.237057, y: 5.29335}
+      - {x: 5.8979006, y: 5.136898}
+      - {x: 6.4865465, y: 4.798241}
+      - {x: 8.495454, y: 3.235758}
+      - {x: 8.698613, y: 3.027107}
+      - {x: 8.755545, y: 2.8309119}
+      - {x: 8.666249, y: 2.6471732}
+      - {x: 8.430726, y: 2.4758904}
+      - {x: 4.706275, y: 0.4841087}
+      - {x: 4.290002, y: 0.32660258}
+      - {x: 3.8642147, y: 0.29423007}
+      - {x: 3.4289136, y: 0.38699117}
+      - {x: 0.82808816, y: 1.3050083}
+      - {x: 0.5593117, y: 1.4458472}
+      - {x: 0.41306928, y: 1.6353722}
+      - {x: 0.38936093, y: 1.873583}
+      - {x: 0.48818663, y: 2.16048}
   m_UseDelaunayMesh: 1
+--- !u!114 &242472480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242472476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &244810789
 GameObject:
   m_ObjectHideFlags: 0
@@ -4361,6 +4591,7 @@ GameObject:
   - component: {fileID: 246385625}
   - component: {fileID: 246385626}
   - component: {fileID: 246385627}
+  - component: {fileID: 246385628}
   m_Layer: 0
   m_Name: Kelp 3
   m_TagString: Untagged
@@ -4409,7 +4640,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4489,29 +4720,98 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 15.382002, y: 26.098999}
-      - {x: 18.380001, y: 25.637001}
-      - {x: 19.879002, y: 23.216}
-      - {x: 15.843002, y: 22.869999}
-      - {x: 13.191002, y: 18.717999}
-      - {x: 14.574001, y: 17.219002}
-      - {x: 13.191002, y: 15.6050005}
-      - {x: 14.344002, y: 12.837001}
-      - {x: 20.455002, y: 14.913001}
-      - {x: 22.877003, y: 12.722001}
-      - {x: 24.030003, y: 7.764}
-      - {x: 22.992, y: 6.726}
-      - {x: 17.803001, y: 8.225}
-      - {x: 18.726002, y: 4.535}
-      - {x: 18.034, y: 0.15300035}
-      - {x: 16.189001, y: 0.6140003}
-      - {x: 15.036001, y: 8.917}
-      - {x: 9.846001, y: 9.032001}
-      - {x: 2.236002, y: 5.918}
-      - {x: 0.15999985, y: 9.147}
-      - {x: 2.005001, y: 14.913001}
-      - {x: 11.922001, y: 24.369}
+    - - {x: 15.00187, y: 25.908934}
+      - {x: 15.391979, y: 26.035301}
+      - {x: 15.802044, y: 26.03427}
+      - {x: 17.959959, y: 25.70173}
+      - {x: 18.330923, y: 25.562847}
+      - {x: 18.603733, y: 25.275658}
+      - {x: 19.65527, y: 23.577343}
+      - {x: 19.732515, y: 23.372564}
+      - {x: 19.665945, y: 23.240015}
+      - {x: 19.455555, y: 23.179699}
+      - {x: 16.266449, y: 22.9063}
+      - {x: 15.89167, y: 22.789532}
+      - {x: 15.614227, y: 22.511827}
+      - {x: 13.419777, y: 19.07617}
+      - {x: 13.3247, y: 18.84248}
+      - {x: 13.344507, y: 18.618967}
+      - {x: 13.479194, y: 18.405636}
+      - {x: 14.2858095, y: 17.531364}
+      - {x: 14.41519, y: 17.321972}
+      - {x: 14.419075, y: 17.110275}
+      - {x: 14.297464, y: 16.896275}
+      - {x: 13.467539, y: 15.927727}
+      - {x: 13.332065, y: 15.704843}
+      - {x: 13.29436, y: 15.466493}
+      - {x: 13.3544235, y: 15.212676}
+      - {x: 14.18058, y: 13.229325}
+      - {x: 14.316083, y: 13.026557}
+      - {x: 14.504694, y: 12.941351}
+      - {x: 14.746415, y: 12.973707}
+      - {x: 20.05259, y: 14.776295}
+      - {x: 20.311172, y: 14.820563}
+      - {x: 20.550365, y: 14.771094}
+      - {x: 20.770176, y: 14.627887}
+      - {x: 22.561829, y: 13.007115}
+      - {x: 22.822277, y: 12.689791}
+      - {x: 22.973269, y: 12.308047}
+      - {x: 23.933737, y: 8.177954}
+      - {x: 23.933275, y: 7.7948284}
+      - {x: 23.739363, y: 7.47336}
+      - {x: 23.28264, y: 7.0166397}
+      - {x: 23.075808, y: 6.868279}
+      - {x: 22.842825, y: 6.810716}
+      - {x: 22.583696, y: 6.843951}
+      - {x: 18.211306, y: 8.107049}
+      - {x: 17.99593, y: 8.126767}
+      - {x: 17.894205, y: 8.028651}
+      - {x: 17.906132, y: 7.812703}
+      - {x: 18.622871, y: 4.947297}
+      - {x: 18.683647, y: 4.533125}
+      - {x: 18.659708, y: 4.115202}
+      - {x: 18.100294, y: 0.572798}
+      - {x: 18.01765, y: 0.35102433}
+      - {x: 17.858112, y: 0.24543346}
+      - {x: 17.621677, y: 0.25602543}
+      - {x: 16.601324, y: 0.51097524}
+      - {x: 16.36576, y: 0.6149848}
+      - {x: 16.208834, y: 0.7896467}
+      - {x: 16.130545, y: 1.0349609}
+      - {x: 15.094458, y: 8.496039}
+      - {x: 15.014771, y: 8.730952}
+      - {x: 14.853654, y: 8.874411}
+      - {x: 14.611106, y: 8.9264145}
+      - {x: 10.270896, y: 9.022586}
+      - {x: 9.853889, y: 8.9894085}
+      - {x: 9.452658, y: 8.871045}
+      - {x: 2.6293445, y: 6.0789557}
+      - {x: 2.3852832, y: 6.0292573}
+      - {x: 2.177556, y: 6.0947685}
+      - {x: 2.0061631, y: 6.2754903}
+      - {x: 0.38983878, y: 8.789511}
+      - {x: 0.24984011, y: 9.158824}
+      - {x: 0.28952193, y: 9.551783}
+      - {x: 1.875479, y: 14.508219}
+      - {x: 2.0495167, y: 14.885127}
+      - {x: 2.3125856, y: 15.206287}
+      - {x: 11.614416, y: 24.075714}
+      - {x: 11.940138, y: 24.343193}
+      - {x: 12.302133, y: 24.559065}
   m_UseDelaunayMesh: 1
+--- !u!114 &246385628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 246385624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &253430161
 GameObject:
   m_ObjectHideFlags: 0
@@ -5052,6 +5352,7 @@ GameObject:
   - component: {fileID: 271831994}
   - component: {fileID: 271831993}
   - component: {fileID: 271831992}
+  - component: {fileID: 271831995}
   m_Layer: 0
   m_Name: Kelp 15
   m_TagString: Untagged
@@ -5105,10 +5406,21 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.2300005, y: 11.011}
-      - {x: 1.5380001, y: 0.2869997}
-      - {x: 0.6149998, y: 0.17199993}
-      - {x: 0.15400028, y: 6.399}
+    - - {x: 2.0555534, y: 10.623452}
+      - {x: 2.1494277, y: 10.791633}
+      - {x: 2.1984541, y: 10.779442}
+      - {x: 2.202633, y: 10.586882}
+      - {x: 1.5653677, y: 0.7111176}
+      - {x: 1.5214479, y: 0.4719188}
+      - {x: 1.4261787, y: 0.3198128}
+      - {x: 1.27956, y: 0.25479975}
+      - {x: 0.8734399, y: 0.20419987}
+      - {x: 0.72637564, y: 0.23340435}
+      - {x: 0.6297696, y: 0.3639511}
+      - {x: 0.5836219, y: 0.59584004}
+      - {x: 0.18537816, y: 5.97516}
+      - {x: 0.2054565, y: 6.3899274}
+      - {x: 0.32844722, y: 6.786548}
   m_UseDelaunayMesh: 1
 --- !u!212 &271831993
 SpriteRenderer:
@@ -5136,7 +5448,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5185,6 +5497,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &271831995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 271831991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &272610556
 GameObject:
   m_ObjectHideFlags: 0
@@ -5317,7 +5642,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 281911789}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -5801,7 +6126,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326157193}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -5893,7 +6218,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 340481243}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -5956,6 +6281,7 @@ GameObject:
   - component: {fileID: 352834224}
   - component: {fileID: 352834225}
   - component: {fileID: 352834226}
+  - component: {fileID: 352834227}
   m_Layer: 0
   m_Name: Kelp 1
   m_TagString: Untagged
@@ -6004,7 +6330,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6084,17 +6410,55 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 16.991, y: 21.717999}
-      - {x: 18.144, y: 16.413998}
-      - {x: 15.837999, y: 0.96099854}
-      - {x: 9.265001, y: 0.15399933}
-      - {x: 0.9619999, y: 1.8839989}
-      - {x: 0.15499878, y: 4.4209976}
-      - {x: 3.7299995, y: 8.341}
-      - {x: 12.838999, y: 11.454998}
-      - {x: 12.262999, y: 17.566998}
-      - {x: 13.761999, y: 20.333998}
+    - - {x: 16.600368, y: 21.550568}
+      - {x: 16.827417, y: 21.59744}
+      - {x: 16.98772, y: 21.514816}
+      - {x: 17.081278, y: 21.302698}
+      - {x: 18.05372, y: 16.829298}
+      - {x: 18.105747, y: 16.412735}
+      - {x: 18.081272, y: 15.993652}
+      - {x: 15.900726, y: 1.3813441}
+      - {x: 15.819008, y: 1.1420643}
+      - {x: 15.657488, y: 0.9846856}
+      - {x: 15.416166, y: 0.90920806}
+      - {x: 9.686834, y: 0.20578979}
+      - {x: 9.266443, y: 0.18861958}
+      - {x: 8.848937, y: 0.24068986}
+      - {x: 1.3780645, y: 1.7973083}
+      - {x: 1.1326032, y: 1.8904701}
+      - {x: 0.950972, y: 2.0543683}
+      - {x: 0.83317107, y: 2.2890027}
+      - {x: 0.2838276, y: 4.0159936}
+      - {x: 0.24407648, y: 4.275887}
+      - {x: 0.29659486, y: 4.515562}
+      - {x: 0.44138274, y: 4.7350187}
+      - {x: 3.4436157, y: 8.0269785}
+      - {x: 3.7589412, y: 8.296864}
+      - {x: 4.1321497, y: 8.478478}
+      - {x: 12.436849, y: 11.317519}
+      - {x: 12.655835, y: 11.44091}
+      - {x: 12.776593, y: 11.627778}
+      - {x: 12.799123, y: 11.878123}
+      - {x: 12.302875, y: 17.143873}
+      - {x: 12.323578, y: 17.554638}
+      - {x: 12.465441, y: 17.940685}
+      - {x: 13.559557, y: 19.96031}
+      - {x: 13.809046, y: 20.282433}
+      - {x: 14.15263, y: 20.501429}
   m_UseDelaunayMesh: 1
+--- !u!114 &352834227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 352834223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &353063630
 GameObject:
   m_ObjectHideFlags: 0
@@ -6227,7 +6591,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361884634}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -6503,7 +6867,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 389826091}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -6595,7 +6959,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 391454414}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -6750,6 +7114,7 @@ GameObject:
   - component: {fileID: 410437125}
   - component: {fileID: 410437126}
   - component: {fileID: 410437127}
+  - component: {fileID: 410437128}
   m_Layer: 0
   m_Name: Kelp 13
   m_TagString: Untagged
@@ -6798,7 +7163,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6878,12 +7243,37 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.5489998, y: 8.802002}
-      - {x: 4.546997, y: 6.035}
-      - {x: 4.0859985, y: 0.15400124}
-      - {x: 0.1649971, y: 3.9589996}
-      - {x: 0.28099823, y: 7.4179993}
+    - - {x: 1.261899, y: 8.488636}
+      - {x: 1.4561007, y: 8.6307}
+      - {x: 1.6559047, y: 8.639073}
+      - {x: 1.861311, y: 8.513754}
+      - {x: 4.234686, y: 6.3232474}
+      - {x: 4.460616, y: 6.001137}
+      - {x: 4.513784, y: 5.6112995}
+      - {x: 4.1192117, y: 0.5777015}
+      - {x: 4.066871, y: 0.37519857}
+      - {x: 3.9541342, y: 0.33262342}
+      - {x: 3.7810004, y: 0.44997606}
+      - {x: 0.46999532, y: 3.663025}
+      - {x: 0.24480785, y: 3.9911962}
+      - {x: 0.17924191, y: 4.383761}
+      - {x: 0.26675344, y: 6.993238}
+      - {x: 0.34921223, y: 7.3901505}
+      - {x: 0.5680991, y: 7.731365}
   m_UseDelaunayMesh: 1
+--- !u!114 &410437128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410437124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &417523257
 GameObject:
   m_ObjectHideFlags: 0
@@ -7108,7 +7498,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 418342630}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -7307,6 +7697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 428514690}
   - component: {fileID: 428514689}
+  - component: {fileID: 428514691}
   m_Layer: 0
   m_Name: Letterbox Background
   m_TagString: Untagged
@@ -7380,6 +7771,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &428514691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 428514688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!21 &430446561
 Material:
   serializedVersion: 8
@@ -7487,7 +7922,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 433223300}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -7734,6 +8169,7 @@ GameObject:
   - component: {fileID: 445952035}
   - component: {fileID: 445952036}
   - component: {fileID: 445952037}
+  - component: {fileID: 445952038}
   m_Layer: 0
   m_Name: Kelp 11
   m_TagString: Untagged
@@ -7782,7 +8218,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7862,11 +8298,35 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.4709988, y: 15.845999}
-      - {x: 6.045, y: 3.276001}
-      - {x: 3.7390003, y: 0.1630001}
-      - {x: 0.16399956, y: 15.615}
+    - - {x: 2.0481133, y: 15.803656}
+      - {x: 2.2959645, y: 15.781757}
+      - {x: 2.4756703, y: 15.659606}
+      - {x: 2.5872312, y: 15.4372015}
+      - {x: 5.9287677, y: 3.684798}
+      - {x: 5.9526978, y: 3.2928233}
+      - {x: 5.792023, y: 2.934493}
+      - {x: 3.9919772, y: 0.5045081}
+      - {x: 3.8407903, y: 0.36078838}
+      - {x: 3.724532, y: 0.38497323}
+      - {x: 3.643202, y: 0.5770626}
+      - {x: 0.25979775, y: 15.200937}
+      - {x: 0.2535638, y: 15.435677}
+      - {x: 0.36259288, y: 15.587812}
+      - {x: 0.5868849, y: 15.657343}
   m_UseDelaunayMesh: 1
+--- !u!114 &445952038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 445952034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &452648180
 GameObject:
   m_ObjectHideFlags: 0
@@ -7907,7 +8367,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 452648180}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -7999,7 +8459,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 453531562}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -8207,7 +8667,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480932934}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -8470,7 +8930,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 517959222}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -8562,7 +9022,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 528485124}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -9070,7 +9530,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 547092666}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -9348,8 +9808,8 @@ MonoBehaviour:
   - {fileID: 410437127}
   - {fileID: 84484454}
   - {fileID: 271831992}
-  spawnMin: {x: -81.7016, y: -78.204}
-  spawnMax: {x: 77.9712, y: 77.2712}
+  spawnMin: {x: -83, y: -83.00001}
+  spawnMax: {x: 83, y: 83.00001}
   interactionRange: 1.8
   prospectCooldown: 5
   prospectDuration: 3
@@ -9405,7 +9865,7 @@ MonoBehaviour:
   refractionTexels: 2
   waterSpeed: 0.6
   playerLightRadius: 0.01
-  spriteMaterial: {fileID: 2100000, guid: 57d642bebfae4fa38cdc702b5ff002d3, type: 2}
+  spriteMaterial: {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   map: {fileID: 1366615275}
   blockers:
   - {fileID: 1344895975}
@@ -9624,6 +10084,112 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 775848f50c3d47678dab95a2f32c28e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTutorial
+--- !u!1 &575394462
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 575394463}
+  - component: {fileID: 575394465}
+  - component: {fileID: 575394464}
+  m_Layer: 0
+  m_Name: Chasm Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &575394463
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575394462}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1741833836}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &575394464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575394462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 5
+--- !u!212 &575394465
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 575394462}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 9703ffa8a6eefb64c88960ad125630ef, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 6.2, y: 28.275}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &577092085
 GameObject:
   m_ObjectHideFlags: 0
@@ -9635,6 +10201,7 @@ GameObject:
   - component: {fileID: 577092086}
   - component: {fileID: 577092087}
   - component: {fileID: 577092088}
+  - component: {fileID: 577092089}
   m_Layer: 0
   m_Name: Rock 5
   m_TagString: Untagged
@@ -9683,7 +10250,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9763,14 +10330,48 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.15500069, y: 24.043}
-      - {x: 3.729, y: 23.467}
-      - {x: 9.610001, y: 14.241}
-      - {x: 7.7649994, y: 1.3260002}
-      - {x: 6.727001, y: 0.17300034}
-      - {x: 4.191, y: 4.3240004}
-      - {x: 4.882, y: 12.166}
+    - - {x: 0.41385025, y: 23.392616}
+      - {x: 0.3437962, y: 23.670198}
+      - {x: 0.3924837, y: 23.852558}
+      - {x: 0.5599127, y: 23.9397}
+      - {x: 0.84608316, y: 23.931622}
+      - {x: 3.0379176, y: 23.578377}
+      - {x: 3.4636593, y: 23.450914}
+      - {x: 3.8194418, y: 23.21703}
+      - {x: 4.105264, y: 22.876724}
+      - {x: 9.233737, y: 14.831276}
+      - {x: 9.431773, y: 14.426349}
+      - {x: 9.524196, y: 13.998602}
+      - {x: 9.511005, y: 13.548036}
+      - {x: 7.8639946, y: 2.0189648}
+      - {x: 7.776704, y: 1.5981134}
+      - {x: 7.646826, y: 1.2595118}
+      - {x: 7.47436, y: 1.0031602}
+      - {x: 7.0176406, y: 0.4958403}
+      - {x: 6.815625, y: 0.38285625}
+      - {x: 6.5970993, y: 0.47435743}
+      - {x: 6.362062, y: 0.7703437}
+      - {x: 4.555939, y: 3.726657}
+      - {x: 4.360022, y: 4.135992}
+      - {x: 4.258857, y: 4.567539}
+      - {x: 4.252443, y: 5.0212984}
+      - {x: 4.820557, y: 11.468702}
+      - {x: 4.8019266, y: 12.154272}
+      - {x: 4.6231503, y: 12.816382}
   m_UseDelaunayMesh: 1
+--- !u!114 &577092089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577092085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &584488475
 GameObject:
   m_ObjectHideFlags: 0
@@ -9811,7 +10412,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 584488475}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -9995,7 +10596,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611948027}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -10087,7 +10688,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 618411047}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -10479,7 +11080,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644288861}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -10571,7 +11172,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644604523}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -10742,7 +11343,7 @@ Transform:
   m_GameObject: {fileID: 668324311}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.8652009, y: 79.671196, z: 0}
+  m_LocalPosition: {x: 0, y: 85.4, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10852,7 +11453,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 82.636406, y: 0.4}
+  m_Size: {x: 85.8, y: 0.40000153}
   m_EdgeRadius: 0
 --- !u!1 &674250189
 GameObject:
@@ -10894,7 +11495,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 674250189}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -11557,6 +12158,7 @@ GameObject:
   - component: {fileID: 746625453}
   - component: {fileID: 746625454}
   - component: {fileID: 746625455}
+  - component: {fileID: 746625456}
   m_Layer: 0
   m_Name: Kelp 5
   m_TagString: Untagged
@@ -11605,7 +12207,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11685,16 +12287,49 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 6.953, y: 10.995001}
-      - {x: 12.604, y: 5.9209995}
-      - {x: 18.369999, y: 5.691}
-      - {x: 18.831, y: 3.7299995}
-      - {x: 15.256, y: 0.15600014}
-      - {x: 6.492, y: 1.309}
-      - {x: 1.88, y: 3.7299995}
-      - {x: 0.15, y: 7.1900005}
-      - {x: 0.957, y: 11.110998}
+    - - {x: 6.5280795, y: 11.0032215}
+      - {x: 6.9258275, y: 10.92607}
+      - {x: 7.269231, y: 10.711059}
+      - {x: 12.287769, y: 6.2049413}
+      - {x: 12.631108, y: 5.98775}
+      - {x: 13.028663, y: 5.9040604}
+      - {x: 17.945337, y: 5.707939}
+      - {x: 18.192066, y: 5.6525598}
+      - {x: 18.366041, y: 5.5090055}
+      - {x: 18.467258, y: 5.2772784}
+      - {x: 18.73374, y: 4.143721}
+      - {x: 18.731544, y: 3.7583103}
+      - {x: 18.530437, y: 3.429521}
+      - {x: 15.556562, y: 0.45647848}
+      - {x: 15.225798, y: 0.24497865}
+      - {x: 14.834631, y: 0.21143584}
+      - {x: 6.913369, y: 1.2535644}
+      - {x: 6.5032663, y: 1.3445249}
+      - {x: 6.115696, y: 1.5065352}
+      - {x: 2.2563043, y: 3.5324643}
+      - {x: 1.9265597, y: 3.7756486}
+      - {x: 1.6899343, y: 4.1101313}
+      - {x: 0.34006575, y: 6.809869}
+      - {x: 0.21893534, y: 7.1990366}
+      - {x: 0.23567559, y: 7.6062756}
+      - {x: 0.8713244, y: 10.694723}
+      - {x: 0.9661354, y: 10.925074}
+      - {x: 1.1363341, y: 11.061091}
+      - {x: 1.3819206, y: 11.1027775}
   m_UseDelaunayMesh: 1
+--- !u!114 &746625456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746625452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &756431510
 GameObject:
   m_ObjectHideFlags: 0
@@ -11706,6 +12341,7 @@ GameObject:
   - component: {fileID: 756431511}
   - component: {fileID: 756431512}
   - component: {fileID: 756431513}
+  - component: {fileID: 756431514}
   m_Layer: 0
   m_Name: Rock 12
   m_TagString: Untagged
@@ -11754,7 +12390,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11834,12 +12470,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.2029991, y: 5.115}
-      - {x: 3.8549995, y: 4.3079996}
-      - {x: 4.8929996, y: 1.7709999}
-      - {x: 3.0480003, y: 0.15599996}
-      - {x: 0.16499901, y: 2.9239998}
+    - - {x: 0.9123591, y: 4.5015197}
+      - {x: 1.1482347, y: 4.8196993}
+      - {x: 1.4683417, y: 4.956265}
+      - {x: 1.87268, y: 4.9112167}
+      - {x: 3.1853187, y: 4.5117826}
+      - {x: 3.5868163, y: 4.3265843}
+      - {x: 3.8984008, y: 4.0427}
+      - {x: 4.1200724, y: 3.660129}
+      - {x: 4.627927, y: 2.4188704}
+      - {x: 4.7177896, y: 2.0086977}
+      - {x: 4.6339474, y: 1.6420078}
+      - {x: 4.3764, y: 1.3188}
+      - {x: 3.5646002, y: 0.60819995}
+      - {x: 3.3070288, y: 0.44066256}
+      - {x: 3.0509143, y: 0.39025027}
+      - {x: 2.7962573, y: 0.45696318}
+      - {x: 2.543057, y: 0.64080125}
+      - {x: 0.66994226, y: 2.4391985}
+      - {x: 0.4217116, y: 2.776697}
+      - {x: 0.35027716, y: 3.1427908}
+      - {x: 0.45563903, y: 3.5374799}
   m_UseDelaunayMesh: 1
+--- !u!114 &756431514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756431510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &757076415
 GameObject:
   m_ObjectHideFlags: 0
@@ -11851,6 +12516,7 @@ GameObject:
   - component: {fileID: 757076416}
   - component: {fileID: 757076417}
   - component: {fileID: 757076418}
+  - component: {fileID: 757076419}
   m_Layer: 0
   m_Name: Chasm 1
   m_TagString: Untagged
@@ -11870,7 +12536,8 @@ Transform:
   m_LocalPosition: {x: -0.3, y: -86.75, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1782567531}
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &757076417
@@ -11899,7 +12566,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11979,27 +12646,93 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 19.091, y: 69.234}
-      - {x: 27.739, y: 65.89}
-      - {x: 37.541, y: 57.934}
-      - {x: 41.462, y: 51.707}
-      - {x: 43.191, y: 50.899002}
-      - {x: 43.191, y: 0.1609993}
-      - {x: 0.15, y: 0.1609993}
-      - {x: 0.15, y: 1.3608589}
-      - {x: 17.937, y: 2.466999}
-      - {x: 15.631, y: 7.3100014}
-      - {x: 20.013, y: 4.1969986}
-      - {x: 32.928, y: 1.4290009}
-      - {x: 40.078003, y: 2.236}
-      - {x: 42.269, y: 18.034}
+    - - {x: 18.99412, y: 69.00804}
+      - {x: 19.120485, y: 69.10552}
+      - {x: 19.370407, y: 69.096695}
+      - {x: 19.743889, y: 68.981544}
+      - {x: 27.086111, y: 66.142456}
+      - {x: 27.711653, y: 65.84283}
+      - {x: 28.282501, y: 65.44885}
+      - {x: 36.9975, y: 58.37514}
+      - {x: 37.49837, y: 57.8962}
+      - {x: 37.91399, y: 57.34165}
+      - {x: 41.089012, y: 52.29935}
+      - {x: 41.489784, y: 51.798527}
+      - {x: 41.94612, y: 51.480762}
+      - {x: 42.706882, y: 51.12524}
+      - {x: 42.975838, y: 50.921776}
+      - {x: 43.13721, y: 50.61303}
+      - {x: 43.191, y: 50.199}
+      - {x: 43.191, y: 0.8609993}
+      - {x: 43.14725, y: 0.55474925}
+      - {x: 43.016003, y: 0.3359993}
+      - {x: 42.79725, y: 0.2047493}
+      - {x: 42.491, y: 0.1609993}
+      - {x: 0.8499999, y: 0.1609993}
+      - {x: 0.46111107, y: 0.19832827}
+      - {x: 0.22777776, y: 0.31031516}
+      - {x: 0.15, y: 0.49695998}
+      - {x: 0.15, y: 1.0248983}
+      - {x: 0.22762783, y: 1.2163706}
+      - {x: 0.46051127, y: 1.3428401}
+      - {x: 0.84865034, y: 1.4043067}
+      - {x: 17.23835, y: 2.4235513}
+      - {x: 17.525202, y: 2.4820604}
+      - {x: 17.687103, y: 2.61414}
+      - {x: 17.72406, y: 2.8197904}
+      - {x: 17.636066, y: 3.099011}
+      - {x: 15.931932, y: 6.6779895}
+      - {x: 15.83594, y: 6.9291573}
+      - {x: 15.848897, y: 7.0506487}
+      - {x: 15.970804, y: 7.0424633}
+      - {x: 16.201658, y: 6.9046016}
+      - {x: 19.442343, y: 4.6023984}
+      - {x: 20.04145, y: 4.2616744}
+      - {x: 20.697456, y: 4.050303}
+      - {x: 32.243546, y: 1.5756965}
+      - {x: 32.930786, y: 1.4853019}
+      - {x: 33.623585, y: 1.5075092}
+      - {x: 39.38242, y: 2.1574917}
+      - {x: 39.77954, y: 2.278148}
+      - {x: 40.043453, y: 2.5354385}
+      - {x: 40.174164, y: 2.9293635}
+      - {x: 42.17284, y: 17.340637}
+      - {x: 42.208656, y: 18.031853}
+      - {x: 42.123787, y: 18.718773}
       - {x: 40.655003, y: 25.645}
-      - {x: 35.811, y: 35.562}
-      - {x: 37.426003, y: 47.901}
-      - {x: 31.314, y: 57.472}
-      - {x: 23.473, y: 58.625}
-      - {x: 18.744999, y: 68.427}
+      - {x: 36.11823, y: 34.93302}
+      - {x: 35.91052, y: 35.578278}
+      - {x: 35.901848, y: 36.25608}
+      - {x: 37.335155, y: 47.20692}
+      - {x: 37.343765, y: 47.658073}
+      - {x: 37.248463, y: 48.086086}
+      - {x: 37.04925, y: 48.490967}
+      - {x: 31.690748, y: 56.882034}
+      - {x: 31.404493, y: 57.221107}
+      - {x: 31.04806, y: 57.45171}
+      - {x: 30.621447, y: 57.573837}
+      - {x: 24.165552, y: 58.523163}
+      - {x: 23.747011, y: 58.649796}
+      - {x: 23.414787, y: 58.893898}
+      - {x: 23.168884, y: 59.255486}
+      - {x: 19.049114, y: 67.79652}
+      - {x: 18.890926, y: 68.17189}
+      - {x: 18.821848, y: 68.457375}
+      - {x: 18.841879, y: 68.65296}
   m_UseDelaunayMesh: 1
+--- !u!114 &757076419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 757076415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 4
 --- !u!1 &769395150
 GameObject:
   m_ObjectHideFlags: 0
@@ -12335,6 +13068,7 @@ GameObject:
   - component: {fileID: 790654191}
   - component: {fileID: 790654192}
   - component: {fileID: 790654193}
+  - component: {fileID: 790654194}
   m_Layer: 0
   m_Name: Chasm 5
   m_TagString: Untagged
@@ -12354,7 +13088,8 @@ Transform:
   m_LocalPosition: {x: -87.2, y: -86.75, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1979301017}
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &790654192
@@ -12383,7 +13118,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12463,18 +13198,62 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 43.6, y: 0.1609993}
-      - {x: 0.15499878, y: 0.1609993}
-      - {x: 0.15499878, y: 10.827}
-      - {x: 5.0559998, y: 10.827}
-      - {x: 4.5949974, y: 8.521}
-      - {x: 6.3239975, y: 7.9440002}
+    - - {x: 43.6, y: 0.49695998}
+      - {x: 43.52222, y: 0.31031516}
+      - {x: 43.288887, y: 0.19832826}
+      - {x: 42.899998, y: 0.1609993}
+      - {x: 0.85499877, y: 0.1609993}
+      - {x: 0.54874873, y: 0.20474929}
+      - {x: 0.3299988, y: 0.33599928}
+      - {x: 0.19874878, y: 0.55474925}
+      - {x: 0.15499878, y: 0.8609992}
+      - {x: 0.15499878, y: 10.127}
+      - {x: 0.19874878, y: 10.43325}
+      - {x: 0.3299988, y: 10.651999}
+      - {x: 0.54874873, y: 10.78325}
+      - {x: 0.85499877, y: 10.827}
+      - {x: 4.356, y: 10.827}
+      - {x: 4.6541824, y: 10.786645}
+      - {x: 4.8487296, y: 10.66558}
+      - {x: 4.939642, y: 10.463805}
+      - {x: 4.926919, y: 10.18132}
+      - {x: 4.724078, y: 9.166679}
+      - {x: 4.7061577, y: 8.790018}
+      - {x: 4.8245044, y: 8.520937}
+      - {x: 5.0791173, y: 8.35944}
+      - {x: 5.8398776, y: 8.10556}
+      - {x: 6.1106377, y: 8.014031}
+      - {x: 6.2774243, y: 7.9548583}
+      - {x: 6.340238, y: 7.9280405}
       - {x: 6.382, y: 7.887001}
-      - {x: 7.9959984, y: 5.3499985}
-      - {x: 18.604998, y: 6.042}
-      - {x: 39.132, y: 1.0830002}
-      - {x: 43.6, y: 1.3608589}
+      - {x: 7.620261, y: 5.94061}
+      - {x: 7.9066167, y: 5.617555}
+      - {x: 8.264702, y: 5.435872}
+      - {x: 8.694514, y: 5.395561}
+      - {x: 17.906483, y: 5.996437}
+      - {x: 18.600475, y: 5.9895144}
+      - {x: 19.285423, y: 5.8776197}
+      - {x: 38.451572, y: 1.2473803}
+      - {x: 39.136555, y: 1.1349572}
+      - {x: 39.83065, y: 1.1264483}
+      - {x: 42.90135, y: 1.3174108}
+      - {x: 43.289486, y: 1.3042197}
+      - {x: 43.52237, y: 1.2067155}
+      - {x: 43.6, y: 1.0248983}
   m_UseDelaunayMesh: 1
+--- !u!114 &790654194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790654190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 4
 --- !u!1 &801601409
 GameObject:
   m_ObjectHideFlags: 0
@@ -12515,7 +13294,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 801601409}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -12762,6 +13541,7 @@ GameObject:
   - component: {fileID: 818968031}
   - component: {fileID: 818968032}
   - component: {fileID: 818968033}
+  - component: {fileID: 818968034}
   m_Layer: 0
   m_Name: Kelp 6
   m_TagString: Untagged
@@ -12810,7 +13590,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12890,15 +13670,46 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.16600037, y: 11.684002}
-      - {x: 9.045, y: 5.2260017}
-      - {x: 28.187, y: 1.7660027}
-      - {x: 16.31, y: 0.15200043}
-      - {x: 10.775, y: 1.420002}
-      - {x: 7.5459995, y: 4.4190006}
-      - {x: 4.8929996, y: 4.3030014}
-      - {x: 0.16600037, y: 9.262001}
+    - - {x: 0.16600037, y: 11.259002}
+      - {x: 0.20418957, y: 11.467337}
+      - {x: 0.31875718, y: 11.525675}
+      - {x: 0.50970316, y: 11.434015}
+      - {x: 8.701298, y: 5.4759884}
+      - {x: 9.06363, y: 5.2695994}
+      - {x: 9.4632225, y: 5.1504064}
+      - {x: 27.768778, y: 1.8415983}
+      - {x: 27.954332, y: 1.793242}
+      - {x: 27.953363, y: 1.7489673}
+      - {x: 27.765871, y: 1.7087741}
+      - {x: 16.731129, y: 0.20922899}
+      - {x: 16.311714, y: 0.19003354}
+      - {x: 15.895731, y: 0.2469043}
+      - {x: 11.189268, y: 1.3250982}
+      - {x: 10.800715, y: 1.4685822}
+      - {x: 10.4635935, y: 1.7092268}
+      - {x: 7.8574057, y: 4.1297755}
+      - {x: 7.517702, y: 4.3420534}
+      - {x: 7.121405, y: 4.400436}
+      - {x: 5.317594, y: 4.321566}
+      - {x: 4.925839, y: 4.38455}
+      - {x: 4.5997615, y: 4.6106315}
+      - {x: 0.45923853, y: 8.9543705}
+      - {x: 0.2393099, y: 9.291344}
+      - {x: 0.16600037, y: 9.687001}
   m_UseDelaunayMesh: 1
+--- !u!114 &818968034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 818968030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &831244052
 GameObject:
   m_ObjectHideFlags: 0
@@ -13055,7 +13866,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 831907278}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -13239,7 +14050,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832457874}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -13418,6 +14229,7 @@ GameObject:
   - component: {fileID: 842517221}
   - component: {fileID: 842517222}
   - component: {fileID: 842517223}
+  - component: {fileID: 842517224}
   m_Layer: 0
   m_Name: Rock 11
   m_TagString: Untagged
@@ -13466,7 +14278,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13546,13 +14358,45 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.0160003, y: 4.67}
-      - {x: 3.2840004, y: 1.902}
-      - {x: 4.668, y: 2.1330001}
-      - {x: 4.668, y: 0.17299986}
-      - {x: 2.4770002, y: 0.17299986}
-      - {x: 0.17000008, y: 4.3240004}
+    - - {x: 1.4991202, y: 4.57312}
+      - {x: 1.8186682, y: 4.556231}
+      - {x: 2.0881388, y: 4.3763895}
+      - {x: 2.3075318, y: 4.0335965}
+      - {x: 2.9924688, y: 2.5384033}
+      - {x: 3.1974885, y: 2.1920326}
+      - {x: 3.423839, y: 2.0014582}
+      - {x: 3.6715202, y: 1.96668}
+      - {x: 4.2804804, y: 2.06832}
+      - {x: 4.495769, y: 2.0432756}
+      - {x: 4.6249423, y: 1.8819023}
+      - {x: 4.668, y: 1.5842001}
+      - {x: 4.668, y: 0.7217999}
+      - {x: 4.599836, y: 0.416911}
+      - {x: 4.3953424, y: 0.23397763}
+      - {x: 4.05452, y: 0.17299986}
+      - {x: 3.0904803, y: 0.17299986}
+      - {x: 2.7118747, y: 0.2409837}
+      - {x: 2.3940313, y: 0.4449352}
+      - {x: 2.13695, y: 0.78485435}
+      - {x: 0.51005024, y: 3.7121458}
+      - {x: 0.3935833, y: 3.985887}
+      - {x: 0.38423264, y: 4.1952567}
+      - {x: 0.48199823, y: 4.3402543}
+      - {x: 0.6868801, y: 4.4208803}
   m_UseDelaunayMesh: 1
+--- !u!114 &842517224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 842517220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &845761353
 GameObject:
   m_ObjectHideFlags: 0
@@ -13893,7 +14737,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 861487439}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -13985,7 +14829,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872033083}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -14048,6 +14892,7 @@ GameObject:
   - component: {fileID: 888935605}
   - component: {fileID: 888935606}
   - component: {fileID: 888935607}
+  - component: {fileID: 888935608}
   m_Layer: 0
   m_Name: Rock 15
   m_TagString: Untagged
@@ -14096,7 +14941,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14176,13 +15021,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.8240004, y: 6.8530006}
-      - {x: 5.2460003, y: 6.8530006}
-      - {x: 8.475, y: 4.431999}
-      - {x: 6.399001, y: 0.16500092}
-      - {x: 0.7480011, y: 0.5110016}
-      - {x: 0.17200089, y: 4.316002}
+    - - {x: 2.31818, y: 6.3691144}
+      - {x: 2.6745424, y: 6.63794}
+      - {x: 3.0692027, y: 6.7992353}
+      - {x: 3.5021603, y: 6.8530006}
+      - {x: 4.56784, y: 6.8530006}
+      - {x: 5.006825, y: 6.806343}
+      - {x: 5.4195657, y: 6.666371}
+      - {x: 5.8060627, y: 6.4330835}
+      - {x: 7.914938, y: 4.8519163}
+      - {x: 8.192057, y: 4.54869}
+      - {x: 8.276662, y: 4.198899}
+      - {x: 8.168755, y: 3.802544}
+      - {x: 6.7052464, y: 0.79445606}
+      - {x: 6.4574776, y: 0.44951206}
+      - {x: 6.122499, y: 0.25395355}
+      - {x: 5.7003098, y: 0.20778055}
+      - {x: 1.4466927, y: 0.46822193}
+      - {x: 1.0468893, y: 0.56889004}
+      - {x: 0.77906805, y: 0.8138548}
+      - {x: 0.6432289, y: 1.2031163}
+      - {x: 0.2767731, y: 3.623887}
+      - {x: 0.2747686, y: 4.0621605}
+      - {x: 0.40845135, y: 4.4541607}
+      - {x: 0.6778213, y: 4.799888}
   m_UseDelaunayMesh: 1
+--- !u!114 &888935608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 888935604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &895041734
 GameObject:
   m_ObjectHideFlags: 0
@@ -14315,7 +15191,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 899997993}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -14667,7 +15543,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963249400}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -14730,6 +15606,7 @@ GameObject:
   - component: {fileID: 970606935}
   - component: {fileID: 970606936}
   - component: {fileID: 970606937}
+  - component: {fileID: 970606938}
   m_Layer: 0
   m_Name: Chasm 4
   m_TagString: Untagged
@@ -14749,7 +15626,8 @@ Transform:
   m_LocalPosition: {x: -63, y: -61.4, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1866553697}
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &970606936
@@ -14778,7 +15656,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14858,16 +15736,55 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.1630001, y: 32.113}
-      - {x: 8.235001, y: 24.041}
-      - {x: 13.886, y: 24.617}
-      - {x: 19.997, y: 14.354}
-      - {x: 22.880001, y: 0.17000008}
-      - {x: 12.962999, y: 17.352001}
-      - {x: 9.6189995, y: 19.543001}
-      - {x: 6.2749996, y: 19.889}
-      - {x: 0.5090008, y: 27.039001}
+    - - {x: 0.21062317, y: 31.414621}
+      - {x: 0.22072402, y: 31.689226}
+      - {x: 0.29864958, y: 31.814661}
+      - {x: 0.44439986, y: 31.790928}
+      - {x: 0.6579749, y: 31.618025}
+      - {x: 7.740026, y: 24.535975}
+      - {x: 8.092389, y: 24.268875}
+      - {x: 8.489511, y: 24.127544}
+      - {x: 8.931393, y: 24.111982}
+      - {x: 13.189608, y: 24.546019}
+      - {x: 13.616284, y: 24.518625}
+      - {x: 13.967791, y: 24.3418}
+      - {x: 14.244128, y: 24.015549}
+      - {x: 19.638872, y: 14.955452}
+      - {x: 19.942326, y: 14.33287}
+      - {x: 20.136429, y: 13.668027}
+      - {x: 22.740572, y: 0.8559735}
+      - {x: 22.779701, y: 0.5937516}
+      - {x: 22.757664, y: 0.49305946}
+      - {x: 22.674458, y: 0.55389696}
+      - {x: 22.53008, y: 0.7762642}
+      - {x: 13.312919, y: 16.745737}
+      - {x: 12.9041, y: 17.296343}
+      - {x: 12.377485, y: 17.735632}
+      - {x: 10.204514, y: 19.15937}
+      - {x: 9.591308, y: 19.465103}
+      - {x: 8.922717, y: 19.615044}
+      - {x: 6.9712825, y: 19.816957}
+      - {x: 6.535634, y: 19.917524}
+      - {x: 6.1570663, y: 20.12317}
+      - {x: 5.835579, y: 20.433893}
+      - {x: 0.9484215, y: 26.494108}
+      - {x: 0.6990074, y: 26.874424}
+      - {x: 0.5366595, y: 27.288849}
+      - {x: 0.4613777, y: 27.73738}
   m_UseDelaunayMesh: 1
+--- !u!114 &970606938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 970606934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 4
 --- !u!1 &974206033
 GameObject:
   m_ObjectHideFlags: 0
@@ -14908,7 +15825,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 974206033}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -15000,7 +15917,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 984446830}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -15065,11 +15982,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanVfx
   particleShader: {fileID: 4800000, guid: 8c1113ba5bc54784b44576979217592e, type: 3}
-  waterOverlayShader: {fileID: 4800000, guid: 443505c02e384074913564dd97df5f7e, type: 3}
+  waterOverlayMaterial: {fileID: 2100000, guid: c8248d314596408ebb7822bff94da220, type: 2}
   trailRate: 7
   breathingInterval: 2.5
   suspendedCount: 120
-  kelpOpacity: 0.5
+  kelpOpacity: 1
 --- !u!114 &990000002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15097,6 +16014,102 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 576fcd2be247bb441af3ce374d5628e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanGameFeel
+  effectsEnabled: 1
+  cameraShake:
+    enabled: 1
+    maxShakeOffset: 0.35
+    maxShakeAngle: 0
+    traumaDecay: 1.2
+    shakeFrequency: 18
+  placeMachine:
+    enabled: 1
+    fallTime: 0.16
+    fallHeight: 1.2
+    sedimentCount: 28
+    sedimentRadius: 0.25
+    sedimentFlattenY: 0.45
+    sedimentSpeedMin: 1.6
+    sedimentSpeedMax: 2.4
+    sedimentSizeMin: 0.08
+    sedimentSizeMax: 0.16
+    sedimentLifetimeMin: 0.5
+    sedimentLifetimeMax: 0.9
+    sedimentColor: {r: 0.78, g: 0.72, b: 0.6, a: 0.85}
+    bubbleCount: 18
+    thudOffset: 0.15
+    thudDuration: 0.22
+  retrieve:
+    enabled: 1
+    minBubbleCount: 6
+    maxBubbleCount: 24
+    bubblesPerTellurium: 1
+    trauma: 0.18
+  outOfHydrox:
+    enabled: 1
+    heartbeatZoom: 0.03
+    zoomScaleMin: 0.6
+    zoomScaleMax: 1.5
+    bpmMin: 70
+    bpmMax: 160
+    traumaMin: 0.05
+    traumaMax: 0.35
+    secondBeatOffset: 0.18
+    secondBeatStrength: 0.6
+    pulseWidth: 0.14
+  spotReveal:
+    enabled: 1
+    ringRadius: 1
+    ringRadiusPerTier: 0.12
+    ringAlpha: 0.8
+    ringAlphaPerTier: 0.05
+    ringDuration: 0.5
+    ringStartScale: 0.25
+    ringUsesTierColor: 1
+    ringColor: {r: 1, g: 1, b: 1, a: 1}
+    ringSortingOrder: 18
+    bubbleCount: 4
+    bubbleCountPerTier: 1
+    bubbleRadius: 0.3
+    bubbleRadiusPerTier: 0.025
+    tintBubblesByTier: 1
+  itemPickup:
+    enabled: 1
+    bubbleCount: 5
+  questItem:
+    enabled: 1
+    flashAlpha: 0.08
+    flashDuration: 0.12
+    flashColor: {r: 1, g: 1, b: 1, a: 1}
+  oreProduction:
+    enabled: 1
+    minInterval: 2.5
+    settleDistance: 0.05
+    settleDuration: 0.18
+    settleDownFraction: 0.35
+    sparkleCount: 6
+    sparkleColor: {r: 0.95, g: 0.98, b: 1, a: 1}
+    sparkleSizeMin: 0.08
+    sparkleSizeMax: 0.13
+    sparkleLifetimeMin: 0.35
+    sparkleLifetimeMax: 0.6
+    sparkleRiseSpeedMin: 0.35
+    sparkleRiseSpeedMax: 0.7
+    sparkleDriftSpeed: 0.15
+    sparkleSpread: 0.4
+    sparkleSpawnHeight: 0.55
+    sparkleSortingOrder: 90
+  bubbleBurst:
+    radiusMin: 0.05
+    radiusMax: 0.3
+    radialSpeedMin: 0.3
+    radialSpeedMax: 0.9
+    riseSpeedMin: 0.2
+    riseSpeedMax: 0.5
+    sizeMin: 0.05
+    sizeMax: 0.14
+    lifetimeMin: 0.8
+    lifetimeMax: 1.8
+    color: {r: 0.72, g: 0.9, b: 0.97, a: 0.75}
 --- !u!1 &990000100
 GameObject:
   m_ObjectHideFlags: 0
@@ -15505,7 +16518,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1013885607}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -15597,7 +16610,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1021727669}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -15689,7 +16702,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028903393}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -15752,6 +16765,7 @@ GameObject:
   - component: {fileID: 1029861719}
   - component: {fileID: 1029861720}
   - component: {fileID: 1029861721}
+  - component: {fileID: 1029861722}
   m_Layer: 0
   m_Name: Kelp 2
   m_TagString: Untagged
@@ -15800,7 +16814,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15880,15 +16894,46 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.17099762, y: 23.23}
-      - {x: 2.1310005, y: 19.309}
-      - {x: 6.397999, y: 17.003}
-      - {x: 8.589001, y: 13.889999}
-      - {x: 10.318998, y: 2.1269999}
-      - {x: 9.511, y: 0.28200006}
-      - {x: 6.397999, y: 0.16699982}
-      - {x: 1.5550003, y: 2.935}
+    - - {x: 0.19991302, y: 22.805984}
+      - {x: 0.20496304, y: 22.99931}
+      - {x: 0.258667, y: 23.01393}
+      - {x: 0.36102486, y: 22.849848}
+      - {x: 1.9409733, y: 19.689152}
+      - {x: 2.176967, y: 19.353523}
+      - {x: 2.5048935, y: 19.106937}
+      - {x: 6.0241055, y: 17.205063}
+      - {x: 6.3656783, y: 16.966629}
+      - {x: 6.642611, y: 16.655453}
+      - {x: 8.344388, y: 14.237548}
+      - {x: 8.543307, y: 13.871767}
+      - {x: 8.650841, y: 13.469522}
+      - {x: 10.257158, y: 2.5474768}
+      - {x: 10.260916, y: 2.134793}
+      - {x: 10.148507, y: 1.7376959}
+      - {x: 9.681491, y: 0.67130405}
+      - {x: 9.539583, y: 0.45328075}
+      - {x: 9.341183, y: 0.3182829}
+      - {x: 9.086289, y: 0.26631045}
+      - {x: 6.822709, y: 0.18268943}
+      - {x: 6.41193, y: 0.22364521}
+      - {x: 6.029014, y: 0.37789175}
+      - {x: 1.9239849, y: 2.724108}
+      - {x: 1.6400176, y: 2.9882808}
+      - {x: 1.5260849, y: 3.3590152}
   m_UseDelaunayMesh: 1
+--- !u!114 &1029861722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029861718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &1043367693
 GameObject:
   m_ObjectHideFlags: 0
@@ -16183,6 +17228,7 @@ GameObject:
   - component: {fileID: 1063914080}
   - component: {fileID: 1063914081}
   - component: {fileID: 1063914082}
+  - component: {fileID: 1063914083}
   m_Layer: 0
   m_Name: Kelp 8
   m_TagString: Untagged
@@ -16231,7 +17277,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16311,15 +17357,49 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 7.424999, y: 15.972}
-      - {x: 10.077, y: 10.783001}
-      - {x: 11.460999, y: 12.512001}
-      - {x: 13.652, y: 8.015}
-      - {x: 7.771, y: 0.6350002}
-      - {x: 5.1189995, y: 0.1740017}
-      - {x: 0.15999985, y: 3.4020004}
-      - {x: 2.0049992, y: 11.590001}
+    - - {x: 7.0945024, y: 15.704798}
+      - {x: 7.299602, y: 15.811194}
+      - {x: 7.474239, y: 15.774116}
+      - {x: 7.6184125, y: 15.593561}
+      - {x: 9.883587, y: 11.16144}
+      - {x: 10.020549, y: 10.988062}
+      - {x: 10.173549, y: 10.972514}
+      - {x: 10.342588, y: 11.114796}
+      - {x: 11.19541, y: 12.180206}
+      - {x: 11.363642, y: 12.322085}
+      - {x: 11.514221, y: 12.305328}
+      - {x: 11.647146, y: 12.129935}
+      - {x: 13.465853, y: 8.397066}
+      - {x: 13.539839, y: 8.147877}
+      - {x: 13.5136, y: 7.9097304}
+      - {x: 13.387137, y: 7.6826262}
+      - {x: 8.035863, y: 0.9673742}
+      - {x: 7.7325354, y: 0.6998971}
+      - {x: 7.352279, y: 0.5622138}
+      - {x: 5.53772, y: 0.24678814}
+      - {x: 5.134633, y: 0.250162}
+      - {x: 4.7628136, y: 0.40585643}
+      - {x: 0.51618576, y: 3.1701458}
+      - {x: 0.32868502, y: 3.345021}
+      - {x: 0.24109729, y: 3.5605075}
+      - {x: 0.25342262, y: 3.8166053}
+      - {x: 1.9115764, y: 11.175396}
+      - {x: 2.0642676, y: 11.55315}
+      - {x: 2.3354957, y: 11.8572035}
   m_UseDelaunayMesh: 1
+--- !u!114 &1063914083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1063914079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &1068919873
 GameObject:
   m_ObjectHideFlags: 0
@@ -16360,7 +17440,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068919873}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -16611,7 +17691,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1115107763}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -16703,7 +17783,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1126202990}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -16887,7 +17967,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1154338963}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -16979,7 +18059,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1154616058}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -17371,7 +18451,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1178295136}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -17463,7 +18543,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1183826937}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -17526,6 +18606,7 @@ GameObject:
   - component: {fileID: 1189960677}
   - component: {fileID: 1189960678}
   - component: {fileID: 1189960679}
+  - component: {fileID: 1189960680}
   m_Layer: 0
   m_Name: Rock 13
   m_TagString: Untagged
@@ -17574,7 +18655,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17654,11 +18735,38 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.8839998, y: 4.898}
-      - {x: 5.343999, y: 2.0149999}
-      - {x: 2, y: 0.17000008}
-      - {x: 0.15499973, y: 1.5539999}
+    - - {x: 1.5624999, y: 4.276198}
+      - {x: 1.7367674, y: 4.52023}
+      - {x: 1.9380699, y: 4.6305246}
+      - {x: 2.1664073, y: 4.607082}
+      - {x: 2.42178, y: 4.449901}
+      - {x: 4.8062186, y: 2.4630985}
+      - {x: 5.003191, y: 2.2459204}
+      - {x: 5.0563283, y: 2.0424848}
+      - {x: 4.9656305, y: 1.8527915}
+      - {x: 4.731097, y: 1.6768408}
+      - {x: 2.6129017, y: 0.50815916}
+      - {x: 2.2150006, y: 0.36335078}
+      - {x: 1.8385001, y: 0.3798044}
+      - {x: 1.4833999, y: 0.55752003}
+      - {x: 0.6715998, y: 1.16648}
+      - {x: 0.42032197, y: 1.4508579}
+      - {x: 0.3552886, y: 1.7872986}
+      - {x: 0.47649968, y: 2.175802}
   m_UseDelaunayMesh: 1
+--- !u!114 &1189960680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189960676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1192148499
 GameObject:
   m_ObjectHideFlags: 0
@@ -17670,6 +18778,7 @@ GameObject:
   - component: {fileID: 1192148500}
   - component: {fileID: 1192148501}
   - component: {fileID: 1192148502}
+  - component: {fileID: 1192148503}
   m_Layer: 0
   m_Name: Rock 7
   m_TagString: Untagged
@@ -17718,7 +18827,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17798,12 +18907,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.6639996, y: 3.9659996}
-      - {x: 4.201, y: 2.9279995}
-      - {x: 3.9709997, y: 0.62199974}
-      - {x: 1.0879993, y: 0.1610012}
-      - {x: 0.16499996, y: 2.1210003}
+    - - {x: 1.2442796, y: 3.4493997}
+      - {x: 1.549443, y: 3.706947}
+      - {x: 1.9053065, y: 3.7907896}
+      - {x: 2.31187, y: 3.7009268}
+      - {x: 3.5531297, y: 3.1930723}
+      - {x: 3.9059021, y: 2.9740674}
+      - {x: 4.1003923, y: 2.670483}
+      - {x: 4.1366, y: 2.2823195}
+      - {x: 4.0354, y: 1.2676797}
+      - {x: 3.9228199, y: 0.89668775}
+      - {x: 3.6709468, y: 0.64461863}
+      - {x: 3.2797809, y: 0.5114722}
+      - {x: 1.7792183, y: 0.27152875}
+      - {x: 1.3664923, y: 0.2711023}
+      - {x: 1.0499393, y: 0.41719308}
+      - {x: 0.8295595, y: 0.70980096}
+      - {x: 0.4234398, y: 1.5722005}
+      - {x: 0.32649764, y: 1.9344893}
+      - {x: 0.38025767, y: 2.2896225}
+      - {x: 0.58471984, y: 2.6376002}
   m_UseDelaunayMesh: 1
+--- !u!114 &1192148503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1192148499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1193607097
 GameObject:
   m_ObjectHideFlags: 0
@@ -18440,6 +19577,7 @@ GameObject:
   - component: {fileID: 1257952975}
   - component: {fileID: 1257952976}
   - component: {fileID: 1257952977}
+  - component: {fileID: 1257952978}
   m_Layer: 0
   m_Name: Rock 3
   m_TagString: Untagged
@@ -18488,7 +19626,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18568,13 +19706,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 6.2679996, y: 7.889}
-      - {x: 12.033, y: 6.9659996}
-      - {x: 9.727, y: 3.1609993}
-      - {x: 1.309, y: 0.16200066}
-      - {x: 0.15600014, y: 3.275999}
-      - {x: 3.3850002, y: 6.851}
+    - - {x: 5.6093874, y: 7.651872}
+      - {x: 6.276146, y: 7.8020525}
+      - {x: 6.959197, y: 7.7783365}
+      - {x: 11.341803, y: 7.076663}
+      - {x: 11.621526, y: 6.9908323}
+      - {x: 11.769499, y: 6.8440046}
+      - {x: 11.785723, y: 6.6361794}
+      - {x: 11.670196, y: 6.367357}
+      - {x: 10.089805, y: 3.7596421}
+      - {x: 9.81498, y: 3.4009607}
+      - {x: 9.474243, y: 3.1231065}
+      - {x: 9.067596, y: 2.92608}
+      - {x: 1.9684036, y: 0.3969199}
+      - {x: 1.6647234, y: 0.33517066}
+      - {x: 1.4130864, y: 0.38484222}
+      - {x: 1.2134924, y: 0.54593456}
+      - {x: 1.0659417, y: 0.81844765}
+      - {x: 0.39905846, y: 2.6195521}
+      - {x: 0.31615916, y: 3.0419643}
+      - {x: 0.39153895, y: 3.433938}
+      - {x: 0.6251979, y: 3.7954733}
+      - {x: 2.9158025, y: 6.331526}
+      - {x: 3.432354, y: 6.780413}
+      - {x: 4.0436125, y: 7.0881276}
   m_UseDelaunayMesh: 1
+--- !u!114 &1257952978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257952974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1259357265
 GameObject:
   m_ObjectHideFlags: 0
@@ -18770,6 +19939,7 @@ GameObject:
   - component: {fileID: 1273113954}
   - component: {fileID: 1273113955}
   - component: {fileID: 1273113956}
+  - component: {fileID: 1273113957}
   m_Layer: 0
   m_Name: Rock 8
   m_TagString: Untagged
@@ -18818,7 +19988,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18898,12 +20068,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 5.348999, y: 7.0929985}
-      - {x: 6.501999, y: 5.7089996}
-      - {x: 1.0830002, y: 0.17399979}
-      - {x: 0.15999985, y: 0.17399979}
-      - {x: 2.119999, y: 5.938999}
+    - - {x: 4.6898303, y: 6.857421}
+      - {x: 5.091906, y: 6.9452395}
+      - {x: 5.4192424, y: 6.8945923}
+      - {x: 5.6718388, y: 6.7054787}
+      - {x: 6.179159, y: 6.0965195}
+      - {x: 6.304103, y: 5.825654}
+      - {x: 6.248481, y: 5.5297513}
+      - {x: 6.0122933, y: 5.2088113}
+      - {x: 1.5727057, y: 0.6741882}
+      - {x: 1.2719315, y: 0.39630577}
+      - {x: 1.0225496, y: 0.22957626}
+      - {x: 0.82456005, y: 0.17399979}
+      - {x: 0.41843995, y: 0.17399979}
+      - {x: 0.29989782, y: 0.24763806}
+      - {x: 0.28885832, y: 0.46855292}
+      - {x: 0.38532138, y: 0.83674425}
+      - {x: 1.8946774, y: 5.2762547}
+      - {x: 2.093097, y: 5.6706214}
+      - {x: 2.387927, y: 5.970062}
+      - {x: 2.7791674, y: 6.1745768}
   m_UseDelaunayMesh: 1
+--- !u!114 &1273113957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273113953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1277243636
 GameObject:
   m_ObjectHideFlags: 0
@@ -19007,6 +20205,7 @@ GameObject:
   - component: {fileID: 1284223295}
   - component: {fileID: 1284223296}
   - component: {fileID: 1284223297}
+  - component: {fileID: 1284223298}
   m_Layer: 0
   m_Name: Rock 16
   m_TagString: Untagged
@@ -19055,7 +20254,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19135,13 +20334,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.3620005, y: 7.203003}
-      - {x: 5.4750004, y: 6.972}
-      - {x: 6.283001, y: 3.9740028}
-      - {x: 4.092, y: 0.16900253}
-      - {x: 1.0930004, y: 0.97600174}
-      - {x: 0.17100048, y: 4.205002}
+    - - {x: 1.9489701, y: 6.637843}
+      - {x: 2.2559958, y: 6.946065}
+      - {x: 2.6263664, y: 7.1171846}
+      - {x: 3.060081, y: 7.1512012}
+      - {x: 4.77692, y: 7.023802}
+      - {x: 5.1849823, y: 6.9199247}
+      - {x: 5.4783955, y: 6.6773634}
+      - {x: 5.65716, y: 6.296117}
+      - {x: 6.1008415, y: 4.649886}
+      - {x: 6.16323, y: 4.206993}
+      - {x: 6.1075144, y: 3.7794926}
+      - {x: 5.9336967, y: 3.367384}
+      - {x: 4.441304, y: 0.7756215}
+      - {x: 4.17214, y: 0.4588212}
+      - {x: 3.830387, y: 0.3172457}
+      - {x: 3.416045, y: 0.3508949}
+      - {x: 1.7689555, y: 0.79410934}
+      - {x: 1.37207, y: 0.96994936}
+      - {x: 1.0826867, y: 1.2549461}
+      - {x: 0.9008058, y: 1.6490998}
+      - {x: 0.36319512, y: 3.5319037}
+      - {x: 0.30231258, y: 3.9686425}
+      - {x: 0.37592453, y: 4.3813953}
+      - {x: 0.58403087, y: 4.7701616}
   m_UseDelaunayMesh: 1
+--- !u!114 &1284223298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284223294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1286546431
 GameObject:
   m_ObjectHideFlags: 0
@@ -19390,7 +20620,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1309713859}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -19482,7 +20712,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1321544135}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -19574,7 +20804,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323111453}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -19653,7 +20883,7 @@ Transform:
   m_GameObject: {fileID: 1344895972}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -84.1016, y: -0.46640015, z: 0}
+  m_LocalPosition: {x: -85.4, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19763,7 +20993,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4, y: 80.5376}
+  m_Size: {x: 0.40000153, y: 85.8}
   m_EdgeRadius: 0
 --- !u!1 &1344939359
 GameObject:
@@ -20153,7 +21383,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1363067644}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -20614,6 +21844,112 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1377479117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1377479118}
+  - component: {fileID: 1377479120}
+  - component: {fileID: 1377479119}
+  m_Layer: 0
+  m_Name: Chasm Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1377479118
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377479117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2081813461}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1377479119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377479117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 5
+--- !u!212 &1377479120
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377479117}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: cf06a7ca8401cdb40a63082279032813, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 12.775, y: 4.475}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1381933932
 GameObject:
   m_ObjectHideFlags: 0
@@ -20770,7 +22106,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1382810805}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -20954,7 +22290,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1395800518}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -21046,7 +22382,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398741609}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -21138,7 +22474,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1401678288}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -21633,7 +22969,7 @@ Transform:
   m_GameObject: {fileID: 1431732158}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.8652009, y: -80.604, z: 0}
+  m_LocalPosition: {x: 0, y: -85.4, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21743,7 +23079,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 82.636406, y: 0.4}
+  m_Size: {x: 85.8, y: 0.40000153}
   m_EdgeRadius: 0
 --- !u!1 &1435819053
 GameObject:
@@ -21848,6 +23184,7 @@ GameObject:
   - component: {fileID: 1448777771}
   - component: {fileID: 1448777772}
   - component: {fileID: 1448777773}
+  - component: {fileID: 1448777774}
   m_Layer: 0
   m_Name: Kelp 10
   m_TagString: Untagged
@@ -21896,7 +23233,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21976,14 +23313,42 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 5.697, y: 8.007}
-      - {x: 7.657, y: 7.5459995}
-      - {x: 7.773, y: 4.7790003}
-      - {x: 4.429, y: 0.8579999}
-      - {x: 2.3529997, y: 0.16600001}
-      - {x: 0.1619997, y: 1.665}
-      - {x: 0.27700043, y: 4.4329996}
+    - - {x: 5.3421946, y: 7.773038}
+      - {x: 5.711726, y: 7.924183}
+      - {x: 6.1107106, y: 7.9096932}
+      - {x: 7.2432895, y: 7.6433063}
+      - {x: 7.4751067, y: 7.542066}
+      - {x: 7.6189437, y: 7.3680882}
+      - {x: 7.6748013, y: 7.1213727}
+      - {x: 7.7551985, y: 5.203627}
+      - {x: 7.6996036, y: 4.8043146}
+      - {x: 7.4972157, y: 4.4556303}
+      - {x: 4.704784, y: 1.18137}
+      - {x: 4.397148, y: 0.9052433}
+      - {x: 4.0258093, y: 0.7236031}
+      - {x: 2.75619, y: 0.3003968}
+      - {x: 2.3661065, y: 0.25959402}
+      - {x: 2.0022364, y: 0.40597922}
+      - {x: 0.51276314, y: 1.4250208}
+      - {x: 0.25410107, y: 1.7111635}
+      - {x: 0.17964175, y: 2.0896337}
+      - {x: 0.25935838, y: 4.008366}
+      - {x: 0.36129123, y: 4.385332}
+      - {x: 0.63180566, y: 4.6669617}
   m_UseDelaunayMesh: 1
+--- !u!114 &1448777774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448777770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &1450368138
 GameObject:
   m_ObjectHideFlags: 0
@@ -22024,7 +23389,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1450368138}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -22348,7 +23713,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1470374224}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -22411,6 +23776,7 @@ GameObject:
   - component: {fileID: 1474118617}
   - component: {fileID: 1474118618}
   - component: {fileID: 1474118619}
+  - component: {fileID: 1474118620}
   m_Layer: 0
   m_Name: Rock 6
   m_TagString: Untagged
@@ -22459,7 +23825,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -22539,12 +23905,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.3619995, y: 5.01}
-      - {x: 4.206997, y: 3.28}
-      - {x: 5.244999, y: 0.16700006}
-      - {x: 2.0159988, y: 0.398}
-      - {x: 0.17099762, y: 2.704}
+    - - {x: 1.87984, y: 4.502534}
+      - {x: 2.1226993, y: 4.694625}
+      - {x: 2.3691177, y: 4.7634325}
+      - {x: 2.6190953, y: 4.708956}
+      - {x: 2.872632, y: 4.531195}
+      - {x: 3.6963644, y: 3.7588053}
+      - {x: 4.134695, y: 3.233687}
+      - {x: 4.4284205, y: 2.6159432}
+      - {x: 5.0235753, y: 0.8310569}
+      - {x: 5.07681, y: 0.5436539}
+      - {x: 5.015089, y: 0.34550172}
+      - {x: 4.8384137, y: 0.23660034}
+      - {x: 4.5467834, y: 0.21694982}
+      - {x: 2.7142143, y: 0.34805024}
+      - {x: 2.2777262, y: 0.43653175}
+      - {x: 1.8992158, y: 0.6353767}
+      - {x: 1.5786833, y: 0.9445849}
+      - {x: 0.6083132, y: 2.1574152}
+      - {x: 0.4189334, y: 2.5174584}
+      - {x: 0.43388137, y: 2.868809}
+      - {x: 0.6531571, y: 3.2114663}
   m_UseDelaunayMesh: 1
+--- !u!114 &1474118620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474118616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1475036761
 GameObject:
   m_ObjectHideFlags: 0
@@ -22701,7 +24096,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478110800}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -22793,7 +24188,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481884386}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -23018,6 +24413,7 @@ GameObject:
   - component: {fileID: 1484963906}
   - component: {fileID: 1484963907}
   - component: {fileID: 1484963908}
+  - component: {fileID: 1484963909}
   m_Layer: 0
   m_Name: Kelp 7
   m_TagString: Untagged
@@ -23066,7 +24462,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23146,13 +24542,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 4.201, y: 10.643999}
-      - {x: 5.0079994, y: 9.261}
-      - {x: 2.7019997, y: 4.7630005}
-      - {x: 2.4710007, y: 0.9580002}
-      - {x: 0.5110016, y: 0.15099907}
-      - {x: 0.16500092, y: 5.34}
+    - - {x: 3.9436393, y: 10.305782}
+      - {x: 4.110417, y: 10.452894}
+      - {x: 4.2676024, y: 10.4432745}
+      - {x: 4.415195, y: 10.276922}
+      - {x: 4.7938046, y: 9.628077}
+      - {x: 4.905978, y: 9.258221}
+      - {x: 4.8141093, y: 8.882805}
+      - {x: 2.8958898, y: 5.141196}
+      - {x: 2.7440338, y: 4.7514944}
+      - {x: 2.6762457, y: 4.3387814}
+      - {x: 2.4967546, y: 1.3822192}
+      - {x: 2.438781, y: 1.1285632}
+      - {x: 2.299199, y: 0.93322057}
+      - {x: 2.0780084, y: 0.79619133}
+      - {x: 0.90399384, y: 0.31280792}
+      - {x: 0.682523, y: 0.27003172}
+      - {x: 0.54210025, y: 0.3574482}
+      - {x: 0.48272553, y: 0.5750574}
+      - {x: 0.19327697, y: 4.9159417}
+      - {x: 0.23641014, y: 5.3185396}
+      - {x: 0.42236176, y: 5.6782165}
   m_UseDelaunayMesh: 1
+--- !u!114 &1484963909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484963905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &1501254495
 GameObject:
   m_ObjectHideFlags: 0
@@ -23193,7 +24617,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501254495}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -23285,7 +24709,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1515451506}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -23469,7 +24893,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1521617845}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -23561,7 +24985,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524016490}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24045,7 +25469,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1565982232}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24486,7 +25910,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1585968769}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24578,7 +26002,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1588899654}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24670,7 +26094,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1600741733}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24878,7 +26302,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1616106150}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24970,7 +26394,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1620396130}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -25711,7 +27135,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1660827074}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -25895,7 +27319,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1675584698}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -25987,7 +27411,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1681328230}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -26234,6 +27658,7 @@ GameObject:
   - component: {fileID: 1726113260}
   - component: {fileID: 1726113261}
   - component: {fileID: 1726113262}
+  - component: {fileID: 1726113263}
   m_Layer: 0
   m_Name: Rock 9
   m_TagString: Untagged
@@ -26282,7 +27707,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26362,13 +27787,44 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.2750001, y: 7.4179993}
-      - {x: 9.616, y: 4.073}
-      - {x: 17.803001, y: 4.535}
-      - {x: 12.845, y: 1.191}
-      - {x: 6.7330003, y: 0.15299988}
-      - {x: 0.16000032, y: 3.382}
+    - - {x: 0.25506273, y: 6.718283}
+      - {x: 0.30497405, y: 7.0096593}
+      - {x: 0.43477064, y: 7.1840715}
+      - {x: 0.6444526, y: 7.2415204}
+      - {x: 0.9340197, y: 7.1820054}
+      - {x: 8.956981, y: 4.308994}
+      - {x: 9.625967, y: 4.141858}
+      - {x: 10.314888, y: 4.1124387}
+      - {x: 17.104113, y: 4.495561}
+      - {x: 17.373606, y: 4.488352}
+      - {x: 17.483194, y: 4.4272857}
+      - {x: 17.43288, y: 4.3123627}
+      - {x: 17.222664, y: 4.143582}
+      - {x: 13.425338, y: 1.5824177}
+      - {x: 12.817554, y: 1.2595537}
+      - {x: 12.1548815, y: 1.0737972}
+      - {x: 7.4231186, y: 0.2702026}
+      - {x: 6.96991, y: 0.23938385}
+      - {x: 6.5304437, y: 0.30319792}
+      - {x: 6.104718, y: 0.46164474}
+      - {x: 0.78828233, y: 3.0733552}
+      - {x: 0.44145203, y: 3.3225708}
+      - {x: 0.23867048, y: 3.658691}
+      - {x: 0.17993769, y: 4.081716}
   m_UseDelaunayMesh: 1
+--- !u!114 &1726113263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726113259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1730462768
 GameObject:
   m_ObjectHideFlags: 0
@@ -26472,6 +27928,7 @@ GameObject:
   - component: {fileID: 1741833836}
   - component: {fileID: 1741833837}
   - component: {fileID: 1741833838}
+  - component: {fileID: 1741833839}
   m_Layer: 0
   m_Name: Chasm 3
   m_TagString: Untagged
@@ -26491,7 +27948,8 @@ Transform:
   m_LocalPosition: {x: -87.2, y: -65.4, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 575394463}
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1741833837
@@ -26520,7 +27978,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26600,16 +28058,56 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.15499878, y: 28.116001}
-      - {x: 1.3079987, y: 27.655}
-      - {x: 3.1529999, y: 14.740002}
-      - {x: 5.574997, y: 11.165001}
-      - {x: 5.1139984, y: 7.4750004}
-      - {x: 6.0359993, y: 5.8600006}
-      - {x: 4.8829994, y: 0.20999908}
-      - {x: 5.0559998, y: 0.15200043}
-      - {x: 0.15499878, y: 0.15200043}
+    - - {x: 0.15499878, y: 27.416}
+      - {x: 0.19086988, y: 27.790548}
+      - {x: 0.29848322, y: 27.980854}
+      - {x: 0.47783875, y: 27.986921}
+      - {x: 0.9851587, y: 27.78408}
+      - {x: 1.1755136, y: 27.635374}
+      - {x: 1.3161253, y: 27.361359}
+      - {x: 1.4069936, y: 26.962036}
+      - {x: 3.054005, y: 15.432966}
+      - {x: 3.2264056, y: 14.768362}
+      - {x: 3.5456183, y: 14.160476}
+      - {x: 5.182379, y: 11.744527}
+      - {x: 5.390858, y: 11.34539}
+      - {x: 5.492805, y: 10.920681}
+      - {x: 5.4882193, y: 10.470401}
+      - {x: 5.200776, y: 8.1696005}
+      - {x: 5.1812506, y: 7.733467}
+      - {x: 5.238378, y: 7.3512006}
+      - {x: 5.3721585, y: 7.0228004}
+      - {x: 5.777839, y: 6.3122005}
+      - {x: 5.9057097, y: 5.9847713}
+      - {x: 5.9451084, y: 5.6054163}
+      - {x: 5.8960347, y: 5.174136}
+      - {x: 5.022964, y: 0.89586335}
+      - {x: 4.950588, y: 0.51302326}
+      - {x: 4.9200797, y: 0.2789886}
+      - {x: 4.9314394, y: 0.19375946}
+      - {x: 5.00756, y: 0.16824006}
+      - {x: 4.956693, y: 0.15921804}
+      - {x: 4.7395062, y: 0.15380482}
+      - {x: 4.356, y: 0.15200043}
+      - {x: 0.85499877, y: 0.15200043}
+      - {x: 0.54874873, y: 0.19575043}
+      - {x: 0.3299988, y: 0.32700044}
+      - {x: 0.19874878, y: 0.5457504}
+      - {x: 0.15499878, y: 0.8520004}
   m_UseDelaunayMesh: 1
+--- !u!114 &1741833839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741833835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 4
 --- !u!1 &1756952068
 GameObject:
   m_ObjectHideFlags: 0
@@ -26650,7 +28148,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1756952068}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -26742,7 +28240,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1763820709}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -26794,6 +28292,112 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1782567530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1782567531}
+  - component: {fileID: 1782567533}
+  - component: {fileID: 1782567532}
+  m_Layer: 0
+  m_Name: Chasm Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1782567531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782567530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 757076416}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1782567532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782567530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 5
+--- !u!212 &1782567533
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782567530}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 14157773fa50c674bb6fa9a959182656, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 43.35, y: 69.4}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1782744238
 GameObject:
   m_ObjectHideFlags: 0
@@ -26834,7 +28438,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1782744238}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -26990,6 +28594,7 @@ GameObject:
   - component: {fileID: 1787170119}
   - component: {fileID: 1787170120}
   - component: {fileID: 1787170121}
+  - component: {fileID: 1787170122}
   m_Layer: 0
   m_Name: Rock 14
   m_TagString: Untagged
@@ -27038,7 +28643,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27118,12 +28723,41 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.7870007, y: 5.474}
-      - {x: 4.3240013, y: 2.3599997}
-      - {x: 2.710001, y: 0.16899967}
-      - {x: 0.17300034, y: 1.4379997}
-      - {x: 0.17300034, y: 3.6289997}
+    - - {x: 1.3350806, y: 4.9574}
+      - {x: 1.5604291, y: 5.149494}
+      - {x: 1.7845547, y: 5.209177}
+      - {x: 2.0074573, y: 5.136448}
+      - {x: 2.229137, y: 4.9313073}
+      - {x: 3.881865, y: 2.9026926}
+      - {x: 4.0813665, y: 2.5385752}
+      - {x: 4.0903554, y: 2.169814}
+      - {x: 3.908832, y: 1.7964089}
+      - {x: 3.1251702, y: 0.73259044}
+      - {x: 2.8249595, y: 0.4542787}
+      - {x: 2.4778867, y: 0.37079784}
+      - {x: 2.0839515, y: 0.4821478}
+      - {x: 0.79905, y: 1.1248516}
+      - {x: 0.45124462, y: 1.3669872}
+      - {x: 0.2425614, y: 1.6758633}
+      - {x: 0.17300034, y: 2.0514798}
+      - {x: 0.17300034, y: 3.0155196}
+      - {x: 0.22321369, y: 3.4137418}
+      - {x: 0.37385374, y: 3.7904353}
+      - {x: 0.6249204, y: 4.1456}
   m_UseDelaunayMesh: 1
+--- !u!114 &1787170122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787170118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1789028310
 GameObject:
   m_ObjectHideFlags: 0
@@ -27349,7 +28983,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1792538796}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -27504,6 +29138,7 @@ GameObject:
   - component: {fileID: 1796367289}
   - component: {fileID: 1796367290}
   - component: {fileID: 1796367291}
+  - component: {fileID: 1796367292}
   m_Layer: 0
   m_Name: Rock 19
   m_TagString: Untagged
@@ -27552,7 +29187,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27632,14 +29267,46 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 5.9230003, y: 7.6619997}
-      - {x: 8.690001, y: 7.6619997}
-      - {x: 8.690001, y: 5.931999}
-      - {x: 4.424, y: 4.086999}
-      - {x: 1.887001, y: 0.74300003}
-      - {x: 0.50299835, y: 0.16599846}
-      - {x: 0.1570015, y: 2.817999}
+    - - {x: 5.3870325, y: 7.211735}
+      - {x: 5.7625704, y: 7.461882}
+      - {x: 6.1745596, y: 7.6119704}
+      - {x: 6.623, y: 7.6619997}
+      - {x: 7.9900007, y: 7.6619997}
+      - {x: 8.37889, y: 7.6081777}
+      - {x: 8.612223, y: 7.4467106}
+      - {x: 8.690001, y: 7.1775994}
+      - {x: 8.690001, y: 6.4163995}
+      - {x: 8.618613, y: 6.116414}
+      - {x: 8.40445, y: 5.862324}
+      - {x: 8.047514, y: 5.6541305}
+      - {x: 5.0664864, y: 4.3648677}
+      - {x: 4.4788494, y: 4.0170484}
+      - {x: 4.000911, y: 3.5293288}
+      - {x: 2.3100898, y: 1.3006701}
+      - {x: 1.8958931, y: 0.8420274}
+      - {x: 1.4994802, y: 0.5814396}
+      - {x: 0.89051914, y: 0.3275589}
+      - {x: 0.6651677, y: 0.31492725}
+      - {x: 0.50580776, y: 0.49244627}
+      - {x: 0.41243938, y: 0.8601159}
+      - {x: 0.24756047, y: 2.1238813}
+      - {x: 0.2568019, y: 2.5595317}
+      - {x: 0.4052715, y: 2.9409926}
+      - {x: 0.6929692, y: 3.268264}
   m_UseDelaunayMesh: 1
+--- !u!114 &1796367292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796367288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &1796877534
 GameObject:
   m_ObjectHideFlags: 0
@@ -27680,7 +29347,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1796877534}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -27956,7 +29623,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1838321553}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -28048,7 +29715,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1839840323}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -28140,7 +29807,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849530685}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -28443,6 +30110,112 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1866553696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1866553697}
+  - component: {fileID: 1866553699}
+  - component: {fileID: 1866553698}
+  m_Layer: 0
+  m_Name: Chasm Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1866553697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866553696}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 970606935}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1866553698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866553696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 5
+--- !u!212 &1866553699
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866553696}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 6e3742b57aa48ec42a45ed68a1a8138e, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 23.05, y: 32.275}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1866820598
 GameObject:
   m_ObjectHideFlags: 0
@@ -28575,7 +30348,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1872465403}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -28851,7 +30624,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1891026793}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -28943,7 +30716,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1895097078}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -29151,7 +30924,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1934441014}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -29243,7 +31016,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1935905544}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -29671,6 +31444,112 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1979301016
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979301017}
+  - component: {fileID: 1979301019}
+  - component: {fileID: 1979301018}
+  m_Layer: 0
+  m_Name: Chasm Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1979301017
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979301016}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 790654191}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1979301018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979301016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 5
+--- !u!212 &1979301019
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979301016}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: a37718fafae0370448f9a932879cc85b, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 43.75, y: 11}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1986809921
 GameObject:
   m_ObjectHideFlags: 0
@@ -29803,7 +31682,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1988611425}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -29866,6 +31745,7 @@ GameObject:
   - component: {fileID: 2005176267}
   - component: {fileID: 2005176268}
   - component: {fileID: 2005176269}
+  - component: {fileID: 2005176270}
   m_Layer: 0
   m_Name: Rock 2
   m_TagString: Untagged
@@ -29914,7 +31794,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29994,12 +31874,42 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.0030003, y: 8.231998}
-      - {x: 7.883999, y: 1.8899994}
-      - {x: 5.1169987, y: 0.15999985}
-      - {x: 1.3109989, y: 1.428999}
-      - {x: 0.15799904, y: 6.1569996}
+    - - {x: 1.5378671, y: 7.708882}
+      - {x: 1.7711108, y: 7.9056654}
+      - {x: 2.005709, y: 7.9728994}
+      - {x: 2.2416615, y: 7.910585}
+      - {x: 2.4789681, y: 7.7187204}
+      - {x: 7.408031, y: 2.4032776}
+      - {x: 7.5791707, y: 2.155525}
+      - {x: 7.6166224, y: 1.925545}
+      - {x: 7.5203853, y: 1.713338}
+      - {x: 7.29046, y: 1.5189039}
+      - {x: 5.7105374, y: 0.5310954}
+      - {x: 5.307009, y: 0.34953249}
+      - {x: 4.8878093, y: 0.29963785}
+      - {x: 4.4529376, y: 0.3814115}
+      - {x: 1.9750599, y: 1.2075872}
+      - {x: 1.5877098, y: 1.406157}
+      - {x: 1.311074, y: 1.706651}
+      - {x: 1.1451528, y: 2.1090689}
+      - {x: 0.32384515, y: 5.4769297}
+      - {x: 0.2833899, y: 5.9128704}
+      - {x: 0.38315228, y: 6.3139324}
+      - {x: 0.6231322, y: 6.680116}
   m_UseDelaunayMesh: 1
+--- !u!114 &2005176270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005176266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &2007585773
 GameObject:
   m_ObjectHideFlags: 0
@@ -30040,7 +31950,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2007585773}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -30132,7 +32042,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2012648201}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -30195,6 +32105,7 @@ GameObject:
   - component: {fileID: 2015443679}
   - component: {fileID: 2015443680}
   - component: {fileID: 2015443681}
+  - component: {fileID: 2015443682}
   m_Layer: 0
   m_Name: Rock 1
   m_TagString: Untagged
@@ -30243,7 +32154,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30323,25 +32234,82 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.15499878, y: 48.371998}
-      - {x: 86.641, y: 48.371998}
-      - {x: 86.641, y: 12.74}
-      - {x: 84.912, y: 13.431999}
-      - {x: 82.259, y: 22.195}
+    - - {x: 0.15499878, y: 47.671997}
+      - {x: 0.19874878, y: 47.97825}
+      - {x: 0.3299988, y: 48.197}
+      - {x: 0.5487488, y: 48.328247}
+      - {x: 0.8549988, y: 48.371998}
+      - {x: 85.941, y: 48.371998}
+      - {x: 86.247246, y: 48.328247}
+      - {x: 86.466, y: 48.197}
+      - {x: 86.59725, y: 47.97825}
+      - {x: 86.641, y: 47.671997}
+      - {x: 86.641, y: 13.44}
+      - {x: 86.61074, y: 13.14586}
+      - {x: 86.51997, y: 12.96344}
+      - {x: 86.36868, y: 12.89274}
+      - {x: 86.15688, y: 12.93376}
+      - {x: 85.39612, y: 13.238239}
+      - {x: 85.10463, y: 13.420324}
+      - {x: 84.87564, y: 13.708235}
+      - {x: 84.70917, y: 14.101969}
+      - {x: 82.46184, y: 21.52503}
+      - {x: 82.32819, y: 22.201529}
+      - {x: 82.33293, y: 22.891085}
       - {x: 83.643, y: 35.225998}
-      - {x: 83.412994, y: 40.069}
-      - {x: 80.414, y: 43.067997}
+      - {x: 83.4462, y: 39.36979}
+      - {x: 83.37275, y: 39.813236}
+      - {x: 83.1967, y: 40.2113}
+      - {x: 82.91802, y: 40.563976}
+      - {x: 80.90897, y: 42.57302}
+      - {x: 80.36595, y: 42.9776}
+      - {x: 79.72683, y: 43.201378}
       - {x: 60.810997, y: 46.872997}
-      - {x: 27.138998, y: 44.682}
-      - {x: 18.029, y: 41.453}
-      - {x: 14.222998, y: 37.762997}
-      - {x: 7.8809967, y: 37.994}
-      - {x: 3.959999, y: 31.075}
-      - {x: 2.1149979, y: 22.311}
-      - {x: 4.076, y: 3.053}
-      - {x: 2.9230003, y: 0.17000008}
-      - {x: 0.15499878, y: 0.5159998}
+      - {x: 27.83752, y: 44.72745}
+      - {x: 27.148684, y: 44.6349}
+      - {x: 26.479218, y: 44.448143}
+      - {x: 18.68878, y: 41.686855}
+      - {x: 18.068302, y: 41.38965}
+      - {x: 17.526424, y: 40.965744}
+      - {x: 14.725572, y: 38.25025}
+      - {x: 14.368638, y: 37.982384}
+      - {x: 13.967935, y: 37.82846}
+      - {x: 13.523461, y: 37.788475}
+      - {x: 8.580533, y: 37.96852}
+      - {x: 8.153554, y: 37.91501}
+      - {x: 7.8053346, y: 37.7205}
+      - {x: 7.5358725, y: 37.384995}
+      - {x: 4.3051233, y: 31.684008}
+      - {x: 4.010229, y: 31.056007}
+      - {x: 3.8157957, y: 30.390015}
+      - {x: 2.2592013, y: 22.995987}
+      - {x: 2.168777, y: 22.308147}
+      - {x: 2.1859107, y: 21.614601}
+      - {x: 4.0050874, y: 3.7493987}
+      - {x: 3.9932883, y: 3.0646124}
+      - {x: 3.8160655, y: 2.403051}
+      - {x: 3.182935, y: 0.81994927}
+      - {x: 2.9613497, y: 0.46851352}
+      - {x: 2.6431732, y: 0.28080517}
+      - {x: 2.2284057, y: 0.25682428}
+      - {x: 0.84959334, y: 0.4291756}
+      - {x: 0.46370748, y: 0.555189}
+      - {x: 0.23217595, y: 0.8174638}
+      - {x: 0.15499878, y: 1.2159998}
   m_UseDelaunayMesh: 1
+--- !u!114 &2015443682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015443678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &2016555523
 GameObject:
   m_ObjectHideFlags: 0
@@ -30353,6 +32321,7 @@ GameObject:
   - component: {fileID: 2016555524}
   - component: {fileID: 2016555525}
   - component: {fileID: 2016555526}
+  - component: {fileID: 2016555527}
   m_Layer: 0
   m_Name: Kelp 9
   m_TagString: Untagged
@@ -30401,7 +32370,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30481,13 +32450,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.0089989, y: 14.346}
-      - {x: 3.9689999, y: 13.193001}
-      - {x: 5.3529987, y: 8.811001}
-      - {x: 3.1619987, y: 0.16200066}
-      - {x: 1.5479984, y: 0.5079994}
-      - {x: 0.16399956, y: 2.8139992}
+    - - {x: 1.9418572, y: 13.926336}
+      - {x: 2.01986, y: 14.135539}
+      - {x: 2.1643462, y: 14.203597}
+      - {x: 2.3753161, y: 14.130508}
+      - {x: 3.6026826, y: 13.408492}
+      - {x: 3.90942, y: 13.145557}
+      - {x: 4.096998, y: 12.787734}
+      - {x: 5.2250004, y: 9.216268}
+      - {x: 5.2949076, y: 8.80932}
+      - {x: 5.248633, y: 8.399014}
+      - {x: 3.2663648, y: 0.573987}
+      - {x: 3.1622105, y: 0.355004}
+      - {x: 2.9889023, y: 0.24737012}
+      - {x: 2.7464402, y: 0.25108537}
+      - {x: 1.963557, y: 0.4189147}
+      - {x: 1.5972114, y: 0.5768299}
+      - {x: 1.3292913, y: 0.8724061}
+      - {x: 0.38270664, y: 2.4495926}
+      - {x: 0.23546174, y: 2.8278131}
+      - {x: 0.23114124, y: 3.2336621}
   m_UseDelaunayMesh: 1
+--- !u!114 &2016555527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016555523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &2016809469
 GameObject:
   m_ObjectHideFlags: 0
@@ -30499,6 +32495,7 @@ GameObject:
   - component: {fileID: 2016809470}
   - component: {fileID: 2016809471}
   - component: {fileID: 2016809472}
+  - component: {fileID: 2016809473}
   m_Layer: 0
   m_Name: Rock 4
   m_TagString: Untagged
@@ -30547,7 +32544,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30627,12 +32624,40 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 2.3509998, y: 3.6269999}
-      - {x: 4.4259996, y: 3.3970003}
-      - {x: 2.927, y: 1.0900002}
-      - {x: 1.082, y: 0.16800022}
-      - {x: 0.15999985, y: 1.8979998}
+    - - {x: 1.801492, y: 3.1933627}
+      - {x: 2.1713297, y: 3.4271166}
+      - {x: 2.5481656, y: 3.5501957}
+      - {x: 2.9319997, y: 3.5626}
+      - {x: 3.8449998, y: 3.4614003}
+      - {x: 4.07535, y: 3.3965394}
+      - {x: 4.1854014, y: 3.2663565}
+      - {x: 4.1751533, y: 3.0708523}
+      - {x: 4.044606, y: 2.8100257}
+      - {x: 3.3083935, y: 1.6769747}
+      - {x: 2.8931985, y: 1.1722038}
+      - {x: 2.4104, y: 0.83184016}
+      - {x: 1.5986, y: 0.42616022}
+      - {x: 1.2829156, y: 0.3365602}
+      - {x: 1.0246623, y: 0.4119735}
+      - {x: 0.82383996, y: 0.65240014}
+      - {x: 0.4181599, y: 1.4135998}
+      - {x: 0.3357941, y: 1.7308928}
+      - {x: 0.43291, y: 2.036905}
+      - {x: 0.70950764, y: 2.331637}
   m_UseDelaunayMesh: 1
+--- !u!114 &2016809473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016809469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 2
 --- !u!1 &2018181524
 GameObject:
   m_ObjectHideFlags: 0
@@ -30789,7 +32814,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2028225377}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -30997,7 +33022,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033979865}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -31059,6 +33084,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2052273564}
   - component: {fileID: 2052273565}
+  - component: {fileID: 2052273566}
   m_Layer: 0
   m_Name: Seabed
   m_TagString: Untagged
@@ -31107,7 +33133,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31141,6 +33167,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &2052273566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052273563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 1
 --- !u!1 &2064665731
 GameObject:
   m_ObjectHideFlags: 0
@@ -31168,7 +33207,7 @@ Transform:
   m_GameObject: {fileID: 2064665731}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 80.3712, y: -0.46640015, z: 0}
+  m_LocalPosition: {x: 85.4, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31278,7 +33317,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4, y: 80.5376}
+  m_Size: {x: 0.40000153, y: 85.8}
   m_EdgeRadius: 0
 --- !u!1 &2078050960
 GameObject:
@@ -31407,6 +33446,7 @@ GameObject:
   - component: {fileID: 2081813461}
   - component: {fileID: 2081813460}
   - component: {fileID: 2081813459}
+  - component: {fileID: 2081813462}
   m_Layer: 0
   m_Name: Chasm 2
   m_TagString: Untagged
@@ -31460,17 +33500,50 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 5.0029984, y: 4.3169994}
-      - {x: 3.7339973, y: 3.7410011}
-      - {x: 4.6569977, y: 2.2410011}
-      - {x: 8.000999, y: 2.2410011}
-      - {x: 8.577, y: 2.9329987}
-      - {x: 8.000999, y: 3.9710007}
-      - {x: 12.613998, y: 0.9729996}
-      - {x: 8.231998, y: 0.16600037}
-      - {x: 2.005001, y: 1.0880013}
-      - {x: 0.1590004, y: 2.5870018}
-      - {x: 0.6209984, y: 3.3950005}
+    - - {x: 4.317997, y: 4.172871}
+      - {x: 4.5954776, y: 4.2258472}
+      - {x: 4.742918, y: 4.2406473}
+      - {x: 4.760318, y: 4.217272}
+      - {x: 4.647678, y: 4.1557198}
+      - {x: 4.089318, y: 3.9022806}
+      - {x: 3.920633, y: 3.766014}
+      - {x: 3.8883398, y: 3.5722544}
+      - {x: 3.9924374, y: 3.321001}
+      - {x: 4.3985577, y: 2.6610012}
+      - {x: 4.619913, y: 2.4276679}
+      - {x: 4.939393, y: 2.2876678}
+      - {x: 5.3569975, y: 2.2410011}
+      - {x: 7.3009996, y: 2.2410011}
+      - {x: 7.707808, y: 2.2625299}
+      - {x: 7.9949017, y: 2.3271163}
+      - {x: 8.162279, y: 2.4347603}
+      - {x: 8.41572, y: 2.7392395}
+      - {x: 8.49636, y: 2.9572191}
+      - {x: 8.41572, y: 3.2236392}
+      - {x: 8.162279, y: 3.68036}
+      - {x: 8.128403, y: 3.7836747}
+      - {x: 8.188053, y: 3.8029776}
+      - {x: 8.341231, y: 3.7382689}
+      - {x: 8.587936, y: 3.5895488}
+      - {x: 12.027061, y: 1.3544514}
+      - {x: 12.24082, y: 1.1796424}
+      - {x: 12.295158, y: 1.0366671}
+      - {x: 12.190077, y: 0.92552567}
+      - {x: 11.925575, y: 0.846218}
+      - {x: 8.920422, y: 0.29278195}
+      - {x: 8.230991, y: 0.22332771}
+      - {x: 7.539548, y: 0.26852816}
+      - {x: 2.6974518, y: 0.98547345}
+      - {x: 2.0488937, y: 1.1672993}
+      - {x: 1.4881208, y: 1.5077214}
+      - {x: 0.6758806, y: 2.1672816}
+      - {x: 0.4030982, y: 2.4255972}
+      - {x: 0.27392462, y: 2.6409173}
+      - {x: 0.28835982, y: 2.8132415}
+      - {x: 0.49163896, y: 3.1687608}
+      - {x: 0.63961655, y: 3.3104637}
+      - {x: 0.91107017, y: 3.4339197}
+      - {x: 1.3059998, y: 3.5391288}
   m_UseDelaunayMesh: 1
 --- !u!212 &2081813460
 SpriteRenderer:
@@ -31498,7 +33571,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31544,9 +33617,23 @@ Transform:
   m_LocalPosition: {x: -76.6, y: -72, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1377479118}
   m_Father: {fileID: 1366615275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2081813462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081813458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 4
 --- !u!1 &2088077641
 GameObject:
   m_ObjectHideFlags: 0
@@ -31587,7 +33674,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2088077641}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -31679,7 +33766,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107288680}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -31863,7 +33950,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2108776901}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -32110,6 +34197,7 @@ GameObject:
   - component: {fileID: 2133440810}
   - component: {fileID: 2133440811}
   - component: {fileID: 2133440812}
+  - component: {fileID: 2133440813}
   m_Layer: 0
   m_Name: Kelp 4
   m_TagString: Untagged
@@ -32158,7 +34246,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  - {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -32238,20 +34326,62 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 12.151999, y: 19.075}
-      - {x: 13.19, y: 18.844}
-      - {x: 14.113, y: 14.231}
-      - {x: 11.113999, y: 9.273}
-      - {x: 13.421, y: 8.12}
-      - {x: 16.765, y: 2.584}
-      - {x: 16.65, y: 0.1630001}
+    - - {x: 12.064081, y: 18.659193}
+      - {x: 12.145218, y: 18.88301}
+      - {x: 12.271404, y: 19.000053}
+      - {x: 12.442639, y: 19.01032}
+      - {x: 12.89936, y: 18.90868}
+      - {x: 13.1381855, y: 18.755985}
+      - {x: 13.273384, y: 18.42726}
+      - {x: 14.029615, y: 14.647739}
+      - {x: 14.037163, y: 14.244272}
+      - {x: 13.893036, y: 13.867351}
+      - {x: 11.333963, y: 9.636649}
+      - {x: 11.254002, y: 9.41351}
+      - {x: 11.307402, y: 9.228961}
+      - {x: 11.4941635, y: 9.083}
+      - {x: 13.040835, y: 8.309999}
+      - {x: 13.380894, y: 8.076554}
+      - {x: 13.640741, y: 7.7562165}
+      - {x: 16.545258, y: 2.9477837}
+      - {x: 16.705023, y: 2.5688157}
+      - {x: 16.744835, y: 2.1594787}
+      - {x: 16.670164, y: 0.58752143}
+      - {x: 16.62288, y: 0.38214043}
+      - {x: 16.507914, y: 0.33202583}
+      - {x: 16.325266, y: 0.43717763}
       - {x: 11.46, y: 4.545}
-      - {x: 1.7739999, y: 9.157}
-      - {x: 0.15900001, y: 13.424}
-      - {x: 1.8889999, y: 13.885}
-      - {x: 8.577, y: 9.849}
-      - {x: 10.884, y: 13.078}
+      - {x: 2.1577215, y: 8.97429}
+      - {x: 1.83232, y: 9.210693}
+      - {x: 1.6235584, y: 9.554482}
+      - {x: 0.30944157, y: 13.026517}
+      - {x: 0.27149287, y: 13.2595}
+      - {x: 0.35823554, y: 13.428472}
+      - {x: 0.56966954, y: 13.533433}
+      - {x: 1.4783304, y: 13.775567}
+      - {x: 1.8773017, y: 13.802745}
+      - {x: 2.2528763, y: 13.665412}
+      - {x: 8.213123, y: 10.068588}
+      - {x: 8.442729, y: 9.985018}
+      - {x: 8.646377, y: 10.027091}
+      - {x: 8.824066, y: 10.194808}
+      - {x: 10.636933, y: 12.732192}
+      - {x: 10.8442135, y: 13.0955}
+      - {x: 10.971918, y: 13.493807}
   m_UseDelaunayMesh: 1
+--- !u!114 &2133440813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133440809}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cf5ad01c74f36e4c89cf89ed6de2301, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivingPrototype.OceanTerrainSprite
+  surface: 3
 --- !u!1 &2135419745
 GameObject:
   m_ObjectHideFlags: 0
@@ -32292,7 +34422,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2135419745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -32384,7 +34514,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140417411}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -32528,24 +34658,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1001 &19970011
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: c613ea8481094810bd2a37a990388bd9, type: 3}
---- !u!120 &19970012 stripped
-LineRenderer:
-  m_CorrespondingSourceObject: {fileID: 19970003, guid: c613ea8481094810bd2a37a990388bd9, type: 3}
-  m_PrefabInstance: {fileID: 19970011}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
