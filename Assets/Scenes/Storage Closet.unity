@@ -1277,7 +1277,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Storage Room
+  m_text: Storage
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
   m_sharedMaterial: {fileID: 1906509362921922507, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
@@ -1304,8 +1304,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 58
-  m_fontSizeBase: 58
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6084,10 +6084,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueControls
   runner: {fileID: 63575951}
   linePresenter: {fileID: 1698764720}
-  optionsPresenter: {fileID: 114360112}
   lineText: {fileID: 618585888}
   autoDelay: 1.5
-  skipButton: {fileID: 608868319}
   autoButtonImage: {fileID: 670259334}
   autoButtonText: {fileID: 1980050746}
   normalSprite: {fileID: 1577852006510225489, guid: e42e3ad105dc67849ba06ed19a2d8a0f, type: 3}
@@ -6108,10 +6106,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room
   roomName: 
   roomContents: []
-  backgroundSprite: {fileID: 0}
+  sprite: {fileID: 0}
+  ActiveSprite: {fileID: 0}
+  InactiveSprite: {fileID: 0}
+  text: {fileID: 0}
   cameraTarget: {fileID: 0}
-  inactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  activeColor: {r: 1, g: 1, b: 1, a: 1}
   DialoguePanel: {fileID: 1648782374}
   RegularPanel: {fileID: 1880714727}
 --- !u!114 &1998920894

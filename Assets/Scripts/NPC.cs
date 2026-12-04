@@ -37,7 +37,7 @@ public class NPC : MonoBehaviour, IClickable
     /// <summary>Shows this NPC only in their assigned room while they are aboard.</summary>
     void Start()
     {
-        string room = npcId switch
+        /*string room = npcId switch
         {
             "Apprentice Diver" => GameState.days switch
             {
@@ -56,7 +56,31 @@ public class NPC : MonoBehaviour, IClickable
         };
 
         gameObject.SetActive(GameState.IsCrewAboard(npcId) && SceneChanger.getScene() == room &&
-            (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));
+            (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));*/
+
+        gameObject.SetActive(IsPresent(npcId, SceneChanger.getScene()));
     }
+
+    public static string RoomFor(string npcId) => npcId switch
+    {
+        "Apprentice Diver" => GameState.days switch
+        {
+            15 or 19 => "Mineral Lab",
+            17 => "Storage Closet",
+            _ => "Moonpool"
+        },
+        "Medic" => GameState.days switch
+        {
+            5 or 13 or 17 => "Mineral Lab",
+            3 or 7 or 11 or 19 => "Shared Space",
+            _ => "Storage Closet"
+        },
+        "Mineral Processor" => GameState.days is 3 or 5 or 7 ? "Storage Closet" : "Mineral Lab",
+        _ => SceneChanger.getScene()
+    };
+
+    public static bool IsPresent(string npcId, string room) =>
+        GameState.IsCrewAboard(npcId) && RoomFor(npcId) == room &&
+        (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew());
 
 }

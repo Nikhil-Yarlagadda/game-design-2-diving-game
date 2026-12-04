@@ -216,7 +216,7 @@ public class ContactManager : MonoBehaviour
         if(!GameState.emailsRead.Contains("intro")){
             notif.gameObject.SetActive(true);
         }
-        if(GameState.days == 7 && !GameState.emailsRead.Contains("medicine")){
+        if(GameState.days >= 7 && !GameState.emailsRead.Contains("medicine")){
             notif.gameObject.SetActive(true);
         }
         if(GameState.evidenceRequestDay >= 0

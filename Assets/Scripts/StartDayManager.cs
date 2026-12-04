@@ -23,7 +23,9 @@ public class StartDayManager : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(holdTime);
 
-         if(GameState.days % 2 == 1)
+        if(GameState.days == 1)
+            SceneChanger.ChangeScene("Contact Management");
+        else if(GameState.days % 2 == 1)
             SceneChanger.ChangeScene("Interior");
         else
             SceneChanger.ChangeScene("Ocean Interactables");
