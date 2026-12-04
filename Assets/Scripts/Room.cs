@@ -2,19 +2,27 @@ using UnityEngine;
 using UnityEngine.UI;
 using Yarn.Unity;
 using System.Collections.Generic;
+using TMPro;
 
 public class Room : MonoBehaviour, IClickable
 {
     public string roomName;
     public List<GameObject> roomContents;
-    public SpriteRenderer backgroundSprite;
-    public Transform cameraTarget; // NEW — drag the CameraTarget child here, or leave empty to use this room's own position
+    public Image sprite;
+    public Sprite ActiveSprite;
+    public Sprite InactiveSprite;
+    public TMP_Text text;
+    public GameObject ChatNotif;
+    public GameObject ObjectNotif;
+    public Transform cameraTarget;
 
-    public Color inactiveColor = Color.gray;
-    public Color activeColor = Color.white;
+    private Color normalTextColor = new Color(0.643f, 0.867f, 0.859f);  // #A4DDDB
+    private Color activeTextColor = new Color(0.016f, 0.157f, 0.145f);  // #042825
 
     public GameObject DialoguePanel;
     public GameObject RegularPanel;
+
+    
 
     public void OnClicked()
     {
@@ -37,8 +45,9 @@ public class Room : MonoBehaviour, IClickable
 
     public void SetHovered(bool hovered)
     {
-        backgroundSprite.color = hovered ? activeColor : inactiveColor;
-
+        sprite.sprite = hovered ? ActiveSprite : InactiveSprite;
+        text.color = hovered ? activeTextColor : normalTextColor;
+        RoomManager.Instance.hover(hovered ? text.text : "inactive");
         SetActiveState(hovered);
     }
 

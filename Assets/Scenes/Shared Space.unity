@@ -3123,7 +3123,6 @@ GameObject:
   - component: {fileID: 969622936}
   - component: {fileID: 969622937}
   - component: {fileID: 969622938}
-  - component: {fileID: 6583106012238742011}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera

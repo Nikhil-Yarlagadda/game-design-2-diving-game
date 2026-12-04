@@ -25,8 +25,6 @@ public class TerminalHandler : MonoBehaviour, IClickable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (admin == null) return;
-
         if(!GameState.infectionPhoto && ItemCatalog.Count(GameState.inventory, ItemCatalog.CrewPhoto) > 0)
         {
             popupButton.onClick.AddListener(ClosePopup);
@@ -45,16 +43,20 @@ public class TerminalHandler : MonoBehaviour, IClickable
             GameState.Playtest.Milestone("Eye photo uploaded");
         }
 
+        Debug.Log("Notif setting false");
         notif.gameObject.SetActive(false);
         if(!GameState.emailsRead.Contains("intro")){
+            Debug.Log("Notif setting true because intro");
             notif.gameObject.SetActive(true);
         }
-        if(GameState.days == 7 && !GameState.emailsRead.Contains("medicine")){
+        if(GameState.days >= 7 && !GameState.emailsRead.Contains("medicine")){
+            Debug.Log("Notif setting true because medicine");
             notif.gameObject.SetActive(true);
         }
         if(GameState.evidenceRequestDay >= 0
                     && GameState.days >= GameState.evidenceRequestDay + 2
                     && !GameState.emailsRead.Contains("photo")){
+            Debug.Log("Notif setting true because photo");
             notif.gameObject.SetActive(true);
         }
     }
