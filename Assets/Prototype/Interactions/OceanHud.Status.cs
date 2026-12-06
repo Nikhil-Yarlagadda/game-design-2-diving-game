@@ -133,8 +133,13 @@ namespace DivingPrototype
             BuildWeightBar();
             telluriumCount = Slot(slotRow, 0, "Tellurium", "Tellurium", itemId: ItemCatalog.Ore).count;
             machineCount = Slot(slotRow, 1, "Mining Machine", "Machine", itemId: ItemCatalog.Machine).count;
-            // Not clickable: a click here would also reach the seafloor Interact() handler (inventory opens with TAB).
-            Slot(slotRow, 2, "Backpack", "Backpack", true, iconFile: "Backpack");
+            var backpack = Slot(slotRow, 2, "Backpack", "Backpack", true, iconFile: "Backpack").group;
+            var backpackImage = backpack.GetComponent<Image>();
+            backpackImage.raycastTarget = true;
+            var backpackButton = backpack.gameObject.AddComponent<UnityEngine.UI.Button>();
+            backpackButton.targetGraphic = backpackImage;
+            backpackButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            backpackButton.onClick.AddListener(GetComponent<ExcursionInventory>().Open);
 
             // Design doc HUD list: prospecting tool icon with its keybind, grayed out on cooldown; stimulant icon
             // with remaining count and keybind, only when canisters were equipped that day. Figma has no frame for

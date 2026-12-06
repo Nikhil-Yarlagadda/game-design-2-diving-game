@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Serialization;
@@ -118,6 +120,7 @@ namespace DivingPrototype
         private Rigidbody2D body;
         private readonly HashSet<OceanTarget> deliveries = new HashSet<OceanTarget>();
         private readonly RaycastHit2D[] hits = new RaycastHit2D[32];
+        private readonly List<RaycastResult> pointerHits = new();
         private readonly System.Collections.Generic.List<Vector2> spawnCells = new System.Collections.Generic.List<Vector2>();
         private readonly System.Collections.Generic.HashSet<Vector2Int> reachable = new System.Collections.Generic.HashSet<Vector2Int>();
         private const float SpawnCellSize = 1f;
@@ -490,9 +493,11 @@ namespace DivingPrototype
             if (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
                 ProspectMarkersEnabled = !ProspectMarkersEnabled;
             if (keyboard != null && keyboard.rKey.wasPressedThisFrame) UseStimulant();
+            bool clickedOcean = pointerInside && mouse.leftButton.wasPressedThisFrame
+                && !IsPointerOverUi(mouse.position.ReadValue());
             if (Hydrox.IsDepleted)
             {
-                if (pointerInside && mouse.leftButton.wasPressedThisFrame && Closest?.kind == OceanTarget.TargetKind.Submarine)
+                if (clickedOcean && Closest?.kind == OceanTarget.TargetKind.Submarine)
                     RequestEnterSubmarine();
                 return;
             }
@@ -503,8 +508,17 @@ namespace DivingPrototype
                 return;
             }
             if (keyboard != null && keyboard.eKey.wasPressedThisFrame) Prospect(Time.time);
-            if (IsProspecting || !pointerInside) return;
-            if (mouse.leftButton.wasPressedThisFrame) Interact();
+            if (!IsProspecting && clickedOcean) Interact();
+        }
+
+        /// <summary>Checks the press position before the EventSystem processes the current frame's UI events.</summary>
+        private bool IsPointerOverUi(Vector2 position)
+        {
+            var eventSystem = EventSystem.current;
+            if (eventSystem == null) return false;
+
+            eventSystem.RaycastAll(new PointerEventData(eventSystem) { position = position }, pointerHits);
+            return pointerHits.Exists(hit => hit.module is GraphicRaycaster);
         }
 
         public void RefreshClosest()
