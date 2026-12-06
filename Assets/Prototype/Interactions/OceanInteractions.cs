@@ -20,6 +20,8 @@ namespace DivingPrototype
         [Min(0f)] public float prospectCooldown = 5f;
         [Min(.1f)] public float prospectDuration = 3f;
         [SerializeField] private LineRenderer prospectRing;
+        [SerializeField] private Sprite advancedDiverSprite;
+        [SerializeField] private Sprite intrepidDiverSprite;
         public int availableMachines => CarriedCount(ItemCatalog.Machine);
         public OceanTarget deliveryPrefab;
         public GameObject panel;
@@ -234,6 +236,7 @@ namespace DivingPrototype
             ItemCatalog.ChangeCount(carried, ItemCatalog.Ore, GameState.tellurium);
 #endif
             Hydrox.Equip(ItemCatalog.Find(Loadout.Tank).TankSeconds);
+            ApplyEquippedTankSprite();
             LoadoutOpen = false;
             GameState.pendingGearReminder.Clear();
             GameState.Playtest.BeginDive(Loadout);
@@ -242,6 +245,19 @@ namespace DivingPrototype
             swimmer.SetMovementLocked(false);
             UpdateSpeed();
             return true;
+        }
+
+        /// <summary>Applies the art for the normalized tank selection when the dive begins.</summary>
+        private void ApplyEquippedTankSprite()
+        {
+            // The renderer's authored sprite is the standard Novice equipment.
+            Sprite sprite = Loadout.Tank switch
+            {
+                ItemCatalog.MediumTank => advancedDiverSprite,
+                ItemCatalog.HeavyTank => intrepidDiverSprite,
+                _ => null
+            };
+            if (sprite != null) GetComponent<SpriteRenderer>().sprite = sprite;
         }
 
         private static int Slots(string id, int count)
@@ -282,7 +298,7 @@ namespace DivingPrototype
         private void SpawnDeliveries()
         {
             if (GameState.itemsBought.Values.All(count => count <= 0)) return;
-            if (!TryGetDeliveryCenter(out Vector2 center))
+            if (!TryGetDeliverySite(out var submarine))
             {
                 Debug.LogError("Purchased deliveries need an item prefab and a submarine. Orders remain pending.", this);
                 return;
@@ -294,7 +310,7 @@ namespace DivingPrototype
                 int pending = GameState.itemsBought[itemName];
                 for (int i = 0; i < pending; i++)
                 {
-                    if (!TryFindDeliveryPosition(center, out Vector2 point))
+                    if (!TryFindDeliveryPosition(submarine, definition, out Vector2 point))
                     {
                         Debug.LogWarning("No safe delivery position. Remaining orders will be delivered on a later excursion.", this);
                         return;
@@ -305,10 +321,11 @@ namespace DivingPrototype
             }
         }
 
-        private bool TryGetDeliveryCenter(out Vector2 center)
+        /// <summary>Finds the submarine renderer that defines the delivery center and the hull to avoid.</summary>
+        private bool TryGetDeliverySite(out SpriteRenderer submarine)
         {
-            var submarine = System.Array.Find(targets, target => target != null && target.kind == OceanTarget.TargetKind.Submarine);
-            center = submarine != null ? (Vector2)submarine.transform.position : Vector2.zero;
+            var target = System.Array.Find(targets, target => target != null && target.kind == OceanTarget.TargetKind.Submarine);
+            submarine = target != null ? target.GetComponent<SpriteRenderer>() : null;
             return deliveryPrefab != null && deliveryPrefab.kind == OceanTarget.TargetKind.Item && submarine != null && oceanMap != null;
         }
 
@@ -334,9 +351,10 @@ namespace DivingPrototype
             if (purchase)
             {
                 var positions = new List<Vector2>(SafetyMachineCount);
-                if (TryGetDeliveryCenter(out Vector2 center))
+                var machine = ItemCatalog.Find(ItemCatalog.Machine);
+                if (TryGetDeliverySite(out var submarine))
                 {
-                    for (int i = 0; i < SafetyMachineCount && TryFindDeliveryPosition(center, out Vector2 point, positions); i++)
+                    for (int i = 0; i < SafetyMachineCount && TryFindDeliveryPosition(submarine, machine, out Vector2 point, positions); i++)
                         positions.Add(point);
                 }
                 if (positions.Count != SafetyMachineCount)
@@ -344,7 +362,6 @@ namespace DivingPrototype
                     SafetyOfferError = "No safe delivery space. Your credits have not changed.";
                     return false;
                 }
-                var machine = ItemCatalog.Find(ItemCatalog.Machine);
                 foreach (var point in positions) SpawnDelivery(machine, point);
                 int balance = SafetyOrderBalance;
                 GameState.Playtest.Purchase(machine.Id, GameState.credits - balance, balance);
@@ -356,9 +373,19 @@ namespace DivingPrototype
             return true;
         }
 
-        private bool TryFindDeliveryPosition(Vector2 center, out Vector2 point, List<Vector2> reserved = null)
+        /// <summary>Finds a reachable delivery location whose pickup art clears the submarine and other targets.</summary>
+        private bool TryFindDeliveryPosition(SpriteRenderer submarine, ItemCatalog.Definition definition,
+            out Vector2 point, List<Vector2> reserved = null)
         {
-            bool Clear(Vector2 candidate) => CanSpawn(candidate, null) && (reserved == null
+            Vector2 center = submarine.transform.position;
+            var icon = OceanUiTheme.ItemWorldIcon(definition.Id) ?? deliveryPrefab.GetComponent<SpriteRenderer>().sprite;
+            var scale = Vector3.Scale(deliveryPrefab.transform.localScale, oceanMap.transform.lossyScale);
+            var pickupSize = Vector3.Scale(icon.bounds.size, scale);
+            var hull = submarine.bounds;
+            hull.Expand(new Vector3(Mathf.Abs(pickupSize.x), Mathf.Abs(pickupSize.y), 0f));
+
+            bool Clear(Vector2 candidate) => !hull.Contains(new Vector3(candidate.x, candidate.y, hull.center.z))
+                && CanSpawn(candidate, null) && (reserved == null
                 || reserved.All(position => (position - candidate).sqrMagnitude >= TargetClearance * TargetClearance));
             for (int attempt = 0; attempt < 300; attempt++)
             {

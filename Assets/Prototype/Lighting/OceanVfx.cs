@@ -31,6 +31,7 @@ namespace DivingPrototype
         private float trailAccumulator, breathTimer;
         private bool oceanActive;
         private float diverHalfLength = .5f;
+        private float diverCenterY;
 
         private void OnEnable()
         {
@@ -38,7 +39,10 @@ namespace DivingPrototype
             body = GetComponent<Rigidbody2D>();
             var artwork = GetComponent<SpriteRenderer>();
             if (artwork != null && artwork.sprite != null)
+            {
                 diverHalfLength = Mathf.Max(.2f, artwork.sprite.bounds.extents.y * Mathf.Abs(transform.lossyScale.y));
+                diverCenterY = artwork.sprite.bounds.center.y;
+            }
             ocean = GetComponent<OceanInteractions>();
             foreach (var kelp in GetComponent<SwimmerController>().KelpZones)
             {
@@ -173,12 +177,13 @@ namespace DivingPrototype
             if (dt <= 0f) return;
             Vector2 velocity = body.linearVelocity;
             float speed = velocity.magnitude;
+            Vector2 diverCenter = transform.TransformPoint(0f, diverCenterY, 0f);
             if (speed > .1f)
             {
                 trailAccumulator += dt * trailRate * Mathf.Lerp(.72f, 1f, Mathf.Clamp01(speed / 3f));
                 while (trailAccumulator >= 1f)
                 {
-                    EmitBubble((Vector2)transform.position - velocity.normalized * (diverHalfLength * .9f), velocity * -.06f);
+                    EmitBubble(diverCenter - velocity.normalized * (diverHalfLength * .9f), velocity * -.06f);
                     trailAccumulator -= 1f;
                 }
             }
@@ -186,7 +191,7 @@ namespace DivingPrototype
             breathTimer -= dt;
             if (breathTimer <= 0f)
             {
-                Vector2 head = (Vector2)transform.position + (Vector2)transform.up * (diverHalfLength * .75f);
+                Vector2 head = diverCenter + (Vector2)transform.up * (diverHalfLength * .75f);
                 EmitBubble(head, Vector2.zero);
                 EmitBubble(head, Vector2.zero);
                 breathTimer = breathingInterval + Random.Range(-.25f, .25f);
