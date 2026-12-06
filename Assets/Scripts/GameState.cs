@@ -39,6 +39,7 @@ public static class GameState
     public static Dictionary<string, int> pendingGearReminder;
     public static bool excursionIncapacitated;
     public static int oreLost;
+    public static HashSet<string> emailsRead = new HashSet<string>();
     
 
     public static bool checkTerminal;

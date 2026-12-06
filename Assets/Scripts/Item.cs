@@ -1,19 +1,49 @@
-using TMPro;
 using UnityEngine;
 using Theme = DivingPrototype.OceanUiTheme;
+using TMPro;
+using UnityEngine.UI;
 
 public class Item : MonoBehaviour
 {
     public string title;
+    public int remaining;
+    public int price;
+    public TextMeshProUGUI stock;
+    public TextMeshProUGUI cost;
+    public Button button;
+    public enum Category { Equipment, Consumable, Tool }
+    public Category category;
 
     private void Start()
     {
-        if (ItemCatalog.Find(title)?.Id == ItemCatalog.Medicine && GameState.days < 7)
-            gameObject.SetActive(false);
-        BuildIcon();
+        if (!Available) gameObject.SetActive(false);
+
+        price = ItemCatalog.Find(title).Price;
+        remaining = ItemCatalog.RemainingStock(ItemCatalog.Find(title), Shop.cart);
+    }
+    
+    void Update()
+    {
+        remaining = ItemCatalog.RemainingStock(ItemCatalog.Find(title), Shop.cart);
+
+        stock.text = "in stock: " + remaining;
+        cost.text = "C " + price;
+
+        button.interactable = remaining > 0;
     }
 
-    /// <summary>Adds the shared item art to the left of the shop row's caption.</summary>
+    public void onClicked()
+    {
+        Shop.itemClicked(title);
+    }
+
+    // true unless something else says this item shouldn't exist yet
+    public bool Available
+    {
+        get { return !(ItemCatalog.Find(title)?.Id == ItemCatalog.Medicine && GameState.days < 7); }
+    }
+    
+     /// <summary>Adds the shared item art to the left of the shop row's caption.</summary>
     private void BuildIcon()
     {
         var sprite = Theme.ItemIcon(title);
@@ -33,6 +63,4 @@ public class Item : MonoBehaviour
         label.fontSizeMin = 9f;
         label.fontSizeMax = 16f;
     }
-
-    public void onClicked() => Shop.itemClicked(title);
 }

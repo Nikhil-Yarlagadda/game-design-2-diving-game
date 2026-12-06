@@ -17,7 +17,7 @@ public static class SaveManager
 {
     public const int SlotCount = 3;
     public const string TitleScene = "Title Screen";
-    public const string IntroductionScene = "Introduction";
+    public const string IntroductionScene = "Contact Management";
     public const string InteriorScene = "Interior";
     public const string OceanScene = "Ocean Interactables";
     public const string ResultScene = "Result";

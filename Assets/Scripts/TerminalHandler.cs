@@ -9,6 +9,7 @@ public class TerminalHandler : MonoBehaviour, IClickable
     [SerializeField] private GameObject environmentScreen;
     [SerializeField] private Button environmentMenuEntry, environmentBack;
 
+    public Image notif;
     public GameObject popup;            // InboxPopup
     public TextMeshProUGUI popupText;   // PopupText
     public Button popupButton;          // the Button on InboxPopup
@@ -24,9 +25,7 @@ public class TerminalHandler : MonoBehaviour, IClickable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (admin == null) return;
-
-        if (HasCrewPhotoToUpload)
+        if(!GameState.infectionPhoto && ItemCatalog.Count(GameState.inventory, ItemCatalog.CrewPhoto) > 0)
         {
             popupButton.onClick.AddListener(ClosePopup);
             popupText.text = "Camera module connected. Uploading files on disk…\nFiles uploaded successfully. Administrator Access available.";
@@ -44,10 +43,21 @@ public class TerminalHandler : MonoBehaviour, IClickable
             GameState.Playtest.Milestone("Eye photo uploaded");
         }
 
-        if(GameState.infectionPhoto)
-        {
-            description.text = "Admin Access";
-            admin.interactable = true;
+        Debug.Log("Notif setting false");
+        notif.gameObject.SetActive(false);
+        if(!GameState.emailsRead.Contains("intro")){
+            Debug.Log("Notif setting true because intro");
+            notif.gameObject.SetActive(true);
+        }
+        if(GameState.days >= 7 && !GameState.emailsRead.Contains("medicine")){
+            Debug.Log("Notif setting true because medicine");
+            notif.gameObject.SetActive(true);
+        }
+        if(GameState.evidenceRequestDay >= 0
+                    && GameState.days >= GameState.evidenceRequestDay + 2
+                    && !GameState.emailsRead.Contains("photo")){
+            Debug.Log("Notif setting true because photo");
+            notif.gameObject.SetActive(true);
         }
     }
 
@@ -80,13 +90,14 @@ public class TerminalHandler : MonoBehaviour, IClickable
     {
         Debug.Log("Terminal hit");
         if(GameState.days > 1)
-            SceneChanger.ChangeScene("Terminal");
+            SceneChanger.ChangeScene("Shop");
         else
-            SceneChanger.ChangeScene("Introduction");
+            SceneChanger.ChangeScene("Contact Management");
     }  
 
     public void ShopClicked()
     {
+        
         SceneChanger.ChangeScene("Shop");
     }  
 
@@ -98,5 +109,10 @@ public class TerminalHandler : MonoBehaviour, IClickable
     public void AdminClicked()
     {
         SceneChanger.ChangeScene("AdminTab");
+    }
+
+    public void LocalClicked()
+    {
+        SceneChanger.ChangeScene("Local");
     }
 }

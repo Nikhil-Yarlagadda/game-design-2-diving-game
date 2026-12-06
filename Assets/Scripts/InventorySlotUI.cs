@@ -25,7 +25,7 @@ public class InventorySlotUI : MonoBehaviour, IPointerEnterHandler
     private Button button;
     private Image frameImage;
     private Image[] borderEdges;
-    private RectTransform artRect;
+    public RectTransform artRect;
     private bool initialized, selected;
 
     void Awake() => EnsureInitialized();
