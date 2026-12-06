@@ -55,6 +55,7 @@ public sealed class SaveData
     public bool interiorDayResults;
 
     public List<string> npcsTalks = new();
+    public List<string> emailsRead = new();
     public List<ItemCountEntry> itemsBought = new();
     public List<ItemCountEntry> inventory = new();
     public List<ItemCountEntry> dailyPurchases = new();
@@ -96,6 +97,7 @@ public sealed class SaveData
             excursionIncapacitated = pendingResult && GameState.excursionIncapacitated,
             interiorDayResults = pendingResult && GameState.interiorDayResults,
             npcsTalks = pendingResult ? new List<string>(GameState.npcsTalks) : new List<string>(),
+            emailsRead = new List<string>(GameState.emailsRead),
             itemsBought = ToList(GameState.itemsBought),
             inventory = ToList(GameState.inventory),
             dailyPurchases = ToList(GameState.dailyPurchases),
@@ -135,6 +137,8 @@ public sealed class SaveData
         GameState.interiorDayResults = isPendingResult && interiorDayResults;
 
         GameState.npcsTalks = npcsTalks != null ? new HashSet<string>(npcsTalks) : new HashSet<string>();
+        if (emailsRead != null)
+            GameState.emailsRead.UnionWith(emailsRead);
         GameState.itemsBought = FromList(itemsBought);
         GameState.inventory = FromList(inventory);
         GameState.dailyPurchases = FromList(dailyPurchases);

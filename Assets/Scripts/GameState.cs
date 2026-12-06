@@ -134,6 +134,7 @@ public static class GameState
         pendingGearReminder = new Dictionary<string, int>();
         excursionIncapacitated = false;
         oreLost = 0;
+        emailsRead.Clear();
         checkTerminal = false;
         draftMessage = false;
         fgfsSpread = false;
