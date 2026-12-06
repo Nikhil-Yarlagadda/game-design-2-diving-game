@@ -44,7 +44,6 @@ public class ContactManager : MonoBehaviour
     public Button popupButton;          // the Button on InboxPopup
 
     private TextMeshProUGUI draftLabel;
-    private string message = "";
 
     public Button tab;
     public TextMeshProUGUI buttonText;
@@ -55,8 +54,6 @@ public class ContactManager : MonoBehaviour
 
     void Awake()
     {
-        message = "";
-
         send.gameObject.SetActive(false);
         error.gameObject.SetActive(false);
 
@@ -89,10 +86,7 @@ public class ContactManager : MonoBehaviour
                 }
             });
         }
-        if(GameState.emailsRead.Contains("intro"))
-            SelectEmail(-1);     // nothing selected, all text empty
-        else
-            SelectEmail(0);
+        SelectEmail(-1);
         foreach (var e in emails)
         {
             bool available = IsAvailable(e);
@@ -113,9 +107,15 @@ public class ContactManager : MonoBehaviour
         }
     }
 
-    void Update()
+    /// <summary>Opens and focuses the first available email on the introductory inbox visit.</summary>
+    private void Start()
     {
-        description.text = message;
+        if (GameState.emailsRead.Contains("intro")) return;
+        int selected = emails.FindIndex(IsAvailable);
+        if (selected < 0) return;
+
+        SelectEmail(selected);
+        emails[selected].button.Select();
     }
 
     public void OnClicked()
@@ -123,21 +123,21 @@ public class ContactManager : MonoBehaviour
         SelectEmail(-1);
         if (GameState.days == 5 && !GameState.draftMessage && GameState.npcsTalks.Contains("Medic"))
         {
-            message = "This is the foreman of the HZ-3280. Our medic found an unidentifiable orange substance in the mineral lab air filter and suspects that it might be a sign of some health risk present on the vessel. Therefore, we request a shipment of antimicrobial medicine, as well as any information that the Company might have regarding what this substance might be.";
+            description.text = "This is the foreman of the HZ-3280. Our medic found an unidentifiable orange substance in the mineral lab air filter and suspects that it might be a sign of some health risk present on the vessel. Therefore, we request a shipment of antimicrobial medicine, as well as any information that the Company might have regarding what this substance might be.";
             titleText.text = "DRAFT MESSAGE";
             captionText.text = "TO: Trident Excavation";  
             send.gameObject.SetActive(true);
         }
         else if(GameState.infectionPhoto && GameState.evidenceRequestDay < 0)
         {
-            message = "SOS. The HZ-3280 requests urgent aid and a second shipment of medicine; a member of our crew is dangerously ill and speaking irrationally. We do not have the resources to treat them, nor do we understand what this disease is.\n <<Image Attachment>>";
+            description.text = "SOS. The HZ-3280 requests urgent aid and a second shipment of medicine; a member of our crew is dangerously ill and speaking irrationally. We do not have the resources to treat them, nor do we understand what this disease is.\n <<Image Attachment>>";
             titleText.text = "DRAFT MESSAGE";
             captionText.text = "TO: Trident Excavation";  
             send.gameObject.SetActive(true);
         }
         else
         {
-            message = "\n\n\nYou don't have any messages to send at this time.";
+            description.text = "\n\n\nYou don't have any messages to send at this time.";
             titleText.text = "DRAFT MESSAGE";
             captionText.text = "TO: Trident Excavation"; 
             error.gameObject.SetActive(true);
@@ -178,7 +178,7 @@ public class ContactManager : MonoBehaviour
         popup.SetActive(false);
         titleText.text = "";
         captionText.text = "";
-        message = "";
+        description.text = "";
         send.gameObject.SetActive(false);
     }
 
@@ -204,7 +204,7 @@ public class ContactManager : MonoBehaviour
         {
             titleText.text = "";
             captionText.text = "";
-            message = "";
+            description.text = "";
             return;
         }
 
@@ -217,7 +217,7 @@ public class ContactManager : MonoBehaviour
         var e = emails[selected];
         titleText.text = e.title;
         captionText.text = e.caption;
-        message = e.body;        // Update() copies this into the description
+        description.text = e.body;
 
         if(!GameState.emailsRead.Contains("intro")){
             notif.gameObject.SetActive(true);

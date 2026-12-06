@@ -63,6 +63,18 @@ public class NPC : MonoBehaviour, IClickable
             (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));*/
 
         gameObject.SetActive(IsPresent(npcId, SceneChanger.getScene()));
+        if (gameObject.activeSelf)
+            AnchorSpriteToCanvasBottom();
+    }
+
+    /// <summary>Anchors the upright sprite's lower bound to the edge of its screen-space room canvas.</summary>
+    private void AnchorSpriteToCanvasBottom()
+    {
+        var rect = (RectTransform)transform;
+        var sprite = GetComponent<SpriteRenderer>();
+        rect.anchorMin = new Vector2(rect.anchorMin.x, 0f);
+        rect.anchorMax = new Vector2(rect.anchorMax.x, 0f);
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -sprite.localBounds.min.y * rect.localScale.y);
     }
 
     public static string RoomFor(string npcId) => npcId switch
