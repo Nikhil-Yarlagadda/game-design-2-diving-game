@@ -484,6 +484,7 @@ namespace DivingPrototype
             colors.pressedColor = new Color(.85f, .85f, .85f);
             colors.disabledColor = new Color(.6f, .6f, .6f, .55f);
             button.colors = colors;
+            button.onClick.AddListener(() => GameSfx.Play(GameSfx.Cue.OceanInterfaceClick));
             button.onClick.AddListener(action);
             var text = Text("Label", image.transform, font, fontSize, label, TextAlignmentOptions.Center, caption);
             text.rectTransform.Fill(6, 2, 6, 2);

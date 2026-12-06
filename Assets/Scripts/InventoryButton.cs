@@ -15,6 +15,7 @@ public class InventoryButton : MonoBehaviour
     {
         if (IsOpen) return;
 
+        GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
         loading = true;
         AsyncOperation op = SceneManager.LoadSceneAsync("InteriorInventory", LoadSceneMode.Additive);
         op.completed += _ => loading = false;

@@ -592,6 +592,7 @@ public class ExcursionInventory : MonoBehaviour
         button.targetGraphic = frame;
         button.navigation = new Navigation { mode = Navigation.Mode.None };
         button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(() => GameSfx.Play(GameSfx.Cue.OceanInterfaceClick));
         button.onClick.AddListener(action);
         var label = Theme.Text("Label", frame.transform, font, fontSize, textColor, TextAlignmentOptions.Center, caption);
         label.rectTransform.Fill(4, 2, 4, 2);

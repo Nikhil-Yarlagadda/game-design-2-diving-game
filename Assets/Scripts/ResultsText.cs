@@ -47,7 +47,7 @@ public class ResultsText : MonoBehaviour
     {
         bool interiorDay = GameState.interiorDayResults;
         string next = GameState.days + 1 >= GameState.LastDay ? "Ending" : "StartDay";
-        SceneChanger.ChangeSceneWithFade(next, () =>
+        if (SceneChanger.ChangeSceneWithFade(next, () =>
         {
             int expense = Expense;
             GameState.credits = TotalCredits;
@@ -70,6 +70,6 @@ public class ResultsText : MonoBehaviour
 #if UNITY_EDITOR
             if (next != "Ending") GameStateDebugger.CaptureDayStart(next);
 #endif
-        });
+        })) GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
     }
 }

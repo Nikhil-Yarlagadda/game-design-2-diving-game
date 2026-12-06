@@ -64,6 +64,7 @@ public class TerminalHandler : MonoBehaviour, IClickable
     /// <summary>Opens the fixed environmental reference and focuses its only control.</summary>
     public void OpenEnvironmentData()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         environmentScreen.SetActive(true);
         EventSystem.current?.SetSelectedGameObject(environmentBack.gameObject);
     }
@@ -71,12 +72,14 @@ public class TerminalHandler : MonoBehaviour, IClickable
     /// <summary>Returns from the reference screen to its terminal menu entry.</summary>
     public void CloseEnvironmentData()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         environmentScreen.SetActive(false);
         EventSystem.current?.SetSelectedGameObject(environmentMenuEntry.gameObject);
     }
 
     public void ClosePopup()
     {
+        if (popup.activeSelf) GameSfx.Play(GameSfx.Cue.TerminalClick);
         popup.SetActive(false);
     }
 
@@ -97,22 +100,28 @@ public class TerminalHandler : MonoBehaviour, IClickable
 
     public void ShopClicked()
     {
-        
-        SceneChanger.ChangeScene("Shop");
+        ChangeTerminalPage("Shop");
     }  
 
     public void ContactClicked()
     {
-        SceneChanger.ChangeScene("Contact Management");
+        ChangeTerminalPage("Contact Management");
     }
 
     public void AdminClicked()
     {
-        SceneChanger.ChangeScene("AdminTab");
+        ChangeTerminalPage("AdminTab");
     }
 
     public void LocalClicked()
     {
-        SceneChanger.ChangeScene("Local");
+        ChangeTerminalPage("Local");
+    }
+
+    /// <summary>Plays the terminal click before the selected page replaces this scene.</summary>
+    private static void ChangeTerminalPage(string sceneName)
+    {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
+        SceneChanger.ChangeScene(sceneName);
     }
 }

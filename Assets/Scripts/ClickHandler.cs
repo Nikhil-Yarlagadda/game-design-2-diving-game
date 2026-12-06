@@ -47,7 +47,7 @@ public class ClickHandler : MonoBehaviour
             Debug.Log("NPC hit: " + npcHit.collider);
             if (npcHit.collider != null)
             {
-                npcHit.collider.GetComponentInParent<IClickable>()?.OnClicked();
+                ClickWorldTarget(npcHit.collider.GetComponentInParent<IClickable>());
                 return;
             }
 
@@ -58,9 +58,22 @@ public class ClickHandler : MonoBehaviour
                 Debug.Log("Hit object: " + roomHit.collider.gameObject.name); // ADD THIS
                 IClickable clickable = roomHit.collider.GetComponentInParent<IClickable>();
                 Debug.Log("Found IClickable: " + (clickable != null)); // ADD THIS
-                clickable?.OnClicked();
+                ClickWorldTarget(clickable);
             }
         }
+    }
+
+    /// <summary>Plays feedback for the actual world target before dispatching its click.</summary>
+    private static void ClickWorldTarget(IClickable target)
+    {
+        if (target == null) return;
+        GameSfx.Play(target switch
+        {
+            TerminalHandler => GameSfx.Cue.TerminalClick,
+            Room => GameSfx.Cue.TerminalClickOption2,
+            _ => GameSfx.Cue.ObjectInteract
+        });
+        target.OnClicked();
     }
 
     /// <summary>Checks whether the UI target at the current screen position owns the mouse press.</summary>

@@ -70,6 +70,7 @@ public class InteriorInventory : MonoBehaviour
 
     public void OnFilter(int f)
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
         filter = f;
         if(f == 0)
         {
@@ -181,6 +182,7 @@ public class InteriorInventory : MonoBehaviour
 
     public void Close()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
         SceneManager.UnloadSceneAsync("InteriorInventory");
     }
 }

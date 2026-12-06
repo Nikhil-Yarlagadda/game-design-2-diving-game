@@ -16,6 +16,9 @@ namespace DivingPrototype
         private Vector2 input;
         public bool MovementLocked { get; private set; }
         public bool PropulsionLocked { get; set; }
+        /// <summary>Whether swimming input is currently propelling the diver.</summary>
+        internal bool IsPropelling => !MovementLocked && !PropulsionLocked && input.sqrMagnitude > 0f
+            && body.linearVelocity.sqrMagnitude > .01f;
         public void SetMovementLocked(bool locked)
         {
             MovementLocked = locked;
