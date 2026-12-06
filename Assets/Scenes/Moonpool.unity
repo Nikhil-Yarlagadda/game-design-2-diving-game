@@ -2048,10 +2048,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room
   roomName: 
   roomContents: []
-  backgroundSprite: {fileID: 0}
+  sprite: {fileID: 0}
+  ActiveSprite: {fileID: 0}
+  InactiveSprite: {fileID: 0}
+  text: {fileID: 0}
+  ChatNotif: {fileID: 0}
+  ObjectNotif: {fileID: 0}
   cameraTarget: {fileID: 0}
-  inactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  activeColor: {r: 1, g: 1, b: 1, a: 1}
   DialoguePanel: {fileID: 750308831}
   RegularPanel: {fileID: 1683613343}
 --- !u!114 &574710985
@@ -2345,6 +2348,7 @@ MonoBehaviour:
   dialogueRunner: {fileID: 815985665}
   lineAdvancer: {fileID: 218079372}
   roomDialogueCanvas: {fileID: 1617663480}
+  inventoryButtonStyle: {fileID: 0}
 --- !u!114 &815985664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2712,7 +2716,6 @@ GameObject:
   - component: {fileID: 969622936}
   - component: {fileID: 969622937}
   - component: {fileID: 969622938}
-  - component: {fileID: 6583106012238742011}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3564,7 +3567,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Skip
+  m_text: Leave
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
   m_sharedMaterial: {fileID: 1906509362921922507, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}

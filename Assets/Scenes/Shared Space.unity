@@ -814,7 +814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Skip
+  m_text: Leave
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
   m_sharedMaterial: {fileID: 1906509362921922507, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
@@ -2293,6 +2293,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a141a3eb1fca9c0428c6a519b888f739, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalHandler
+  description: {fileID: 0}
+  admin: {fileID: 0}
+  environmentScreen: {fileID: 0}
+  environmentMenuEntry: {fileID: 0}
+  environmentBack: {fileID: 0}
   notif: {fileID: 0}
   popup: {fileID: 0}
   popupText: {fileID: 0}
@@ -2614,6 +2619,7 @@ MonoBehaviour:
   dialogueRunner: {fileID: 856209013}
   lineAdvancer: {fileID: 210603851}
   roomDialogueCanvas: {fileID: 1931492861}
+  inventoryButtonStyle: {fileID: 0}
 --- !u!114 &856209012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6051,10 +6057,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room
   roomName: 
   roomContents: []
-  backgroundSprite: {fileID: 0}
+  sprite: {fileID: 0}
+  ActiveSprite: {fileID: 0}
+  InactiveSprite: {fileID: 0}
+  text: {fileID: 0}
+  ChatNotif: {fileID: 0}
+  ObjectNotif: {fileID: 0}
   cameraTarget: {fileID: 0}
-  inactiveColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  activeColor: {r: 1, g: 1, b: 1, a: 1}
   DialoguePanel: {fileID: 167631744}
   RegularPanel: {fileID: 312541383}
 --- !u!114 &1916155415

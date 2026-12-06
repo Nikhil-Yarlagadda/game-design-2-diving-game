@@ -89,8 +89,10 @@ public class ContactManager : MonoBehaviour
                 }
             });
         }
-
-        SelectEmail(-1);     // nothing selected, all text empty
+        if(GameState.emailsRead.Contains("intro"))
+            SelectEmail(-1);     // nothing selected, all text empty
+        else
+            SelectEmail(0);
         foreach (var e in emails)
         {
             bool available = IsAvailable(e);

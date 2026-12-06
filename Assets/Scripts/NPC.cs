@@ -23,10 +23,13 @@ public class NPC : MonoBehaviour, IClickable
         try
         {
             await runner.StartDialogue(dialogueStartNode + GameState.days);
-            GameState.npcsTalks.Add(npcId);
             r.DialogueClicked();
             await runner.DialogueTask;
             r.DialogueEnded();
+            if(DialogueControls.skipped)
+                DialogueControls.skipped = false;
+            else
+                GameState.npcsTalks.Add(npcId);
         }
         finally
         {

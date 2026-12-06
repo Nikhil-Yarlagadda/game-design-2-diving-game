@@ -16,6 +16,7 @@ public class HintText : MonoBehaviour
 
     void Update()
     {
+        if(InventoryButton.IsOpen) return;
         panel.SetActive(true);
         Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
         Vector2 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);

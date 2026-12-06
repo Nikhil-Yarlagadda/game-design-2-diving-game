@@ -21,6 +21,7 @@ public class DialogueControls : MonoBehaviour
     [SerializeField] private Color activeTextColor = new Color(0.016f, 0.157f, 0.145f);  // #042825
 
     private static bool autoOn;   // survives scene reloads
+    public static bool skipped = false; 
     private float finishedSince = -1f;
     private string lastText;
 
@@ -30,6 +31,7 @@ public class DialogueControls : MonoBehaviour
     public async void ExitDialogue()
     {
         if (!runner.IsDialogueRunning /*|| OptionsShowing()*/) return;
+        skipped = true;
         await runner.Stop();
     }
 

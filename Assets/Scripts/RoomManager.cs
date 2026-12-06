@@ -171,7 +171,7 @@ public class RoomManager : MonoBehaviour
                 break;
             case "Moonpool":
                 sprite.sprite = MSprite;
-                desc.text = "Exit to leave the submarine and go on an Ocean Excursion";
+                desc.text = "A pressurized chamber containing an underwater exit through the bottom of the submarine";
                 hoveredRoom = 2;
                 break;
             default:                             // no room hovered, or an unknown name
