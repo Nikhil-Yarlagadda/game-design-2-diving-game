@@ -26,6 +26,7 @@ public class Shop : MonoBehaviour
     {
         item = null;
         notification.SetActive(false);
+        notificationButton.onClick.AddListener(() => GameSfx.Play(GameSfx.Cue.TerminalClick));
         notificationButton.onClick.AddListener(() => notification.SetActive(false));
         instance = this;
         cart.Clear();
@@ -73,12 +74,14 @@ public class Shop : MonoBehaviour
     public void RemoveFromCart(string id)
     {
         if (!cart.ContainsKey(id)) return;
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         cart.Remove(id);
         RefreshCart();
     }
 
      public void ClearCart()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         cart.Clear();
         RefreshCart();
     }
@@ -86,6 +89,7 @@ public class Shop : MonoBehaviour
     public void buyClicked()
     {
         if (!CanBuy()) return;
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
 
         // the daily-purchase counter resets on a new day
         if (GameState.shopDay != GameState.days)
@@ -137,6 +141,7 @@ public class Shop : MonoBehaviour
 
         if (remaining <= 0) return;   // out of stock, don't add
 
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         cart[def.Id] = (cart.TryGetValue(def.Id, out int n) ? n : 0) + 1;
         instance?.RefreshCart();
     }

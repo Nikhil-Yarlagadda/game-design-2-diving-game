@@ -13,6 +13,7 @@ namespace DivingPrototype
     {
         private TMP_Text tutorialText, tutorialPromptText, scanText, tutorialPanelTitle, tutorialPromptTitle;
         private RectTransform tutorialPanel, tutorialOverlay, scanPanel, scanFill, promptPill;
+        private string lastAudibleTutorial;
 
         private void BuildTutorial()
         {
@@ -73,12 +74,19 @@ namespace DivingPrototype
             if (tutorial != null)
             {
                 string title = TutorialHeading;
-                tutorialText.text = tutorial.Text;
+                string text = tutorial.Text;
+                if (!tutorial.IsVisible) lastAudibleTutorial = null;
+                else if (showTutorial && text != lastAudibleTutorial)
+                {
+                    lastAudibleTutorial = text;
+                    GameSfx.Play(GameSfx.Cue.TutorialPrompt);
+                }
+                tutorialText.text = text;
                 tutorialPanelTitle.text = title;
                 tutorialOverlay.gameObject.SetActive(showTutorialPrompt);
                 if (showTutorialPrompt)
                 {
-                    tutorialPromptText.text = tutorial.Text;
+                    tutorialPromptText.text = text;
                     tutorialPromptTitle.text = title;
                 }
             }

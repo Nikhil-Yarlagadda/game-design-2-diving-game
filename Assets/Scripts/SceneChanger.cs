@@ -66,10 +66,17 @@ public class SceneChanger : MonoBehaviour
         transition = null;
     }
 
-    // This function must be public so the UI Button can see it
-    public static void ChangeScene(string sceneName)
+    /// <summary>Loads a destination through the normal immediate scene transition.</summary>
+    public static void ChangeScene(string sceneName) => LoadScene(sceneName, playMapClick: false);
+
+    /// <summary>Returns from a submarine room to the map and plays the UI navigation cue.</summary>
+    public static void OpenMap() => LoadScene(SaveManager.InteriorScene, playMapClick: true);
+
+    /// <summary>Applies the shared navigation guards before loading a scene.</summary>
+    private static void LoadScene(string sceneName, bool playMapClick)
     {
         if (InventoryButton.IsOpen || IsTransitioning || PauseManager.BlocksInput) return;
+        if (playMapClick) GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
         Debug.Log("Change scene to " + sceneName);
         SceneManager.LoadScene(sceneName);
     }

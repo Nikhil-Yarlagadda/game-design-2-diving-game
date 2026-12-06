@@ -29,21 +29,25 @@ public class ShopFilter : MonoBehaviour
 
     allButton.onClick.AddListener(() =>
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         Apply(null);
         Highlight(allButton);
     });
     toolsButton.onClick.AddListener(() =>
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         Apply(Item.Category.Tool);
         Highlight(toolsButton);
     });
     equipmentButton.onClick.AddListener(() =>
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         Apply(Item.Category.Equipment);
         Highlight(equipmentButton);
     });
     consumablesButton.onClick.AddListener(() =>
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         Apply(Item.Category.Consumable);
         Highlight(consumablesButton);
     });

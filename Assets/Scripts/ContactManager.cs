@@ -77,6 +77,7 @@ public class ContactManager : MonoBehaviour
             int index = i;   // copy, so each lambda keeps its own number
             emails[i].button.onClick.AddListener(() =>
             {
+                GameSfx.Play(GameSfx.Cue.TerminalClick);
                 SelectEmail(index);
 
                 if (index == 1)
@@ -120,6 +121,7 @@ public class ContactManager : MonoBehaviour
 
     public void OnClicked()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         SelectEmail(-1);
         if (GameState.days == 5 && !GameState.draftMessage && GameState.npcsTalks.Contains("Medic"))
         {
@@ -163,6 +165,7 @@ public class ContactManager : MonoBehaviour
 
     public void OnInboxClicked()
     {
+        GameSfx.Play(GameSfx.Cue.TerminalClick);
         ShowPopup();
         if (ColorUtility.TryParseHtmlString("#FFFFFF", out Color white))
                 inbox.image.color = white;
@@ -175,6 +178,7 @@ public class ContactManager : MonoBehaviour
 
     public void ClosePopup()
     {
+        if (popup.activeSelf) GameSfx.Play(GameSfx.Cue.TerminalClick);
         popup.SetActive(false);
         titleText.text = "";
         captionText.text = "";

@@ -139,6 +139,7 @@ namespace DivingPrototype
             var backpackButton = backpack.gameObject.AddComponent<UnityEngine.UI.Button>();
             backpackButton.targetGraphic = backpackImage;
             backpackButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            backpackButton.onClick.AddListener(() => GameSfx.Play(GameSfx.Cue.OceanInterfaceClick));
             backpackButton.onClick.AddListener(GetComponent<ExcursionInventory>().Open);
 
             // Design doc HUD list: prospecting tool icon with its keybind, grayed out on cooldown; stimulant icon

@@ -173,6 +173,7 @@ public sealed class PauseMenuUI : MonoBehaviour
         var button = image.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+        button.onClick.AddListener(() => GameSfx.Play(GameSfx.Cue.TerminalClickOption2));
         button.onClick.AddListener(action);
 
         var label = Theme.Text("Label", image.transform, font, fontSize, idleTextColor, TextAlignmentOptions.Center, caption);

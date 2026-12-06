@@ -4689,7 +4689,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1756674198}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1756674201
 Camera:
   m_ObjectHideFlags: 0
@@ -5425,7 +5425,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2024537019
 RectTransform:
   m_ObjectHideFlags: 0
