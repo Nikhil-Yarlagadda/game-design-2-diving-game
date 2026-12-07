@@ -117,11 +117,23 @@ public sealed class TitleScreenUI : MonoBehaviour
         var root = canvasGo.GetComponent<RectTransform>();
         var bg = Theme.Node("Backdrop", root).Fill().gameObject.AddComponent<Image>();
         bg.sprite = GetBackdropGradient();
-        bg.color = Color.white;
+        bg.color = new Color(1f, 1f, 1f, .38f);
         bg.raycastTarget = true;
 
         BuildMainView(root);
         BuildSlotsView(root);
+        if (!SceneChanger.IsTransitioning) BuildOpeningFade(root);
+    }
+
+    /// <summary>Reveals the title and its scenery together from a full-screen black overlay.</summary>
+    private static void BuildOpeningFade(RectTransform root)
+    {
+        var overlay = Theme.Node("Opening Fade", root).Fill().gameObject;
+        var image = overlay.AddComponent<Image>();
+        image.color = Color.black;
+        image.raycastTarget = true;
+        overlay.AddComponent<CanvasGroup>();
+        overlay.AddComponent<FadeIn>().duration = 1.2f;
     }
 
     private void BuildMainView(RectTransform root)
