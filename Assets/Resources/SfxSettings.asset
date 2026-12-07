@@ -22,7 +22,7 @@ MonoBehaviour:
   mineralLabDrips: 0.07
   underwaterAmbience: 0.25
   swimming: 0.06
-  tutorialPrompt: 0.42
+  tutorialPrompt: 0.2
   prospectingLoading: 0.35
   prospectingSuccess: 0.235
   miningMachinePlacement: 0.6
