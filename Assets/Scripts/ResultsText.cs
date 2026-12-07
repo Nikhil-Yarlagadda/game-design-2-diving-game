@@ -46,7 +46,8 @@ public class ResultsText : MonoBehaviour
     public void onLeave()
     {
         bool interiorDay = GameState.interiorDayResults;
-        string next = GameState.days + 1 >= GameState.LastDay ? "Ending" : "StartDay";
+        bool contractComplete = GameState.days >= GameState.LastDay;
+        string next = contractComplete ? SaveManager.EndingScene : SaveManager.StartDayScene;
         if (SceneChanger.ChangeSceneWithFade(next, () =>
         {
             int expense = Expense;
@@ -57,18 +58,17 @@ public class ResultsText : MonoBehaviour
             GameState.excursionIncapacitated = false;
             GameState.interiorDayResults = false;
             if (interiorDay) GameState.npcsTalks.Clear();
-            GameState.days++;
-            if (next != "Ending")
-            {
-                GameState.Playtest.StartDay(GameState.days, GameState.credits);
-                SaveManager.CaptureAndSaveDayStart(next);
-            }
-            else
+            if (contractComplete)
             {
                 SaveManager.SaveEnding();
+                return;
             }
+
+            GameState.days++;
+            GameState.Playtest.StartDay(GameState.days, GameState.credits);
+            SaveManager.CaptureAndSaveDayStart(next);
 #if UNITY_EDITOR
-            if (next != "Ending") GameStateDebugger.CaptureDayStart(next);
+            GameStateDebugger.CaptureDayStart(next);
 #endif
         })) GameSfx.Play(GameSfx.Cue.TerminalClickOption2);
     }

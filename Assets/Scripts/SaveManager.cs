@@ -20,6 +20,7 @@ public static class SaveManager
     public const string IntroductionScene = "Contact Management";
     public const string InteriorScene = "Interior";
     public const string OceanScene = "Ocean Interactables";
+    public const string StartDayScene = "StartDay";
     public const string ResultScene = "Result";
     public const string EndingScene = "Ending";
 
