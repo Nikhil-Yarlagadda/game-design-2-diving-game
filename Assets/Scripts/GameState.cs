@@ -56,6 +56,22 @@ public static class GameState
 
     public const int LastDay = 20;
 
+    internal enum CrewInfectionStage { Healthy, Early, Late }
+
+    /// <summary>Returns the crew member's story-driven infection stage for the current day, including treatment.</summary>
+    internal static CrewInfectionStage GetCrewInfectionStage(string npcId)
+    {
+        var (earlyDay, curedDay) = npcId switch
+        {
+            "Mineral Processor" => (5, -1),
+            "Medic" => (9, dayOfKirstenCured),
+            "Apprentice Diver" => (13, dayOfColeCured),
+            _ => (int.MaxValue, -1)
+        };
+        if (days < earlyDay || (curedDay >= 0 && curedDay <= days)) return CrewInfectionStage.Healthy;
+        return days < earlyDay + 4 ? CrewInfectionStage.Early : CrewInfectionStage.Late;
+    }
+
     /// <summary>Returns whether this crew member is still aboard on the current day.</summary>
     public static bool IsCrewAboard(string id) => id switch
     {

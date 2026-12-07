@@ -228,6 +228,8 @@ MonoBehaviour:
   npcId: Medic
   dialogueStartNode: Medic
   portrait: {fileID: 0}
+  earlyInfectionSprite: {fileID: 871997625433075640, guid: 511c825c64574c20a11a7d0218efd183, type: 3}
+  lateInfectionSprite: {fileID: 871997625433075640, guid: 143de8a94a3846438aad046ebfad7fe4, type: 3}
   runner: {fileID: 63575951}
   r: {fileID: 1998920893}
 --- !u!212 &52861226
@@ -1129,6 +1131,8 @@ MonoBehaviour:
   npcId: Mineral Processor
   dialogueStartNode: MineralProcessor
   portrait: {fileID: 0}
+  earlyInfectionSprite: {fileID: -1922100989661492207, guid: 3f7298cd47ef4cf282e0f500707f9eab, type: 3}
+  lateInfectionSprite: {fileID: -1922100989661492207, guid: 06a8543eb31448c8a8a00090c2f0343b, type: 3}
   runner: {fileID: 63575951}
   r: {fileID: 1998920893}
 --- !u!212 &186608386
@@ -3951,6 +3955,8 @@ MonoBehaviour:
   npcId: Apprentice Diver
   dialogueStartNode: ApprenticeDiver
   portrait: {fileID: 0}
+  earlyInfectionSprite: {fileID: 66538097989589876, guid: 69960bd74e9b4eca8196c1fab24f01fc, type: 3}
+  lateInfectionSprite: {fileID: 66538097989589876, guid: 382155f559a342fd8bf639c2066d148d, type: 3}
   runner: {fileID: 63575951}
   r: {fileID: 1998920893}
 --- !u!212 &1080366674

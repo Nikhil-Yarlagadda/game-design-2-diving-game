@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using Yarn.Unity;
 
 public class NPC : MonoBehaviour, IClickable
@@ -8,9 +9,12 @@ public class NPC : MonoBehaviour, IClickable
     public Sprite portrait;
     [SerializeField] private DialogueRunner runner;
     [SerializeField] private Room r;
-
+    [SerializeField] private Sprite earlyInfectionSprite, lateInfectionSprite;
 
     private bool conversationInProgress;
+    private SpriteRenderer characterRenderer;
+    private Image characterImage;
+    private Sprite healthySprite;
 
 
     /// <summary>Starts this character’s dialogue in the current room.</summary>
@@ -25,6 +29,7 @@ public class NPC : MonoBehaviour, IClickable
             await runner.StartDialogue(dialogueStartNode + GameState.days);
             r.DialogueClicked();
             await runner.DialogueTask;
+            RefreshInfectionSprite();
             r.DialogueEnded();
             if(DialogueControls.skipped)
                 DialogueControls.skipped = false;
@@ -63,18 +68,39 @@ public class NPC : MonoBehaviour, IClickable
             (npcId != "Apprentice Diver" || GameState.days >= 15 || GameState.HasSpokenToOtherCrew()));*/
 
         gameObject.SetActive(IsPresent(npcId, SceneChanger.getScene()));
-        if (gameObject.activeSelf)
-            AnchorSpriteToCanvasBottom();
+        if (!gameObject.activeSelf) return;
+
+        characterRenderer = GetComponent<SpriteRenderer>();
+        characterImage = GetComponent<Image>();
+        healthySprite = characterImage != null && characterImage.enabled
+            ? characterImage.sprite
+            : characterRenderer.sprite;
+        AnchorSpriteToCanvasBottom();
+        RefreshInfectionSprite();
+    }
+
+    /// <summary>Updates the room's active portrait component and restores its original artwork after treatment.</summary>
+    private void RefreshInfectionSprite()
+    {
+        var infectionSprite = GameState.GetCrewInfectionStage(npcId) switch
+        {
+            GameState.CrewInfectionStage.Early => earlyInfectionSprite,
+            GameState.CrewInfectionStage.Late => lateInfectionSprite,
+            _ => null
+        };
+        if (characterImage != null && characterImage.enabled)
+            characterImage.sprite = infectionSprite ?? healthySprite;
+        else
+            characterRenderer.sprite = infectionSprite ?? healthySprite;
     }
 
     /// <summary>Anchors the upright sprite's lower bound to the edge of its screen-space room canvas.</summary>
     private void AnchorSpriteToCanvasBottom()
     {
         var rect = (RectTransform)transform;
-        var sprite = GetComponent<SpriteRenderer>();
         rect.anchorMin = new Vector2(rect.anchorMin.x, 0f);
         rect.anchorMax = new Vector2(rect.anchorMax.x, 0f);
-        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -sprite.localBounds.min.y * rect.localScale.y);
+        rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -characterRenderer.localBounds.min.y * rect.localScale.y);
     }
 
     public static string RoomFor(string npcId) => npcId switch

@@ -3448,6 +3448,8 @@ MonoBehaviour:
   npcId: Apprentice Diver
   dialogueStartNode: ApprenticeDiver
   portrait: {fileID: 0}
+  earlyInfectionSprite: {fileID: 66538097989589876, guid: 69960bd74e9b4eca8196c1fab24f01fc, type: 3}
+  lateInfectionSprite: {fileID: 66538097989589876, guid: 382155f559a342fd8bf639c2066d148d, type: 3}
   runner: {fileID: 815985665}
   r: {fileID: 574710984}
 --- !u!212 &1344342864
