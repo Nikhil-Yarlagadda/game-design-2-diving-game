@@ -63,7 +63,7 @@ Player: Yeah, but they won’t hear me out unless I send them evidence.
 Cole: Man, how rotten is that? What kind of people are we working for?
 Player: I know, right?
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Cole" true>>
         Cole: This won’t give me a stomachache, right?
@@ -81,7 +81,7 @@ Player: As long as we keep our distance, we should be fine. As for him… I just
 Cole: Keep our distance, sure. But then how did he get sick in the first place? Who’s to say it’s not gonna happen to us?
 Player: I don’t know…
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Cole" true>>
         Cole: This won’t give me a stomachache, right?
@@ -103,7 +103,7 @@ Cole: I’m sick of this, dude. I wish I could just swim far, far away. Far away
 Player: We can stick this out, Cole. This job is more than halfway done. If we can just keep doing our excursions for a little bit longer, this’ll all be over.
 Cole: You’re right… I’ll take care of the lab.
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Cole" true>>
         <<cure_Cole>>
@@ -156,7 +156,7 @@ title: ApprenticeDiver15
         Cole: None of this sickness and death… just peace, and quiet, and the water.
         Cole: God, I miss it.
         <<if has_item("Antimicrobial Medicine")>>
-            Give Antimicrobial Medicine?
+            Narration: Give Antimicrobial Medicine?
             -> Yes (will consume medicine)
                 <<medicine_choice "Cole" true>>
                 <<cure_Cole>>
@@ -185,7 +185,7 @@ title: ApprenticeDiver17
         Player: Please, try to calm down, Cole.
         Cole: Shut up!
         <<if has_item("Antimicrobial Medicine")>>
-            Give Antimicrobial Medicine?
+            Narration: Give Antimicrobial Medicine?
             -> Yes (will consume medicine)
                 <<medicine_choice "Cole" true>>
                 Cole: Get this thing away from me!
@@ -194,10 +194,10 @@ title: ApprenticeDiver17
                 <<medicine_choice "Cole" false>>
         <<endif>>
         <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-            Photograph with Camera Module?
+            Narration: Photograph with Camera Module?
             -> Yes
                 <<add_item "Photograph of Infected Crewmate">>
-                Camera Module interface: Image saved to disk.
+                Camera: Image saved to disk.
             -> No
         <<endif>>
     <<endif>>
@@ -252,7 +252,7 @@ title: ApprenticeDiver19
         Cole: The ocean has been calling for me, and even though you’re too stupid to hear it, it’s been calling for you, too! Very, very soon, all of this waiting will be over, and we’ll all return to where we belong.
         Cole: Very, very, very soon…
         <<if has_item("Antimicrobial Medicine")>>
-            Give Antimicrobial Medicine?
+            Narration: Give Antimicrobial Medicine?
             -> Yes (will consume medicine)
                 <<medicine_choice "Cole" true>>
                 Cole: Get this thing away from me!
@@ -261,10 +261,10 @@ title: ApprenticeDiver19
                 <<medicine_choice "Cole" false>>
         <<endif>>
         <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-            Photograph with Camera Module?
+            Narration: Photograph with Camera Module?
             -> Yes
                 <<add_item "Photograph of Infected Crewmate">>
-                Camera Module interface: Image saved to disk.
+                Camera: Image saved to disk.
             -> No
         <<endif>>
     <<endif>>
@@ -420,7 +420,7 @@ Kirsten: I’ve never seen anything like this… You need to tell management abo
 Kirsten: I’ll continue to monitor Jonah’s condition. It seems like he’s still able to do his work in the lab, but I’ll pick up any slack if I need to.
 Kirsten: Ugh, I wish I could just get out of here. I bet it’s peaceful out on the ocean floor, right? Away from this mess… Just me and the water…
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Kirsten" true>>
         <<cure_Kirsten>>
@@ -445,7 +445,7 @@ Kirsten: I didn’t think that I’d be getting into something like this when I 
     Kirsten: It’s so unprofessional of me to say this, but I wish I could just get away. You get to spend every other day swimming around, seeing the ocean… I wish I got to do that.
     Kirsten: The open water just sounds so nice when you’re stuck in a place like this all day.
     <<if has_item("Antimicrobial Medicine")>>
-        Give Antimicrobial Medicine?
+        Narration: Give Antimicrobial Medicine?
         -> Yes (will consume medicine)
             <<medicine_choice "Kirsten" true>>
             <<cure_Kirsten>>
@@ -469,7 +469,7 @@ title: Medic13
     Player: Stay with me, Kirsten. We can’t lose you too. You’re on a submarine for work and you’re ill, you’re not thinking straight.
     Kirsten: Yes, work. There’s a job I’m supposed to do…
     <<if has_item("Antimicrobial Medicine")>>
-        Give Antimicrobial Medicine?
+        Narration: Give Antimicrobial Medicine?
         -> Yes (will consume medicine)
             <<medicine_choice "Kirsten" true>>
             Kirsten: No, no, it won’t work…
@@ -478,10 +478,10 @@ title: Medic13
             <<medicine_choice "Kirsten" false>>
     <<endif>>
     <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-        Photograph with Camera Module?
+        Narration: Photograph with Camera Module?
         -> Yes
             <<add_item "Photograph of Infected Crewmate">>
-            Camera Module interface: Image saved to disk.
+            Camera: Image saved to disk.
         -> No
     <<endif>>
 <<else>>
@@ -509,7 +509,7 @@ title: Medic15
         Player: No, then you’ll really drown!
         Kirsten: …
         <<if has_item("Antimicrobial Medicine")>>
-            Give Antimicrobial Medicine?
+            Narration: Give Antimicrobial Medicine?
             -> Yes (will consume medicine)
                 <<medicine_choice "Kirsten" true>>
                 Kirsten: No, no, it won’t work…
@@ -518,10 +518,10 @@ title: Medic15
                 <<medicine_choice "Kirsten" false>>
         <<endif>>
         <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-            Photograph with Camera Module?
+            Narration: Photograph with Camera Module?
             -> Yes
                 <<add_item "Photograph of Infected Crewmate">>
-                Camera Module interface: Image saved to disk.
+                Camera: Image saved to disk.
             -> No
         <<endif>>
     <<endif>>
@@ -715,7 +715,7 @@ Jonah: I can hear the water rushing around this cold steel hull, calling to me, 
 Player: No, Jonah. You’re seriously ill!
 Jonah: Maybe one day you’ll hear it too.
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Jonah" true>>
         Jonah: What's– agh… no, I don't want this!
@@ -725,10 +725,10 @@ Jonah: Maybe one day you’ll hear it too.
 <<endif>>
 
 <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-    Photograph with Camera Module?
+    Narration: Photograph with Camera Module?
     -> Yes
         <<add_item "Photograph of Infected Crewmate">>
-        Camera Module interface: Image saved to disk.
+        Camera: Image saved to disk.
     -> No
 <<endif>>
 ===
@@ -748,7 +748,7 @@ Jonah: *laughs* You’re misunderstanding, foreman.
 Player: Then what do you mean?
 Jonah: …
 <<if has_item("Antimicrobial Medicine")>>
-    Give Antimicrobial Medicine?
+    Narration: Give Antimicrobial Medicine?
     -> Yes (will consume medicine)
         <<medicine_choice "Jonah" true>>
         Jonah: What's– agh… no, I don't want this!
@@ -758,10 +758,10 @@ Jonah: …
 <<endif>>
 
 <<if has_item("Camera Module") and not has_item("Photograph of Infected Crewmate")>>
-    Photograph with Camera Module?
+    Narration: Photograph with Camera Module?
     -> Yes
         <<add_item "Photograph of Infected Crewmate">>
-        Camera Module interface: Image saved to disk.
+        Camera: Image saved to disk.
     -> No
 <<endif>>
 ===
