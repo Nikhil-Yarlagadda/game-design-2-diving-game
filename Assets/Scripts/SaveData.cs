@@ -163,6 +163,7 @@ public sealed class SaveData
         bool knownScene =
             targetScene == SaveManager.InteriorScene ||
             targetScene == SaveManager.OceanScene ||
+            targetScene == SaveManager.StartDayScene ||
             targetScene == SaveManager.ResultScene ||
             targetScene == SaveManager.EndingScene;
         if (!knownScene) return false;
