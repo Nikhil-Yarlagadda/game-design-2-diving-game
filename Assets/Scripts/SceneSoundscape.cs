@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Cue = GameSfx.Cue;
 
-/// <summary>Owns continuous submarine ambience and scene entry stingers across the active scene lifecycle.</summary>
+/// <summary>Owns ambient loops and scene entry stingers across the active scene lifecycle.</summary>
 internal sealed class SceneSoundscape : MonoBehaviour
 {
-    private AudioSource submarine, drips, entrance;
+    private AudioSource submarine, drips, titleOcean, entrance;
     private bool suspended;
 
     /// <summary>Creates one soundscape when the first scene starts, including direct entry in the editor.</summary>
@@ -22,18 +22,20 @@ internal sealed class SceneSoundscape : MonoBehaviour
     {
         submarine = GameSfx.CreateSource(gameObject, Cue.SubmarineAmbience, loop: true);
         drips = GameSfx.CreateSource(gameObject, Cue.MineralLabDrips, loop: true);
+        titleOcean = GameSfx.CreateSource(gameObject, Cue.UnderwaterAmbience, loop: true);
         entrance = GameSfx.CreateSource(gameObject);
         SceneManager.activeSceneChanged += OnSceneChanged;
         OnSceneChanged(default, SceneManager.GetActiveScene());
     }
 
-    /// <summary>Keeps submarine ambience continuous between its rooms and limits dripping to the mineral lab.</summary>
+    /// <summary>Starts the ambient loops and stinger for the active scene.</summary>
     private void OnSceneChanged(Scene previous, Scene current)
     {
         SetLoop(submarine, current.name is SaveManager.InteriorScene or "Shared Space" or "Sleeping Quarters"
             or "Storage Closet" or "Moonpool" or "Mineral Lab" or "Terminal" or "Shop" or "Contact Management"
             or "AdminTab" or "Local");
         SetLoop(drips, current.name == "Mineral Lab");
+        SetLoop(titleOcean, current.name == SaveManager.TitleScene);
 
         entrance.Stop();
         Cue? stinger = current.name switch
@@ -61,7 +63,7 @@ internal sealed class SceneSoundscape : MonoBehaviour
         }
     }
 
-    /// <summary>Suspends submarine loops while the game is paused.</summary>
+    /// <summary>Suspends ambient loops while the game is paused.</summary>
     private void Update()
     {
         bool pause = PauseManager.isPaused;
@@ -71,11 +73,13 @@ internal sealed class SceneSoundscape : MonoBehaviour
         {
             submarine.Pause();
             drips.Pause();
+            titleOcean.Pause();
         }
         else
         {
             submarine.UnPause();
             drips.UnPause();
+            titleOcean.UnPause();
         }
     }
 

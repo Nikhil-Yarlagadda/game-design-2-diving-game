@@ -862,6 +862,7 @@ GameObject:
   - component: {fileID: 1071363979}
   - component: {fileID: 1071363983}
   - component: {fileID: 1071363982}
+  - component: {fileID: 1071363984}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -886,8 +887,8 @@ Camera:
   m_GameObject: {fileID: 1071363978}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.05, g: 0.11, b: 0.17, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -1771,6 +1772,26 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1639870225}
   m_CullTransparentMesh: 1
+--- !u!114 &1071363984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071363978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aec631d44e74a7585df2e1d2f77a31f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TitleOceanBackdrop
+  scenery: {fileID: 2023879843308345559, guid: 55abc34a4f163cf4aa7d25dc9db3ccfb, type: 3}
+  terrainMaterial: {fileID: 2100000, guid: e132a76a6f9b459cb582a2e8be56a3d8, type: 2}
+  viewingArea:
+    serializedVersion: 2
+    x: -74
+    y: -44
+    width: 148
+    height: 118
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
