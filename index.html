@@ -62,14 +62,14 @@
         updateBannerVisibility();
       }
 
-      var buildUrl = "Build/1bcacb9-20261208";
-      var loaderUrl = buildUrl + "/diving-game-webgl.loader.js";
+      var buildUrl = "Build/1bcacb9-webgl-shader-fix";
+      var loaderUrl = buildUrl + "/diving-game-webgl-gles.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/diving-game-webgl.data",
-        frameworkUrl: buildUrl + "/diving-game-webgl.framework.js",
-        codeUrl: buildUrl + "/diving-game-webgl.wasm",
-        streamingAssetsUrl: "StreamingAssets/1bcacb9-20261208",
+        dataUrl: buildUrl + "/diving-game-webgl-gles.data",
+        frameworkUrl: buildUrl + "/diving-game-webgl-gles.framework.js",
+        codeUrl: buildUrl + "/diving-game-webgl-gles.wasm",
+        streamingAssetsUrl: "StreamingAssets/1bcacb9-webgl-shader-fix",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
         // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
