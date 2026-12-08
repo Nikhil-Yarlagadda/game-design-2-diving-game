@@ -7,6 +7,12 @@
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <meta name="game-source-revision" content="1bcacb965f7746125d0e36bb1f43784125f47149">
+    <style>
+      #unity-container.unity-desktop #unity-fullscreen-container:not(:fullscreen) {
+        width: min(100vw, 1920px, calc((100vh - 38px) * 16 / 9));
+        aspect-ratio: 16 / 9;
+      }
+    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -30,7 +36,6 @@
     </div>
     <script>
       let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
 
       // Shows a temporary message banner/ribbon for a few seconds, or
       // a permanent error message on top of the canvas if type=='error'.
@@ -57,14 +62,14 @@
         updateBannerVisibility();
       }
 
-      var buildUrl = "Build/1bcacb9";
-      var loaderUrl = buildUrl + "/Buildoutput.loader.js";
+      var buildUrl = "Build/1bcacb9-20261208";
+      var loaderUrl = buildUrl + "/diving-game-webgl.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Buildoutput.data",
-        frameworkUrl: buildUrl + "/Buildoutput.framework.js",
-        codeUrl: buildUrl + "/Buildoutput.wasm",
-        streamingAssetsUrl: "StreamingAssets/1bcacb9",
+        dataUrl: buildUrl + "/diving-game-webgl.data",
+        frameworkUrl: buildUrl + "/diving-game-webgl.framework.js",
+        codeUrl: buildUrl + "/diving-game-webgl.wasm",
+        streamingAssetsUrl: "StreamingAssets/1bcacb9-20261208",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
         // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
@@ -114,10 +119,6 @@
         // config.devicePixelRatio = 1;
 
 
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "1920px";
-        fullscreenContainer.style.height = "1080px";
       }
 
 
