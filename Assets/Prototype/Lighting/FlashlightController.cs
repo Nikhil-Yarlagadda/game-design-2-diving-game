@@ -39,6 +39,8 @@ namespace DivingPrototype
         public const int MaxEdges = 1024;
         private readonly Vector4[] edges = new Vector4[MaxEdges];
         private readonly float[] edgeOwners = new float[MaxEdges];
+        private Texture2D polygonEdgeTexture;
+        private Vector4[] polygonEdgePixels;
         private readonly System.Collections.Generic.List<Vector2> path = new System.Collections.Generic.List<Vector2>(MaxEdges);
 
         private static readonly int OriginId = Shader.PropertyToID("_FlashlightOrigin");
@@ -179,6 +181,9 @@ namespace DivingPrototype
                     }
             var rayBounds = Rect.MinMaxRect(viewMin.x - .01f, viewMin.y - .01f, viewMax.x + .01f, viewMax.y + .01f);
             int edgeCount = PackPolygonBlockers(rayBounds, boundedView);
+            if (edgeCount > 0 && (Application.platform == RuntimePlatform.WebGLPlayer ||
+                SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3))
+                UploadPolygonEdgeTexture(edgeCount);
             // Never place the terminal fade inside the camera rectangle, even after a zoom change.
             float viewReach = new Vector2(Mathf.Max(Mathf.Abs(viewMin.x - transform.position.x), Mathf.Abs(viewMax.x - transform.position.x)),
                 Mathf.Max(Mathf.Abs(viewMin.y - transform.position.y), Mathf.Abs(viewMax.y - transform.position.y))).magnitude;
@@ -220,6 +225,26 @@ namespace DivingPrototype
             return edgeCount;
         }
 
+        private void UploadPolygonEdgeTexture(int edgeCount)
+        {
+            if (polygonEdgeTexture == null)
+            {
+                polygonEdgeTexture = new Texture2D(MaxEdges, 2, TextureFormat.RGBAFloat, false, true)
+                {
+                    name = "Ocean Polygon Edges",
+                    filterMode = FilterMode.Point,
+                    wrapMode = TextureWrapMode.Clamp,
+                    hideFlags = HideFlags.HideAndDontSave
+                };
+                polygonEdgePixels = new Vector4[MaxEdges * 2];
+            }
+            System.Array.Copy(edges, polygonEdgePixels, edgeCount);
+            for (int index = 0; index < edgeCount; index++)
+                polygonEdgePixels[MaxEdges + index] = new Vector4(edgeOwners[index], 0f, 0f, 0f);
+            polygonEdgeTexture.SetPixelData(polygonEdgePixels, 0);
+            polygonEdgeTexture.Apply(false);
+        }
+
         private void UploadLighting(Material material, int count, int edgeCount, float viewReach)
         {
             material.SetVector(OriginId, transform.position);
@@ -247,8 +272,13 @@ namespace DivingPrototype
             material.SetVectorArray(BoxesXId, rowsX);
             material.SetVectorArray(BoxesYId, rowsY);
             material.SetInt("_EdgeCount", edgeCount);
-            material.SetVectorArray("_PolygonEdges", edges);
-            material.SetFloatArray("_EdgeOwners", edgeOwners);
+            if (polygonEdgeTexture != null)
+                material.SetTexture("_PolygonEdgeTexture", polygonEdgeTexture);
+            else if (edgeCount > 0)
+            {
+                material.SetVectorArray("_PolygonEdges", edges);
+                material.SetFloatArray("_EdgeOwners", edgeOwners);
+            }
         }
 
         public static bool EdgeIntersectsView(Vector2 a, Vector2 b, Rect view)
@@ -315,6 +345,13 @@ namespace DivingPrototype
             pickupSprites.Clear();
             if (aimCamera != null) aimCamera.backgroundColor = originalBackground;
             UnregisterLightingMaterial(instance);
+            if (polygonEdgeTexture != null)
+            {
+                if (Application.isPlaying) Destroy(polygonEdgeTexture);
+                else DestroyImmediate(polygonEdgeTexture);
+                polygonEdgeTexture = null;
+                polygonEdgePixels = null;
+            }
             if (Application.isPlaying) Destroy(instance);
             else DestroyImmediate(instance);
             instance = null;

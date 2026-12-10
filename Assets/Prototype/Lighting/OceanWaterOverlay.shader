@@ -2,6 +2,7 @@ Shader "Diving Prototype/Ocean Water Overlay"
 {
     Properties
     {
+        [HideInInspector] _PolygonEdgeTexture ("Polygon Edges", 2D) = "black" {}
         [HideInInspector] _PlayerHaloStrength ("Player Halo Strength", Range(0,1)) = 1
         [HideInInspector] _SelfBlocker ("Self Blocker", Float) = -1
 

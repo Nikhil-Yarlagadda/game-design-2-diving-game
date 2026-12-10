@@ -18,8 +18,10 @@ CBUFFER_START(UnityPerMaterial)
     int _BlockerCount;
     float4 _BlockerRowsX[32], _BlockerRowsY[32];
     int _EdgeCount;
+#if !defined(SHADER_API_GLES3)
     float4 _PolygonEdges[OCEAN_MAX_EDGES];
     float _EdgeOwners[OCEAN_MAX_EDGES];
+#endif
 #if defined(OCEAN_WATER_OVERLAY)
     float _RippleIntensity, _GlowSharpness, _GlowCutoff;
     float _LeftCellSize, _RightCellSize, _CellJitter, _RightRotation;
@@ -27,6 +29,10 @@ CBUFFER_START(UnityPerMaterial)
     float _LeftDriftSpeed, _RightDriftSpeed, _WobbleAmplitude, _WobbleFrequency, _WobbleSpeed;
 #endif
 CBUFFER_END
+#if defined(SHADER_API_GLES3)
+// Keep polygon data outside the uniform block on WebGL 2.
+TEXTURE2D_FLOAT(_PolygonEdgeTexture);
+#endif
 
 // Exponential shoulders have no visible outer circle or straight cone seam.
 float OceanCircle(float distance)
@@ -83,9 +89,16 @@ float OceanTransmission(float2 endpoint)
     }
     [loop] for (int e = 0; e < min(_EdgeCount, OCEAN_MAX_EDGES); e++)
     {
+#if defined(SHADER_API_GLES3)
+        float owner = LOAD_TEXTURE2D(_PolygonEdgeTexture, int2(e, 1)).x;
+        if ((int)owner == (int)_SelfBlocker) continue;
+        float4 endpoints = LOAD_TEXTURE2D(_PolygonEdgeTexture, int2(e, 0));
+#else
         if ((int)_EdgeOwners[e] == (int)_SelfBlocker) continue;
-        float2 a = _PolygonEdges[e].xy;
-        float2 edge = _PolygonEdges[e].zw - a;
+        float4 endpoints = _PolygonEdges[e];
+#endif
+        float2 a = endpoints.xy;
+        float2 edge = endpoints.zw - a;
         float2 offset = a - _FlashlightOrigin.xy;
         float divisor = ray.x * edge.y - ray.y * edge.x;
         if (abs(divisor) < 0.000001) continue;
