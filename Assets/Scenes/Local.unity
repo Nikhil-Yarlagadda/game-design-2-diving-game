@@ -2619,9 +2619,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1100368449}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: f519ab75acf8457ca60f1fe4e1b845d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -3736,9 +3736,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1325515954}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: f519ab75acf8457ca60f1fe4e1b845d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -4726,6 +4726,7 @@ GameObject:
   - component: {fileID: 1983685256}
   - component: {fileID: 1983685255}
   - component: {fileID: 1983685258}
+  - component: {fileID: 848726890436110011}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5232,6 +5233,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &848726890436110011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1983685254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
+  material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

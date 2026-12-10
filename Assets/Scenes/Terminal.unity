@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 9873544}
   - component: {fileID: 9873543}
   - component: {fileID: 9873546}
+  - component: {fileID: 848726890436110011}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -846,9 +847,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1016796141}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: f519ab75acf8457ca60f1fe4e1b845d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -2920,6 +2921,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 790100009}
   m_CullTransparentMesh: 1
+--- !u!114 &848726890436110011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9873542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
+  material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
