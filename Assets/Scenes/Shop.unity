@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 54849824}
   - component: {fileID: 54849823}
   - component: {fileID: 54849822}
+  - component: {fileID: 848726890436110011}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -743,9 +744,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 89551662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: f519ab75acf8457ca60f1fe4e1b845d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -8606,9 +8607,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1198900977}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: f519ab75acf8457ca60f1fe4e1b845d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -10919,9 +10920,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1420438057}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
+  m_Script: {fileID: 11500000, guid: 76c9585915f6482c9ac40f23a7e376e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Scrollbar
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtScrollbar
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -13462,9 +13463,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1828382891}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Script: {fileID: 11500000, guid: db75a5f6956a4bbead664a496d2fe529, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtScrollRect
   m_Content: {fileID: 1956703689}
   m_Horizontal: 1
   m_Vertical: 1
@@ -16459,6 +16460,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141241324}
   m_CullTransparentMesh: 1
+--- !u!114 &848726890436110011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54849818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
+  material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
