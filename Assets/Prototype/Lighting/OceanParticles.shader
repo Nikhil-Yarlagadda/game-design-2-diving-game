@@ -2,6 +2,7 @@ Shader "Diving Prototype/Ocean Particles"
 {
     Properties
     {
+        [HideInInspector] _PolygonEdgeTexture ("Polygon Edges", 2D) = "black" {}
         _PlayerHaloStrength ("Player Halo Strength", Range(0,1)) = 1
         _Color ("Tint", Color) = (1,1,1,1)
         _BubbleStyle ("Bubble Style", Float) = 1
