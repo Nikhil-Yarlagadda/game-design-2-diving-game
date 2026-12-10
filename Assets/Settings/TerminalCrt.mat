@@ -19,16 +19,17 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
+  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Curvature: 0.038
+    - _Curvature: 0.015
     - _FringePixels: 0.8
     - _GlitchStrength: 0.006
     - _ScanlineCount: 190
     - _ScanlineStrength: 0.17
     m_Colors: []
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
