@@ -126,8 +126,7 @@ public sealed class PauseMenuUI : MonoBehaviour
 
         resumeButton = CreateMenuButton("RESUME", menuView, topFigma: 446f, PauseManager.Resume);
         resumeButton.name = "Resume Button";
-        CreateMenuButton("PLAYTEST STATS", menuView, topFigma: 565f, PauseManager.OpenStats).name = "PlaytestStats";
-        CreateMenuButton("SAVE & MAIN MENU", menuView, topFigma: 684f, OnMainMenuClicked).name = "Main Menu Button";
+        CreateMenuButton("SAVE & MAIN MENU", menuView, topFigma: 565f, OnMainMenuClicked).name = "Main Menu Button";
     }
 
     private void BuildConfirmDialog(RectTransform root)

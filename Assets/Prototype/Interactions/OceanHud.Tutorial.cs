@@ -17,7 +17,7 @@ namespace DivingPrototype
 
         private void BuildTutorial()
         {
-            var panel = Theme.Box("Excursion Tutorial", status.transform.parent, Theme.PopupFill, Theme.Cyan, 10f);
+            var panel = Theme.Box("Excursion Tutorial", status.transform.parent, Theme.PopupFill.WithAlpha(.74f), Theme.Cyan, 10f);
             tutorialPanel = panel.rectTransform.Place(new Vector2(.5f, 0), new Vector2(.5f, 1),
                 new Vector2(0, 252), new Vector2(512, 184));
             // Body first so GetComponentInChildren<TMP_Text>() still finds the copy, not the heading.
@@ -55,7 +55,8 @@ namespace DivingPrototype
         private void BuildTutorialPrompt()
         {
             if (tutorial == null) return;
-            var dialog = BuildAlert("Excursion Paused", new Vector2(512, 337), true, out tutorialOverlay, .62f, 90f, 8f);
+            var dialog = BuildAlert("Excursion Paused", new Vector2(512, 337), true, out tutorialOverlay, .35f, 90f, 8f);
+            dialog.GetComponent<Image>().color = Theme.PopupFill.WithAlpha(.78f);
             tutorialPromptTitle = TutorialTitleText(dialog, 88, 28, 24);
             TutorialDivider(dialog, 120, 440);
             tutorialPromptText = TutorialBody(dialog, 141, 106);

@@ -468,10 +468,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1291183122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 135}
-  m_SizeDelta: {x: -100, y: 2}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -100}
+  m_SizeDelta: {x: -76, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &211149143
 MonoBehaviour:
@@ -773,7 +773,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 914095773}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.30327618
+  m_Size: 0.5158884
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1078,7 +1078,7 @@ GameObject:
   - component: {fileID: 639209460}
   - component: {fileID: 639209461}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: Trident Logo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1093,7 +1093,7 @@ RectTransform:
   m_GameObject: {fileID: 639209459}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -9405.617}
-  m_LocalScale: {x: 90, y: 90, z: 144.01959}
+  m_LocalScale: {x: 7, y: 7, z: 0.7777778}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1602576144}
@@ -1152,7 +1152,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2696267801274598154, guid: 8660adfc2fdab5a4f938a0a29ba4a4f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2accc72b3e34437394d92c50a99de797, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1276,10 +1276,10 @@ RectTransform:
   - {fileID: 475414779}
   m_Father: {fileID: 1291183122}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -55}
-  m_SizeDelta: {x: 575, y: 370}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -45}
+  m_SizeDelta: {x: -76, y: -145}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &740678902
 MonoBehaviour:
@@ -2359,6 +2359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d36af7bcca3bccf43a17291a590012bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditText
+  v: 0
 --- !u!114 &940940804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2614,8 +2615,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 75, y: -50}
-  m_SizeDelta: {x: 300, y: 50}
+  m_AnchoredPosition: {x: 0, y: 48}
+  m_SizeDelta: {x: 760, y: 145}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1090811903
 MonoBehaviour:
@@ -2637,9 +2638,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'File #1:
+  m_text: '<line-height=39>Image recognition passkey: Success ............ Encrypted file unlocked
 
-    The First Infected'
+
+    </line-height><indent=38>Trident Intelligence
+
+    - Hadal Organism Research Branch</indent>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
   m_sharedMaterial: {fileID: 1906509362921922507, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
@@ -2666,8 +2670,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 28
+  m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3383,8 +3387,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 675, y: -40}
+  m_AnchoredPosition: {x: 0, y: -25}
+  m_SizeDelta: {x: 740, y: -105}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1291183123
 MonoBehaviour:
@@ -4294,7 +4298,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Encrypted files: Unlocked\r\n\r\nImage recognition passkey: Success\r\n\r\n(Encrypted file contents):\r\n\r\nTrident Intelligence - Hadal Organism Research Branch\r\n\r\nDormant <i>Mucor amentia</i> spores have been found in sediment samples collected from various locations on the abyssal plain. This parasitic organism follows a unique life cycle in four stages.\r\n\r\nIn its juvenile stage, <i>Mucor amentia</i> takes the form of microscopic spores. These spores can remain dormant indefinitely when submerged in water. When removed from water, they spread rapidly through the air to be inhaled by potential hosts. When many of these spores coalesce in one location, they form a viscous mass with an orange-yellow hue.\r\n\r\nWhen occupying a human host, <i>Mucor amentia</i> is able to mature into its second life stage. Growths may eventually appear on the host\u2019s skin, and host\u2019s behavior will gradually shift as <i>Mucor amentia</i> compels them to seek deep open water. The host may appear manic and unnaturally invigorated.\r\n\r\nWhen <i>Mucor amentia</i> has matured as much as possible in its human host, it enters stage three of its life cycle, where it\u2019s no longer contagious to other humans. The host will be urgently compelled to submerge themself in deep open water at any cost. They will gain an unnatural ability to travel large distances underwater, seemingly without needing any oxygen at all. The growths will become very large and eventually immobilize the host at this stage.\r\n\r\nThis behavior allows <i>Mucor amentia</i> to use its human host as bait for very large marine organisms (codenamed Leviathans). Only when <i>Mucor amentia</i> is consumed by a Leviathan may it reach its final life stage and reproduce.\r\n\r\nSince Leviathans are few and far between in the ocean, <i>Mucor amentia</i> has adapted itself to spread across as wide of an area as possible. Stage three <i>Mucor amentia</i> are highly territorial to other members of the species. When even just a severed piece of stage three <i>Mucor amentia</i> is confined in a space with younger members of the species, the younger <i>Mucor amentia</i> will all rapidly die, and any hosts will fully recover from the infection.\r\n\r\n"
+  m_text: "Dormant Mucor amentia spores have been found in sediment samples collected from various locations on the abyssal plain. This parasitic organism follows a unique life cycle in four stages.\r\n\r\nIn its juvenile stage, Mucor amentia takes the form of microscopic spores. These spores can remain dormant indefinitely when submerged in water. When removed from water, they spread rapidly through the air to be inhaled by potential hosts. When many of these spores coalesce in one location, they form a viscous mass with an orange-yellow hue.\r\n\r\nWhen occupying a human host, Mucor amentia is able to mature into its second life stage. Growths may eventually appear on the host\u2019s skin, and host\u2019s behavior will gradually shift as Mucor amentia compels them to seek deep open water. The host may appear manic and unnaturally invigorated.\r\n\r\nWhen Mucor amentia has matured as much as possible in its human host, it enters stage three of its life cycle, where it\u2019s no longer contagious to other humans. The host will be urgently compelled to submerge themself in deep open water at any cost. They will gain an unnatural ability to travel large distances underwater, seemingly without needing any oxygen at all. The growths will become very large and eventually immobilize the host at this stage.\r\n\r\nThis behavior allows Mucor amentia to use its human host as bait for very large marine organisms (codenamed Leviathans). Only when Mucor amentia is consumed by a Leviathan may it reach its final life stage and reproduce.\r\n\r\nSince Leviathans are few and far between in the ocean, Mucor amentia has adapted itself to spread across as wide of an area as possible. Stage three Mucor amentia are highly territorial to other members of the species. When even just a severed piece of stage three Mucor amentia is confined in a space with younger members of the species, the younger Mucor amentia will all rapidly die, and any hosts will fully recover from the infection.\r\n\r\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
   m_sharedMaterial: {fileID: 1906509362921922507, guid: 8aefe4ce8e29b56429914158c21c0f2a, type: 2}
@@ -4303,8 +4307,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292533412
-  m_fontColor: {r: 0.6431373, g: 0.86274517, b: 0.854902, a: 1}
+    rgba: 4289770104
+  m_fontColor: {r: 0.47, g: 0.7, b: 0.69, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4321,15 +4325,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 21
+  m_fontSizeBase: 21
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -4784,7 +4788,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -66.5, y: -7}
+  m_AnchoredPosition: {x: -66.49994, y: -7}
   m_SizeDelta: {x: -147, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1602576145
@@ -5298,6 +5302,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TerminalHandler
   description: {fileID: 0}
   admin: {fileID: 0}
+  environmentScreen: {fileID: 0}
+  environmentMenuEntry: {fileID: 0}
+  environmentBack: {fileID: 0}
   notif: {fileID: 3485439}
   popup: {fileID: 986559063}
   popupText: {fileID: 1626010113}
@@ -5549,7 +5556,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
   material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807

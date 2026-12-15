@@ -5532,7 +5532,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -66.5, y: -7}
+  m_AnchoredPosition: {x: -66.49994, y: -7}
   m_SizeDelta: {x: -147, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1445049983
@@ -5680,6 +5680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d36af7bcca3bccf43a17291a590012bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreditText
+  v: 0
 --- !u!114 &1488130555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6912,7 +6913,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalHandler
   description: {fileID: 0}
-  admin: {fileID: 0}
+  admin: {fileID: 374582478}
+  environmentScreen: {fileID: 0}
+  environmentMenuEntry: {fileID: 0}
+  environmentBack: {fileID: 0}
   notif: {fileID: 112387475}
   popup: {fileID: 1791152537}
   popupText: {fileID: 360443647}
@@ -9217,7 +9221,7 @@ GameObject:
   - component: {fileID: 2044150395}
   - component: {fileID: 2044150396}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: Trident Logo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9232,7 +9236,7 @@ RectTransform:
   m_GameObject: {fileID: 2044150394}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -5877.711}
-  m_LocalScale: {x: 70, y: 70, z: 70}
+  m_LocalScale: {x: 7, y: 7, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1757372844}
@@ -9291,7 +9295,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2696267801274598154, guid: 8660adfc2fdab5a4f938a0a29ba4a4f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2accc72b3e34437394d92c50a99de797, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9409,7 +9413,7 @@ GameObject:
   - component: {fileID: 2090574026}
   - component: {fileID: 2090574027}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: Trident Logo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9424,7 +9428,7 @@ RectTransform:
   m_GameObject: {fileID: 2090574025}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -9405.617}
-  m_LocalScale: {x: 90, y: 90, z: 144.01959}
+  m_LocalScale: {x: 7, y: 7, z: 0.7777778}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1445049982}
@@ -9483,7 +9487,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2696267801274598154, guid: 8660adfc2fdab5a4f938a0a29ba4a4f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2accc72b3e34437394d92c50a99de797, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9641,7 +9645,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
   material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807
