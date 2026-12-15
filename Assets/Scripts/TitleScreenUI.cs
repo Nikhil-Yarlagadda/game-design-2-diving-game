@@ -74,7 +74,7 @@ public sealed class TitleScreenUI : MonoBehaviour
         }
     }
 
-    private static Sprite GetBackdropGradient()
+    internal static Sprite GetBackdropGradient()
     {
         if (backdropGradientSprite != null) return backdropGradientSprite;
         const int height = 256;
@@ -156,7 +156,8 @@ public sealed class TitleScreenUI : MonoBehaviour
         overlayImg.raycastTarget = false;
         loadDisabledOverlay = overlayImg.gameObject;
 
-        var exit = CreateMenuButton("EXIT", mainView, topFigma: 750f, OnExitClicked);
+        CreateMenuButton("CREDITS", mainView, 750f, () => StoryScreens.ShowCredits(false));
+        var exit = CreateMenuButton("EXIT", mainView, topFigma: 869f, OnExitClicked);
         exit.name = "Exit Button";
     }
 

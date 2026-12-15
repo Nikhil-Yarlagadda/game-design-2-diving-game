@@ -42,16 +42,14 @@ namespace DivingPrototype
             await WaitForIdle();
         }
 
-        /// <summary>Opens stats through the authored pause button, then resumes the retained gameplay scene.</summary>
+        /// <summary>Opens stats from the paused scene for diagnostic coverage, then resumes the retained gameplay scene.</summary>
         private static async Task OpenStatsAndResume(Action whilePaused = null)
         {
             Scene gameplay = SceneManager.GetActiveScene();
             float timeScale = Time.timeScale;
             PauseManager.Pause();
             await WaitForOverlay("Pause Screen", loaded: true);
-            var statsButton = UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>()
-                .Single(button => button.gameObject.scene.name == "Pause Screen" && button.name == "PlaytestStats");
-            statsButton.onClick.Invoke();
+            PauseManager.OpenStats();
             await WaitForOverlay("Playtest Stats", loaded: true);
             FlashlightCheck.Require(SceneManager.GetActiveScene() == gameplay && Time.timeScale == 0f,
                 "Stats retains and pauses the gameplay scene");

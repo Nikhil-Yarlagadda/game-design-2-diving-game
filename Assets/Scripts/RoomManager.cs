@@ -49,7 +49,7 @@ public class RoomManager : MonoBehaviour
         {
             GameState.fgfsSpread = true;
             GameState.Playtest.Milestone("Fungus spread aboard");
-            runner.StartDialogue("FungusSpread");
+            StoryScreens.ShowFungus();
         }
 
         // all rooms start grayed out / inactive

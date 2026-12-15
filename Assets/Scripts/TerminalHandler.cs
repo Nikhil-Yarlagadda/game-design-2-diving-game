@@ -25,7 +25,8 @@ public class TerminalHandler : MonoBehaviour, IClickable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if(!GameState.infectionPhoto && ItemCatalog.Count(GameState.inventory, ItemCatalog.CrewPhoto) > 0)
+        if (notif == null) return; // The physical terminal only handles room clicks.
+        if (HasCrewPhotoToUpload)
         {
             popupButton.onClick.AddListener(ClosePopup);
             popupText.text = "Camera module connected. Uploading files on disk…\nFiles uploaded successfully. Administrator Access available.";
@@ -41,6 +42,14 @@ public class TerminalHandler : MonoBehaviour, IClickable
             popup.SetActive(true);
             GameState.abyssPhoto = true;
             GameState.Playtest.Milestone("Eye photo uploaded");
+        }
+
+        if (admin != null && GameState.infectionPhoto && !GameState.passkeyHintSeen && !GameState.abyssPhoto)
+        {
+            var badge = Instantiate(notif, admin.transform, false);
+            badge.name = "Unread Admin Hint";
+            badge.raycastTarget = false;
+            badge.gameObject.SetActive(true);
         }
 
         Debug.Log("Notif setting false");

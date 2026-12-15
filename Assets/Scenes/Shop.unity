@@ -4425,7 +4425,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -66.5, y: -7}
+  m_AnchoredPosition: {x: -66.49994, y: -7}
   m_SizeDelta: {x: -147, y: 80}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &697853710
@@ -4749,7 +4749,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalHandler
   description: {fileID: 0}
-  admin: {fileID: 0}
+  admin: {fileID: 886398022}
   environmentScreen: {fileID: 0}
   environmentMenuEntry: {fileID: 0}
   environmentBack: {fileID: 0}
@@ -7910,7 +7910,7 @@ GameObject:
   - component: {fileID: 1177939249}
   - component: {fileID: 1177939250}
   m_Layer: 0
-  m_Name: Triangle
+  m_Name: Trident Logo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7925,7 +7925,7 @@ RectTransform:
   m_GameObject: {fileID: 1177939248}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -9405.617}
-  m_LocalScale: {x: 90, y: 90, z: 144.01959}
+  m_LocalScale: {x: 7, y: 7, z: 0.7777778}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 697853709}
@@ -7984,7 +7984,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2696267801274598154, guid: 8660adfc2fdab5a4f938a0a29ba4a4f7, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2accc72b3e34437394d92c50a99de797, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10954,8 +10954,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 10346415}
   m_HandleRect: {fileID: 10346414}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.416309
+  m_Value: 0.9999998
+  m_Size: 0.41630897
   m_NumberOfSteps: 1
   m_OnValueChanged:
     m_PersistentCalls:
@@ -16470,7 +16470,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cba1524a2359443084d7875c92956c49, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalCrtCamera
   material: {fileID: 2100000, guid: e53c5d5693be4086b34db4573e165299, type: 2}
 --- !u!1660057539 &9223372036854775807

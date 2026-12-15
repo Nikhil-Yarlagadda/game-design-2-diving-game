@@ -11,10 +11,7 @@ public class EndingManager : MonoBehaviour
         bool recoveredSample = GameState.dayFgfsCollected is >= 0 and <= GameState.LastDay;
         GameState.Playtest.completed = true;
         GameState.Playtest.Milestone("Ending reached", recoveredSample ? "Good ending" : "Bad ending");
-        good.gameObject.SetActive(recoveredSample);
-        bad.gameObject.SetActive(!recoveredSample);
+        GetComponentInParent<Canvas>().gameObject.SetActive(false);
+        StoryScreens.ShowEnding(recoveredSample, recoveredSample ? good.text : bad.text);
     }
-
-    /// <summary>Shows the completed run's statistics over the ending.</summary>
-    public void ViewStatistics() => PauseManager.OpenStats();
 }
